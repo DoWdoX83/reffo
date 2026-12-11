@@ -1,0 +1,6 @@
+---
+description: Préférences de travail de l'utilisateur
+alwaysApply: true
+---
+
+- Ne pas lancer de tests, lint, typecheck ou build après chaque modification. Seulement si l'utilisateur le demande explicitement.

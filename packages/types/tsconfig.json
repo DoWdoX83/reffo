@@ -1,0 +1,4 @@
+{
+  "extends": "@reffo/typescript-config/library.json",
+  "include": ["src"]
+}

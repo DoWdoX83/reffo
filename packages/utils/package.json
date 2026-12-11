@@ -1,0 +1,32 @@
+{
+  "name": "@reffo/utils",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./money": "./src/money.ts",
+    "./csv": "./src/csv.ts",
+    "./env-loader": {
+      "types": "./env-loader.d.mts",
+      "default": "./env-loader.mjs"
+    },
+    "./security-headers": {
+      "types": "./security-headers.d.mts",
+      "default": "./security-headers.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@reffo/eslint-config": "workspace:*",
+    "@reffo/typescript-config": "workspace:*",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

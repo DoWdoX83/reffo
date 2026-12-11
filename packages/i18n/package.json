@@ -1,0 +1,36 @@
+{
+  "name": "@reffo/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./request": "./src/request.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@reffo/types": "workspace:*",
+    "next-intl": "^4.17.2"
+  },
+  "peerDependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@reffo/eslint-config": "workspace:*",
+    "@reffo/typescript-config": "workspace:*",
+    "@reffo/validation": "workspace:*",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.3.0",
+    "eslint": "^10.16.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

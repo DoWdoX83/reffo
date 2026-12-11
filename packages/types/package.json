@@ -1,0 +1,20 @@
+{
+  "name": "@reffo/types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@reffo/eslint-config": "workspace:*",
+    "@reffo/typescript-config": "workspace:*",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0.3"
+  }
+}

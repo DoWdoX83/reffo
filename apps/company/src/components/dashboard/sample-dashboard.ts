@@ -1,0 +1,65 @@
+import type { OrganizationDashboard } from "@reffo/types";
+
+/** Placeholder figures shown (blurred) to organizations without an active subscription. */
+export const SAMPLE_DASHBOARD: OrganizationDashboard = {
+  activePartners: 24,
+  deals: {
+    inProgress: 12,
+    revenueYtdMinor: 8_450_000,
+    revenuePrevYtdMinor: 7_160_000,
+    recent: [
+      {
+        id: "sample-1042",
+        reference: "Dossier #1042",
+        title: "Assurance pro",
+        dealType: "Assurance pro",
+        partnerName: "Agence Martin",
+        stageName: "En étude",
+        stageCategory: "in_progress",
+        commissionMinor: 75_000,
+        currency: "EUR",
+        createdAt: "2026-12-10T10:00:00Z",
+      },
+      {
+        id: "sample-1041",
+        reference: "Dossier #1041",
+        title: "Habitation",
+        dealType: "Habitation",
+        partnerName: "Thomas Dubois",
+        stageName: "Signé",
+        stageCategory: "won",
+        commissionMinor: 120_000,
+        currency: "EUR",
+        createdAt: "2026-12-09T10:00:00Z",
+      },
+      {
+        id: "sample-1040",
+        reference: "Dossier #1040",
+        title: "Flotte auto",
+        dealType: "Flotte auto",
+        partnerName: "Cabinet Bernard",
+        stageName: "Commission versée",
+        stageCategory: "completed",
+        commissionMinor: 120_000,
+        currency: "EUR",
+        createdAt: "2026-12-08T10:00:00Z",
+      },
+      {
+        id: "sample-1039",
+        reference: "Dossier #1039",
+        title: "Responsabilité civile",
+        dealType: "Responsabilité civile",
+        partnerName: "Sophie Lambert",
+        stageName: "Perdue",
+        stageCategory: "lost",
+        commissionMinor: 0,
+        currency: "EUR",
+        createdAt: "2026-12-07T10:00:00Z",
+      },
+    ],
+  },
+  commissions: {
+    toPayMinor: 345_000,
+    ytd: { paidMinor: 335_000, toPayMinor: 185_000, pendingMinor: 160_000 },
+  },
+};

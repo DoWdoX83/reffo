@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@reffo/ui/styles.css";
+
+@source "../../../../packages/ui/src";
+@source "../../../../packages/auth/src/ui";

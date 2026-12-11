@@ -1,0 +1,322 @@
+{
+  "common": {
+    "appName": "reffo.",
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "back": "Retour",
+    "retry": "Réessayer",
+    "signOut": "Se déconnecter",
+    "loading": "Chargement…",
+    "optional": "facultatif",
+    "requestId": "Référence de la requête : {id}"
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Certaines informations sont invalides.",
+    "BAD_REQUEST": "La requête est invalide.",
+    "IDEMPOTENCY_CONFLICT": "Cette opération a déjà été envoyée avec des données différentes.",
+    "PAYLOAD_TOO_LARGE": "Les données envoyées sont trop volumineuses.",
+    "UNSUPPORTED_MEDIA_TYPE": "Format de données non pris en charge.",
+    "INVITATION_INVALID": "Cette invitation n'est pas valide ou a déjà été utilisée.",
+    "INVITATION_EXPIRED": "Cette invitation a expiré. Demandez-en une nouvelle.",
+    "INVITATION_EMAIL_MISMATCH": "Cette invitation a été envoyée à une autre adresse e-mail.",
+    "EMAIL_NOT_VERIFIED": "Confirmez votre adresse e-mail pour continuer.",
+    "UNAUTHENTICATED": "Votre session a expiré. Reconnectez-vous.",
+    "MFA_REQUIRED": "Une vérification en deux étapes est requise.",
+    "FORBIDDEN": "Vous n'avez pas les droits nécessaires pour cette action.",
+    "NOT_FOUND": "Ressource introuvable.",
+    "CONFLICT": "Cette ressource existe déjà.",
+    "INVALID_STATE": "Cette action n'est pas possible dans l'état actuel.",
+    "QUOTA_EXCEEDED": "La limite de votre offre est atteinte.",
+    "SUBSCRIPTION_READ_ONLY": "Votre abonnement ne permet plus de modifier les données. Elles restent consultables.",
+    "ORGANIZATION_SUSPENDED": "Cette organisation est suspendue.",
+    "RATE_LIMITED": "Trop de requêtes. Réessayez dans un instant.",
+    "SERVICE_UNAVAILABLE": "Service temporairement indisponible.",
+    "INTERNAL_ERROR": "Une erreur inattendue est survenue.",
+    "generic": "Une erreur est survenue. Réessayez."
+  },
+  "auth": {
+    "signIn": {
+      "title": "Connexion",
+      "subtitle": "Accédez à votre espace reffo.",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "noAccount": "Pas encore de compte ?",
+      "createAccount": "Créer un compte",
+      "linkInvalid": "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
+      "passwordUpdated": "Votre mot de passe a été modifié. Connectez-vous."
+    },
+    "signUp": {
+      "title": "Créer votre compte",
+      "subtitle": "Gérez vos apporteurs d'affaires, leurs affaires et leurs commissions.",
+      "fullName": "Nom complet",
+      "email": "Adresse e-mail professionnelle",
+      "password": "Mot de passe",
+      "passwordHint": "10 caractères minimum, avec une majuscule, une minuscule et un chiffre.",
+      "acceptTerms": "J'accepte les <terms>conditions d'utilisation</terms> et la <privacy>politique de confidentialité</privacy>.",
+      "submit": "Créer mon compte",
+      "hasAccount": "Déjà un compte ?",
+      "signIn": "Se connecter"
+    },
+    "checkEmail": {
+      "title": "Vérifiez votre boîte de réception",
+      "body": "Si l'adresse {email} est valide, vous allez recevoir un lien pour confirmer votre compte.",
+      "resend": "Renvoyer l'e-mail",
+      "resent": "E-mail renvoyé.",
+      "backToSignIn": "Retour à la connexion"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "subtitle": "Indiquez votre adresse e-mail : nous vous enverrons un lien de réinitialisation.",
+      "submit": "Envoyer le lien",
+      "sent": "Si un compte existe pour cette adresse, un e-mail vient de vous être envoyé.",
+      "backToSignIn": "Retour à la connexion"
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "subtitle": "Choisissez un mot de passe que vous n'utilisez nulle part ailleurs.",
+      "password": "Nouveau mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Modifier le mot de passe"
+    },
+    "mfa": {
+      "enrollTitle": "Activez la double authentification",
+      "enrollSubtitle": "L'administration de reffo exige une application d'authentification (TOTP).",
+      "scan": "Scannez ce QR code avec votre application, puis saisissez le code à 6 chiffres.",
+      "secret": "Ou saisissez cette clé manuellement :",
+      "challengeTitle": "Vérification en deux étapes",
+      "challengeSubtitle": "Saisissez le code affiché par votre application d'authentification.",
+      "code": "Code à 6 chiffres",
+      "submit": "Vérifier"
+    }
+  },
+  "onboarding": {
+    "title": "Créez votre organisation",
+    "subtitle": "Elle regroupe vos apporteurs, vos affaires et vos commissions. Vous pourrez inviter votre équipe ensuite.",
+    "name": "Nom de l'entreprise",
+    "namePlaceholder": "Ex. Cabinet Martin Courtage",
+    "industry": "Secteur d'activité",
+    "industryPlaceholder": "Sélectionnez un secteur",
+    "currency": "Devise des commissions",
+    "country": "Pays",
+    "submit": "Créer mon organisation",
+    "industries": {
+      "insurance_brokerage": "Courtage en assurance",
+      "credit_brokerage": "Courtage en crédit",
+      "real_estate": "Immobilier",
+      "digital_agency": "Agence digitale",
+      "software_development": "Développement logiciel",
+      "recruitment": "Recrutement",
+      "construction": "Construction",
+      "renovation": "Rénovation",
+      "automotive": "Automobile",
+      "consulting": "Conseil",
+      "services": "Services",
+      "other": "Autre"
+    },
+    "currencies": {
+      "EUR": "Euro (€)",
+      "CHF": "Franc suisse (CHF)"
+    },
+    "countries": {
+      "FR": "France",
+      "BE": "Belgique",
+      "CH": "Suisse",
+      "LU": "Luxembourg",
+      "MC": "Monaco"
+    },
+    "billingNote": "Chaque organisation dispose de son propre abonnement."
+  },
+  "shell": {
+    "nav": {
+      "home": "Accueil",
+      "deals": "Affaires",
+      "partners": "Partenaires",
+      "commissions": "Commissions",
+      "payments": "Paiements",
+      "analytics": "Statistiques",
+      "billing": "Abonnement",
+      "settings": "Paramètres"
+    },
+    "organization": "Organisation",
+    "switchOrganization": "Changer d'organisation",
+    "newOrganization": "Nouvelle organisation",
+    "profile": "Mon profil",
+    "account": "Mon compte",
+    "proOnly": "Disponible avec l'offre Pro",
+    "search": "Rechercher",
+    "searchPlaceholder": "Rechercher un partenaire",
+    "collapse": "Réduire le menu",
+    "expand": "Déplier le menu",
+    "openMenu": "Ouvrir le menu"
+  },
+  "billing": {
+    "title": "Abonnement",
+    "subtitle": "Un abonnement par organisation, partenaires et membres illimités.",
+    "noAccess": "Votre rôle ne permet pas de consulter l'abonnement de cette organisation.",
+    "plan": "Offre reffo.",
+    "planDescription": "Partenaires illimités, membres internes illimités.",
+    "status": {
+      "none": "Non abonné",
+      "trialing": "Période d'essai",
+      "active": "Actif",
+      "past_due": "Paiement en retard",
+      "unpaid": "Impayé",
+      "canceled": "Résilié",
+      "incomplete": "En attente du premier paiement",
+      "incomplete_expired": "Paiement non abouti",
+      "paused": "En pause"
+    },
+    "perMonth": "{amount} HT / mois",
+    "perYear": "{amount} HT / an",
+    "vatNote": "TVA 20 % en sus.",
+    "nextPayment": "Prochain prélèvement le {date}",
+    "since": "Abonné depuis le {date}",    "invoices": {
+      "title": "Factures",
+      "description": "Une facture par prélèvement de votre abonnement.",
+      "empty": "Aucune facture pour l'instant.",
+      "unavailable": "Les factures sont momentanément indisponibles. Réessayez dans quelques instants.",
+      "date": "Date",
+      "number": "Numéro",
+      "period": "Période",
+      "amount": "Montant TTC",
+      "status": "Statut",
+      "download": "PDF",
+      "view": "Voir",
+      "statuses": {
+        "paid": "Payée",
+        "open": "À payer",
+        "uncollectible": "Impayée",
+        "void": "Annulée"
+      }
+    },
+    "cancelScheduled": "Résiliation programmée à la fin de la période en cours.",
+    "notSubscribed": "Aucun abonnement en cours : aucun prélèvement n'est prévu. Souscrivez ci-dessous pour débloquer toutes les fonctionnalités.",
+    "chooseTitle": "Activer le paiement",
+    "chooseDescription": "Paiement par prélèvement SEPA sur le compte bancaire de votre entreprise. Vous serez redirigé vers notre prestataire de paiement sécurisé (Stripe).",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "yearlySaving": "{months, plural, one {# mois offert} other {# mois offerts}}",
+    "subscribe": "Souscrire",
+    "manage": "Gérer l'abonnement",
+    "manageDescription": "Modifier le compte bancaire, télécharger les factures ou résilier.",
+    "ownerOnly": "Seul le propriétaire de l'organisation peut gérer l'abonnement.",
+    "checkoutSuccess": "Merci ! Votre mandat de prélèvement est enregistré. Le statut se met à jour dès que Stripe confirme le paiement.",
+    "checkoutCanceled": "Le paiement a été annulé. Aucun prélèvement n'a été effectué."
+  },
+  "entitlements": {
+    "trial": "Essai gratuit : {days, plural, =0 {dernier jour} one {# jour restant} other {# jours restants}}",
+    "readOnly": "Votre organisation est en lecture seule : son abonnement n'est pas actif. Vos données restent consultables.",
+    "suspended": "Cette organisation est suspendue. Contactez le support reffo.",
+    "choosePlan": "Choisir une offre"
+  },
+  "dashboard": {
+    "greeting": "Bonjour {name} 👋",
+    "greetingFallback": "Bonjour 👋",
+    "subtitle": "Voici le suivi de votre réseau d'apporteurs d'affaires.",
+    "newPartner": "Nouveau partenaire",
+    "upgrade": {
+      "cta": "Passer à Pro",
+      "title": "Débloquez reffo. Pro",
+      "description": "Les chiffres ci-dessous sont un exemple. Abonnez-vous pour suivre vos partenaires, vos affaires et vos commissions.",
+      "seePlan": "Voir l'offre"
+    },
+    "kpi": {
+      "dealsInProgress": "Affaires en cours",
+      "commissionsToPay": "Commissions à verser",
+      "revenueYtd": "CA apporté (YTD)",
+      "activePartners": "Partenaires actifs",
+      "trendHint": "par rapport à la même période l'an dernier"
+    },
+    "recent": {
+      "title": "Affaires récentes",
+      "seeAll": "Voir toutes les affaires",
+      "deal": "Affaire",
+      "partner": "Partenaire",
+      "status": "Statut",
+      "commission": "Commission",
+      "emptyTitle": "Aucune affaire pour l'instant",
+      "emptyDescription": "Les affaires transmises par vos apporteurs apparaîtront ici."
+    },
+    "commissions": {
+      "title": "Commissions",
+      "total": "Total (YTD)",
+      "paid": "Versées",
+      "toPay": "À verser",
+      "pending": "En attente",
+      "empty": "Aucune commission cette année."
+    },
+    "restricted": "Votre rôle ne permet pas de consulter ces informations."
+  },
+  "partners": {
+    "title": "Partenaires",
+    "subtitle": "Les apporteurs d'affaires avec qui votre entreprise travaille.",
+    "count": "{count, plural, =0 {Aucun partenaire} one {# partenaire} other {# partenaires}}",
+    "add": "Ajouter un partenaire",
+    "searchPlaceholder": "Rechercher par nom ou e-mail",
+    "search": "Rechercher",
+    "emptyTitle": "Aucun partenaire pour l'instant",
+    "emptyDescription": "Ajoutez votre premier apporteur d'affaires pour suivre ses recommandations et ses commissions.",
+    "noResults": "Aucun partenaire ne correspond à « {search} ».",
+    "clearSearch": "Effacer la recherche",
+    "columns": {
+      "name": "Partenaire",
+      "contact": "Contact",
+      "city": "Ville",
+      "status": "Statut",
+      "added": "Ajouté le"
+    },
+    "kinds": {
+      "individual": "Personne",
+      "company": "Société"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "invited": "Invité",
+      "active": "Actif",
+      "archived": "Archivé"
+    },
+    "account": {
+      "linked": "Compte reffo actif",
+      "none": "Pas encore de compte"
+    },
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {pageCount}",
+    "created": "Partenaire ajouté.",
+    "back": "Retour aux partenaires",
+    "form": {
+      "title": "Nouveau partenaire",
+      "description": "Renseignez les informations de base. Vous pourrez inviter ce partenaire sur son espace plus tard.",
+      "kind": "Type de partenaire",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "companyName": "Raison sociale",
+      "registrationNumber": "SIREN / SIRET",
+      "contactPerson": "Personne de contact",
+      "email": "Adresse e-mail",
+      "phone": "Téléphone",
+      "city": "Ville",
+      "submit": "Ajouter le partenaire"
+    },
+    "detail": {
+      "identity": "Identité",
+      "contact": "Coordonnées",
+      "kind": "Type",
+      "registrationNumber": "SIREN / SIRET",
+      "contactPerson": "Personne de contact",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "city": "Ville",
+      "since": "Partenaire depuis le",
+      "account": "Espace partenaire",
+      "notProvided": "Non renseigné"
+    }
+  },
+  "comingSoon": {
+    "title": "Bientôt disponible",
+    "description": "Ce module est en cours de construction. Il apparaîtra ici dès qu'il sera prêt."
+  }
+}

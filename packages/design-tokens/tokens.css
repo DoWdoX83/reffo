@@ -1,0 +1,175 @@
+/*
+ * reffo. design tokens — single source of truth for every frontend.
+ * Imported after `tailwindcss` so each token becomes both a CSS variable and a
+ * Tailwind utility (bg-primary, text-fg-muted, rounded-card, shadow-card...).
+ *
+ * Contrast (WCAG 2.2 AA, 4.5:1 for body text):
+ * - `brand` (#FF3F5E) is the logo red: decoration, focus rings, large display text only.
+ * - `primary` (#D41F45, 5.15:1 with white) is used for filled buttons.
+ * - `primary-fg-soft` (#CC1F43) is used for red text on light surfaces.
+ * - `fg-muted` (#646979, 5.2:1 on background) replaces #73788A for secondary text;
+ *   `fg-subtle` (#73788A) is reserved for icons, placeholders' decoration and dividers labels.
+ * - Status colors have a fill (dots, icons, soft backgrounds) and an AA text variant.
+ */
+@theme {
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --color-brand: #ff3f5e;
+  --color-brand-soft: #fff0f3;
+
+  --color-primary: #d41f45;
+  --color-primary-hover: #b8183a;
+  --color-primary-soft: #fff0f3;
+  --color-primary-soft-hover: #ffe1e7;
+  --color-primary-fg-soft: #cc1f43;
+  --color-on-primary: #ffffff;
+
+  --color-background: #f8f9fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f3f7;
+  --color-surface-hover: #f5f6fa;
+
+  --color-fg: #141625;
+  --color-fg-muted: #646979;
+  --color-fg-subtle: #73788a;
+  --color-fg-inverse: #ffffff;
+
+  --color-border: #e9eaf0;
+  --color-border-strong: #d6d8e1;
+  --color-ring: #ff3f5e;
+
+  --color-success: #16a36a;
+  --color-success-fg: #0f7a50;
+  --color-success-soft: #e8f7f0;
+  --color-warning: #e8a23d;
+  --color-warning-fg: #9a6212;
+  --color-warning-soft: #fdf4e6;
+  --color-danger: #e5484d;
+  --color-danger-fg: #c9333a;
+  --color-danger-soft: #fdeced;
+  --color-info: #3b6fe0;
+  --color-info-fg: #2552b8;
+  --color-info-soft: #ebf1fd;
+  --color-accent: #7c4ddb;
+  --color-accent-fg: #6236c4;
+  --color-accent-soft: #f2edfd;
+
+  --color-chart-1: #ff3f5e;
+  --color-chart-2: #141625;
+  --color-chart-3: #3b6fe0;
+  --color-chart-4: #16a36a;
+  --color-chart-5: #e8a23d;
+  --color-chart-6: #8f95a8;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgb(20 22 37 / 0.04), 0 1px 1px rgb(20 22 37 / 0.03);
+  --shadow-raised: 0 4px 16px -4px rgb(20 22 37 / 0.08), 0 2px 4px -2px rgb(20 22 37 / 0.04);
+  --shadow-overlay: 0 24px 48px -12px rgb(20 22 37 / 0.18);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 160ms var(--ease-out-soft);
+  --animate-scale-in: scale-in 160ms var(--ease-out-soft);
+  --animate-slide-up: slide-up 200ms var(--ease-out-soft);
+  --animate-slide-in-right: slide-in-right 220ms var(--ease-out-soft);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  /* Tailwind 4 resets buttons to the default cursor. */
+  button,
+  [role="button"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  [role="option"],
+  [role="tab"],
+  [role="checkbox"],
+  [role="switch"],
+  [role="combobox"],
+  summary,
+  label:has(> input[type="radio"], > input[type="checkbox"]),
+  input[type="radio"],
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+  :is(button, [role="button"], [role="combobox"], [role="checkbox"], [role="switch"]):disabled,
+  [aria-disabled="true"],
+  [data-disabled],
+  fieldset:disabled :is(button, label, [role="combobox"]) {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

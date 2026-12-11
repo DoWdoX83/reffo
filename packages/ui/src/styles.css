@@ -1,0 +1,7 @@
+/*
+ * Shared stylesheet for every reffo frontend. Each app's globals.css does:
+ *   @import "tailwindcss";
+ *   @import "@reffo/ui/styles.css";
+ *   @source "<path to>/packages/ui/src";
+ */
+@import "@reffo/design-tokens/tokens.css";

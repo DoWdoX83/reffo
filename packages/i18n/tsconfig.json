@@ -1,0 +1,7 @@
+{
+  "extends": "@reffo/typescript-config/library.json",
+  "compilerOptions": {
+    "resolveJsonModule": true
+  },
+  "include": ["src", "messages"]
+}

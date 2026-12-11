@@ -1,0 +1,30 @@
+import type { NextConfig } from "next";
+import { loadRootEnv } from "@reffo/utils/env-loader";
+import { securityHeaders } from "@reffo/utils/security-headers";
+
+// The API is the only app allowed to receive the Supabase secret key.
+loadRootEnv({
+  allow: [
+    "REFFO_ENV",
+    "NEXT_PUBLIC_*",
+    "SUPABASE_SECRET_KEY",
+    "API_CORS_ORIGINS",
+    "CRON_SECRET",
+    "RATE_LIMIT_DISABLED",
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    "RESEND_API_KEY",
+    "EMAIL_FROM",
+  ],
+});
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  transpilePackages: ["@reffo/database", "@reffo/types", "@reffo/utils", "@reffo/validation"],
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders({ kind: "api" }) }];
+  },
+};
+
+export default nextConfig;
