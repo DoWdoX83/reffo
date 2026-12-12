@@ -1,31 +1,25 @@
-import type { StageCategory } from "@reffo/types";
-import { Card, CardTitle, cn } from "@reffo/ui";
+import { Card, CardTitle } from "@reffo/ui";
 import { formatMoney } from "@reffo/utils";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Receipt } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { CommissionBreakdown } from "@/components/commission-breakdown";
+import { StageProgress } from "@/components/stage-progress";
 import { StageBadge } from "@/components/stage-badge";
-import { getDeal } from "@/lib/api";
+import { getDeal, getDealCommission } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Affaire" };
 
-const DOTS: Record<StageCategory, string> = {
-  new: "bg-accent",
-  in_progress: "bg-accent",
-  won: "bg-info",
-  completed: "bg-success",
-  lost: "bg-danger",
-};
-
 export default async function DealPage({ params }: PageProps<"/deals/[dealId]">) {
   const { dealId } = await params;
-  const [deal, t, format] = await Promise.all([
+  const [deal, commission, t, tCommission, format] = await Promise.all([
     getDeal(dealId),
+    getDealCommission(dealId),
     getTranslations("partnerDeals.detail"),
+    getTranslations("dealCommission"),
     getFormatter(),
   ]);
-  const history = [...deal.history].reverse();
 
   const rows: { label: string; value: string | null }[] = [
     { label: t("prospectName"), value: deal.prospectName },
@@ -86,39 +80,43 @@ export default async function DealPage({ params }: PageProps<"/deals/[dealId]">)
           )}
         </Card>
 
-        <Card className="flex flex-col gap-4 p-5">
-          <CardTitle>{t("timeline")}</CardTitle>
-          <ol className="flex flex-col">
-            {history.map((event, index) => (
-              <li key={`${event.at}-${index}`} className="relative flex gap-3 pb-5 last:pb-0">
-                {index < history.length - 1 && (
-                  <span
-                    className="bg-border absolute top-3 left-[5px] h-full w-px"
-                    aria-hidden="true"
-                  />
-                )}
-                <span
-                  className={cn(
-                    "ring-surface relative mt-1.5 size-[11px] shrink-0 rounded-full ring-4",
-                    index === 0 ? DOTS[event.stageCategory] : "bg-border-strong",
-                  )}
-                  aria-hidden="true"
-                />
-                <div className="flex flex-col">
-                  <span className={cn("text-sm", index === 0 && "font-semibold")}>
-                    {event.stageName}
-                  </span>
-                  <span className="text-fg-muted text-xs">
-                    {format.dateTime(new Date(event.at), {
-                      dateStyle: "medium",
-                      timeStyle: "short",
+        <div className="flex flex-col gap-4">
+          <Card className="flex flex-col gap-3 p-5">
+            <CardTitle>{tCommission("title")}</CardTitle>
+            {commission ? (
+              <>
+                <CommissionBreakdown commission={commission} />
+                {commission.statement && (
+                  <Link
+                    href={`/payments/${commission.statement.periodMonth.slice(0, 7)}`}
+                    className="border-border text-primary flex items-center gap-1.5 border-t pt-3 text-sm font-medium hover:underline"
+                  >
+                    <Receipt className="size-4" aria-hidden="true" />
+                    {tCommission("statement", {
+                      number: commission.statement.number,
+                      date: format.dateTime(new Date(`${commission.statement.paidOn}T00:00:00Z`), {
+                        dateStyle: "long",
+                        timeZone: "UTC",
+                      }),
                     })}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Card>
+                  </Link>
+                )}
+              </>
+            ) : (
+              <p className="text-fg-muted text-sm">
+                {tCommission(
+                  deal.stageCategory === "won" || deal.stageCategory === "completed"
+                    ? "none"
+                    : "notSigned",
+                )}
+              </p>
+            )}
+          </Card>
+          <Card className="flex flex-col gap-4 p-5">
+            <CardTitle>{t("timeline")}</CardTitle>
+            <StageProgress history={deal.history} />
+          </Card>
+        </div>
       </div>
     </div>
   );

@@ -11,10 +11,7 @@ import { useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { submitDealAction } from "@/lib/actions";
 
-type Company = { partnerId: string; name: string; dealTypes: PartnerDealType[] };
-
 type FormValues = {
-  partnerId: string;
   title: string;
   prospectName: string;
   prospectCompany: string;
@@ -27,11 +24,11 @@ type FormValues = {
 };
 
 export function SubmitDealForm({
-  companies,
-  initialPartnerId,
+  partnerId,
+  dealTypes,
 }: {
-  companies: Company[];
-  initialPartnerId?: string;
+  partnerId: string;
+  dealTypes: PartnerDealType[];
 }) {
   const t = useTranslations("partnerDeals.new");
   const router = useRouter();
@@ -39,7 +36,6 @@ export function SubmitDealForm({
   const [pending, startTransition] = useTransition();
   const form = useForm<FormValues>({
     defaultValues: {
-      partnerId: initialPartnerId ?? (companies.length === 1 ? companies[0]!.partnerId : ""),
       title: "",
       prospectName: "",
       prospectCompany: "",
@@ -52,8 +48,12 @@ export function SubmitDealForm({
     },
   });
   const { errors } = form.formState;
-  const partnerId = form.watch("partnerId");
-  const dealTypes = companies.find((c) => c.partnerId === partnerId)?.dealTypes ?? [];
+  const [title, prospectName, prospectConsent] = form.watch([
+    "title",
+    "prospectName",
+    "prospectConsent",
+  ]);
+  const requiredFilled = Boolean(title.trim()) && Boolean(prospectName.trim()) && prospectConsent;
 
   const submit = form.handleSubmit((values) => {
     setError(null);
@@ -64,7 +64,7 @@ export function SubmitDealForm({
     }
     startTransition(async () => {
       const result = await submitDealAction({
-        partnerId: values.partnerId,
+        partnerId,
         title: values.title,
         prospectName: values.prospectName,
         prospectCompany: values.prospectCompany,
@@ -95,27 +95,6 @@ export function SubmitDealForm({
     <form noValidate onSubmit={submit} className="flex flex-col gap-5">
       {error && <Alert tone="danger">{error}</Alert>}
       <fieldset disabled={pending} className="flex flex-col gap-5">
-        {companies.length > 1 && (
-          <Field label={t("company")} error={errors.partnerId?.message}>
-            <Controller
-              control={form.control}
-              name="partnerId"
-              rules={required(t("companyRequired"))}
-              render={({ field }) => (
-                <Select
-                  value={field.value}
-                  onValueChange={(v) => {
-                    field.onChange(v);
-                    form.setValue("dealTypeId", "");
-                  }}
-                  placeholder={t("companyPlaceholder")}
-                  options={companies.map((c) => ({ value: c.partnerId, label: c.name }))}
-                />
-              )}
-            />
-          </Field>
-        )}
-
         <Field label={t("dealTitle")} hint={t("dealTitleHint")} error={errors.title?.message}>
           <Input {...form.register("title", required(t("dealTitleRequired")))} maxLength={160} />
         </Field>
@@ -205,7 +184,7 @@ export function SubmitDealForm({
         <Button asChild variant="ghost">
           <Link href="/deals">{t("cancel")}</Link>
         </Button>
-        <Button type="submit" loading={pending}>
+        <Button type="submit" loading={pending} disabled={!requiredFilled}>
           <Send aria-hidden="true" />
           {t("submit")}
         </Button>

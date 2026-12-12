@@ -8,13 +8,15 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
+  Button,
   CardTitle,
   EmptyState,
 } from "@reffo/ui";
 import { formatMoney } from "@reffo/utils";
-import { Receipt } from "lucide-react";
+import { ArrowRight, Receipt } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
+import Link from "next/link";
 import { getBillingHistory, getOrganization } from "@/lib/api";
 import { ManageButton, SubscribeForm } from "./billing-actions";
 import { InvoicesTable } from "./invoices-table";
@@ -89,7 +91,28 @@ export default async function BillingPage({
         <p className="text-fg-muted">{t("subtitle")}</p>
       </div>
 
-      {checkout === "success" && <Alert tone="success">{t("checkoutSuccess")}</Alert>}
+      {!connected && canManage && checkout !== "canceled" && (
+        <Alert tone="info" title={t("welcome.title")}>
+          {t("welcome.description")}
+        </Alert>
+      )}
+      {checkout === "success" && (
+        <Alert
+          tone="success"
+          action={
+            subscribed && (
+              <Button asChild size="sm">
+                <Link href={`/o/${organization.id}`}>
+                  {t("goToHome")}
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            )
+          }
+        >
+          {t("checkoutSuccess")}
+        </Alert>
+      )}
       {checkout === "canceled" && <Alert tone="info">{t("checkoutCanceled")}</Alert>}
       <Card>
         <CardHeader>

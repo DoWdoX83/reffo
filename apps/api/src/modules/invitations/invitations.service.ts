@@ -6,6 +6,7 @@ import { uuidSchema } from "@reffo/validation";
 import { databaseConfig, env } from "@/config/env";
 import { AppError } from "@/errors/app-error";
 import type { AuthedContext } from "@/lib/http/route";
+import type { AuthUser } from "@/security/authenticate";
 import { requireWrite } from "@/modules/organizations/organizations.policy";
 
 const TOKEN = /^[A-Za-z0-9_-]{32,128}$/;
@@ -50,6 +51,20 @@ export const invitationsService = {
       throw new AppError("INVALID_STATE", "Ce partenaire a déjà accès à son espace.");
     }
 
+    const { data: contract, error: contractError } = await ctx.db
+      .from("partner_contracts")
+      .select("id")
+      .eq("partner_id", partner.id)
+      .eq("status", "awaiting_partner")
+      .maybeSingle();
+    if (contractError) throw contractError;
+    if (!contract) {
+      throw new AppError(
+        "INVALID_STATE",
+        "Signez d'abord le contrat d'apporteur avant de générer l'invitation.",
+      );
+    }
+
     const { data: invitationId, error: inviteError } = await ctx.db.rpc("create_invitation", {
       p_organization_id: access.organizationId,
       p_kind: "partner",
@@ -80,12 +95,25 @@ export const invitationsService = {
     };
   },
 
-  async preview(rawToken: string): Promise<InvitationPreview> {
-    const { data, error } = await service().rpc("invitation_preview", {
-      p_token: parseToken(rawToken),
-    });
+  async preview(rawToken: string, user: AuthUser | null): Promise<InvitationPreview> {
+    const token = parseToken(rawToken);
+    const { data, error } = await service().rpc("invitation_preview", { p_token: token });
     if (error) throw error;
     if (!data) throw new AppError("INVITATION_INVALID");
+
+    let forCurrentUser: boolean | null = null;
+    let invitationId: string | null = null;
+    if (user) {
+      const { data: invitation, error: emailError } = await service()
+        .from("invitations")
+        .select("id, email")
+        .eq("token_hash", createHash("sha256").update(token).digest("hex"))
+        .maybeSingle();
+      if (emailError) throw emailError;
+      forCurrentUser =
+        Boolean(user.email) && invitation?.email.toLowerCase() === user.email?.toLowerCase();
+      if (forCurrentUser) invitationId = invitation?.id ?? null;
+    }
     const row = data as {
       kind: InvitationPreview["kind"];
       status: InvitationPreview["status"];
@@ -101,6 +129,8 @@ export const invitationsService = {
       partnerDisplayName: row.partner_display_name,
       emailHint: row.email_hint,
       expiresAt: row.expires_at,
+      forCurrentUser,
+      invitationId,
     };
   },
 

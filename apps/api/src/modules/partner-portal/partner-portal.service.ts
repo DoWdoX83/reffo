@@ -130,6 +130,8 @@ export const partnerPortalService = {
     if (error) throw error;
     return (data ?? []).map((row) => ({
       id: row.id,
+      partnerId: row.partner_id,
+      contractId: row.contract_id,
       organizationName: row.organization_name,
       partnerDisplayName: row.partner_display_name,
       expiresAt: row.expires_at,

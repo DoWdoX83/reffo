@@ -1,11 +1,19 @@
-import { Avatar, Badge, Card, CardContent, CardHeader, CardTitle } from "@reffo/ui";
-import { ArrowLeft, Building2, User } from "lucide-react";
+import { Alert, Avatar, Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@reffo/ui";
+import { ArrowLeft, Building2, FileText, User } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getOrganization, getPartner } from "@/lib/api";
+import { ContractStatusBadge } from "@/components/contract-status-badge";
+import {
+  getCommissionMandate,
+  getOrganization,
+  getPartner,
+  getPartnerContract,
+  listCommissionRules,
+} from "@/lib/api";
 import { PartnerStatusBadge } from "../partner-status";
+import { DeletePartnerButton } from "./delete-partner-button";
 import { InvitePartnerDialog } from "./invite-partner-dialog";
 
 export async function generateMetadata({
@@ -29,16 +37,32 @@ export default async function PartnerPage({
   params,
 }: PageProps<"/o/[orgId]/partners/[partnerId]">) {
   const { orgId, partnerId } = await params;
-  const [partner, organization, t, format] = await Promise.all([
+  const [partner, organization, contract, t, tContract, format] = await Promise.all([
     getPartner(orgId, partnerId),
     getOrganization(orgId),
+    getPartnerContract(orgId, partnerId),
     getTranslations("partners"),
+    getTranslations("contracts"),
     getFormatter(),
   ]);
   const canInvite =
     !partner.hasAccount &&
     partner.status !== "archived" &&
-    organization.permissions.includes("invitations.manage");
+    organization.permissions.includes("invitations.manage") &&
+    organization.entitlements.access === "full";
+  const mandateMissing =
+    canInvite &&
+    organization.commissionPayoutMode === "stripe_connect" &&
+    organization.permissions.includes("payments.read") &&
+    !(await getCommissionMandate(orgId));
+  const canDelete =
+    partner.dealCount === 0 &&
+    contract?.status !== "signed" &&
+    organization.permissions.includes("partners.archive");
+  const rules =
+    canInvite && contract?.status !== "awaiting_partner" ? await listCommissionRules(orgId) : [];
+  const dateOf = (value: string | null) =>
+    value ? format.dateTime(new Date(value), { dateStyle: "long" }) : null;
   const missing = <span className="text-fg-subtle font-normal">{t("detail.notProvided")}</span>;
   const contactPerson = [partner.firstName, partner.lastName].filter(Boolean).join(" ");
 
@@ -68,14 +92,37 @@ export default async function PartnerPage({
             </Badge>
           </div>
         </div>
-        {canInvite && (
-          <InvitePartnerDialog
-            organizationId={orgId}
-            partnerId={partner.id}
-            email={partner.email}
-          />
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {canDelete && (
+            <DeletePartnerButton
+              organizationId={orgId}
+              partnerId={partner.id}
+              name={partner.displayName}
+            />
+          )}
+          {canInvite && !mandateMissing && (
+            <InvitePartnerDialog
+              organizationId={orgId}
+              partnerId={partner.id}
+              email={partner.email}
+              rules={rules}
+              contract={contract}
+            />
+          )}
+        </div>
       </div>
+
+      {mandateMissing && (
+        <Alert tone="warning">
+          {t.rich("invite.mandateRequired", {
+            link: (chunks) => (
+              <Link href={`/o/${orgId}/commissions`} className="font-medium underline">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </Alert>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
@@ -133,6 +180,42 @@ export default async function PartnerPage({
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+          <CardTitle>{tContract("cardTitle")}</CardTitle>
+          {contract && <ContractStatusBadge status={contract.status} />}
+        </CardHeader>
+        <CardContent>
+          {!contract ? (
+            <p className="text-fg-muted text-sm">{tContract("none")}</p>
+          ) : (
+            <div className="flex flex-col gap-4">
+              <dl className="flex flex-col gap-3">
+                <Row label={tContract("reference")}>{contract.reference}</Row>
+                <Row label={tContract("rule")}>
+                  {contract.content.commission.ruleName}
+                  <span className="text-fg-muted block font-normal">
+                    {contract.content.commission.summary}
+                  </span>
+                </Row>
+                <Row label={tContract("companySignedAt")}>
+                  {dateOf(contract.companySignedAt) ?? missing}
+                </Row>
+                <Row label={tContract("partnerSignedAt")}>
+                  {dateOf(contract.partnerSignedAt) ?? missing}
+                </Row>
+              </dl>
+              <Button asChild variant="secondary" className="w-fit">
+                <Link href={`/o/${orgId}/partners/${partnerId}/contract`}>
+                  <FileText aria-hidden="true" />
+                  {tContract("view")}
+                </Link>
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

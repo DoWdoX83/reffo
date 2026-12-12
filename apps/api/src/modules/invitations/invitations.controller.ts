@@ -16,7 +16,7 @@ export const createPartnerInvitation = authed(
 );
 
 export const previewInvitation = publicRoute(
-  async (ctx) => ok(await invitationsService.preview(ctx.params.token ?? "")),
+  async (ctx) => ok(await invitationsService.preview(ctx.params.token ?? "", ctx.user)),
   { rateLimit: "public" },
 );
 

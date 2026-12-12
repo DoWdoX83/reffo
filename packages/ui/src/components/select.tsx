@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useFieldControl } from "./field";
 import { controlClasses } from "./input";
@@ -12,6 +12,8 @@ export type SelectOption = { value: string; label: string; disabled?: boolean };
 type SelectProps = Omit<ComponentProps<typeof SelectPrimitive.Root>, "children"> & {
   options: SelectOption[];
   placeholder?: string;
+  /** Trigger content for the selected value, when it differs from the option label. */
+  renderValue?: (value: string) => ReactNode;
   id?: string;
   className?: string;
   "aria-invalid"?: boolean;
@@ -19,7 +21,14 @@ type SelectProps = Omit<ComponentProps<typeof SelectPrimitive.Root>, "children">
 };
 
 /** Accessible single select (Radix). Works with Field for label/error wiring. */
-export function Select({ options, placeholder, id, className, ...props }: SelectProps) {
+export function Select({
+  options,
+  placeholder,
+  renderValue,
+  id,
+  className,
+  ...props
+}: SelectProps) {
   const { "aria-invalid": invalid, "aria-describedby": describedBy, ...root } = props;
   const field = useFieldControl();
   return (
@@ -34,7 +43,9 @@ export function Select({ options, placeholder, id, className, ...props }: Select
           className,
         )}
       >
-        <SelectPrimitive.Value placeholder={placeholder} />
+        <SelectPrimitive.Value placeholder={placeholder}>
+          {renderValue && root.value ? renderValue(root.value) : undefined}
+        </SelectPrimitive.Value>
         <SelectPrimitive.Icon>
           <ChevronDown className="text-fg-subtle size-4" />
         </SelectPrimitive.Icon>

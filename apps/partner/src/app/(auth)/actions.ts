@@ -57,3 +57,10 @@ export async function signOutAction() {
   await signOut(APP);
   redirect("/sign-in");
 }
+
+/** Signs out then comes back to the invitation, to use the invited address. */
+export async function switchAccountAction(token: string) {
+  await signOut(APP);
+  const next = /^[A-Za-z0-9_-]{32,128}$/.test(token) ? `/invitations/${token}` : "/";
+  redirect(`/sign-in?next=${encodeURIComponent(next)}`);
+}

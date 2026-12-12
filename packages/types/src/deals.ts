@@ -1,3 +1,4 @@
+import type { DealCommission } from "./commissions";
 import type { CurrencyCode, StageCategory } from "./organizations";
 
 /** A deal as seen by the partner who brought it (no internal data). */
@@ -34,6 +35,9 @@ export type PartnerDealType = { id: string; name: string };
 /** A pending partner invitation addressed to the signed-in user. */
 export type PendingPartnerInvitation = {
   id: string;
+  partnerId: string;
+  /** Contract to sign before joining (null if the company has not signed one yet). */
+  contractId: string | null;
   organizationName: string;
   partnerDisplayName: string;
   expiresAt: string;
@@ -48,6 +52,10 @@ export type InvitationPreview = {
   partnerDisplayName: string | null;
   emailHint: string;
   expiresAt: string;
+  /** Whether the signed-in user's e-mail is the invited one; null when signed out. */
+  forCurrentUser: boolean | null;
+  /** Only when `forCurrentUser` is true. */
+  invitationId: string | null;
 };
 
 /** A partner invitation link created by the company, to share with the partner. */
@@ -73,6 +81,17 @@ export type CompanyDeal = {
   stageId: string;
   source: "company" | "partner";
   estimatedAmountMinor: number | null;
+  /** Amount entered when the deal was signed. */
+  finalAmountMinor: number | null;
   currency: CurrencyCode;
   createdAt: string;
+  /** null until the deal is signed, or when the caller cannot read commissions. */
+  commission: DealCommission | null;
+};
+
+export type CompanyDealDetail = CompanyDeal & {
+  prospectEmail: string | null;
+  prospectPhone: string | null;
+  description: string | null;
+  history: DealStageEvent[];
 };

@@ -35,5 +35,9 @@ export const submitPartnerDealSchema = z.object({
 });
 export type SubmitPartnerDealInput = z.input<typeof submitPartnerDealSchema>;
 
-export const updateDealStageSchema = z.object({ stageId: uuidSchema });
+export const updateDealStageSchema = z.object({
+  stageId: uuidSchema,
+  /** Signed amount (excl. tax), asked when the deal moves to a signed stage. */
+  finalAmountMinor: amountMinorSchema.optional(),
+});
 export type UpdateDealStageInput = z.infer<typeof updateDealStageSchema>;

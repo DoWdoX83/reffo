@@ -40,8 +40,11 @@ const plain = (status: number, body: string) =>
  */
 export async function stripeWebhook(request: Request): Promise<Response> {
   const log = createLogger({ requestId: crypto.randomUUID(), path: "/v1/billing/webhooks/stripe" });
-  const secret = env().STRIPE_WEBHOOK_SECRET;
-  if (!secret || !env().STRIPE_SECRET_KEY) {
+  // The platform endpoint and the Connect endpoint (connected accounts) sign differently.
+  const secrets = [env().STRIPE_WEBHOOK_SECRET, env().STRIPE_CONNECT_WEBHOOK_SECRET].filter(
+    (s): s is string => Boolean(s),
+  );
+  if (!secrets.length || !env().STRIPE_SECRET_KEY) {
     log.error("stripe.webhook.not_configured");
     return plain(503, "not configured");
   }
@@ -50,10 +53,16 @@ export async function stripeWebhook(request: Request): Promise<Response> {
   const payload = await request.text();
   if (payload.length > MAX_WEBHOOK_BYTES) return plain(413, "payload too large");
 
-  let event: Stripe.Event;
-  try {
-    event = await stripe().webhooks.constructEventAsync(payload, signature, secret);
-  } catch {
+  let event: Stripe.Event | undefined;
+  for (const secret of secrets) {
+    try {
+      event = await stripe().webhooks.constructEventAsync(payload, signature, secret);
+      break;
+    } catch {
+      // Try the next endpoint secret.
+    }
+  }
+  if (!event) {
     log.warn("stripe.webhook.invalid_signature");
     return plain(400, "invalid signature");
   }

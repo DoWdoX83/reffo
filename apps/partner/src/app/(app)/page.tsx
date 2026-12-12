@@ -1,22 +1,34 @@
-import { Button, Card, CardTitle, EmptyState } from "@reffo/ui";
+import { Card, CardTitle, EmptyState } from "@reffo/ui";
 import { ArrowRight, BadgeCheck, BriefcaseBusiness, Hourglass, Send, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { DealsTable } from "@/components/deals-table";
 import { KpiCard } from "@/components/kpi-card";
+import { NewDealButton } from "@/components/new-deal-button";
+import { InvitationDialog } from "@/components/invitation-dialog";
 import { PendingInvitations } from "@/components/pending-invitations";
-import { getMe, listDeals, listPendingInvitations } from "@/lib/api";
+import { getInvitationPreview, getMe, listDeals, listPendingInvitations } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Accueil" };
 
-export default async function PartnerHome() {
-  const [me, deals, invitations, t] = await Promise.all([
+export default async function PartnerHome({ searchParams }: PageProps<"/">) {
+  const { invitation: token } = await searchParams;
+  const [me, deals, invitations, preview, t] = await Promise.all([
     getMe(),
     listDeals(),
     listPendingInvitations(),
+    typeof token === "string" ? getInvitationPreview(token) : null,
     getTranslations("partnerHome"),
   ]);
+  const invitationToOpen =
+    typeof token === "string" &&
+    preview?.kind === "partner" &&
+    preview.status === "pending" &&
+    preview.forCurrentUser &&
+    preview.invitationId
+      ? { invitationId: preview.invitationId, preview }
+      : null;
   const firstName = me.fullName?.split(" ")[0];
   const hasCompanies = me.partnerRelationships.length > 0;
   const inProgress = deals.filter(
@@ -26,6 +38,12 @@ export default async function PartnerHome() {
 
   return (
     <div className="flex flex-col gap-6">
+      {invitationToOpen && (
+        <InvitationDialog
+          invitationId={invitationToOpen.invitationId}
+          preview={invitationToOpen.preview}
+        />
+      )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -34,12 +52,10 @@ export default async function PartnerHome() {
           <p className="text-fg-muted">{t("subtitle")}</p>
         </div>
         {hasCompanies && (
-          <Button asChild>
-            <Link href="/deals/new">
-              <Send aria-hidden="true" />
-              {t("submitDeal")}
-            </Link>
-          </Button>
+          <NewDealButton>
+            <Send aria-hidden="true" />
+            {t("submitDeal")}
+          </NewDealButton>
         )}
       </div>
 
@@ -86,11 +102,7 @@ export default async function PartnerHome() {
                   icon={BriefcaseBusiness}
                   title={t("recent.emptyTitle")}
                   description={t("recent.emptyDescription")}
-                  action={
-                    <Button asChild variant="secondary">
-                      <Link href="/deals/new">{t("submitDeal")}</Link>
-                    </Button>
-                  }
+                  action={<NewDealButton variant="secondary">{t("submitDeal")}</NewDealButton>}
                   className="py-8"
                 />
               ) : (

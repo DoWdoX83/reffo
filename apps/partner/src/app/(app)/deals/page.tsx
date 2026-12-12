@@ -1,9 +1,9 @@
-import { Button, Card, EmptyState } from "@reffo/ui";
+import { Card, EmptyState } from "@reffo/ui";
 import { BriefcaseBusiness, Send } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { DealsTable } from "@/components/deals-table";
+import { NewDealButton } from "@/components/new-deal-button";
 import { getMe, listDeals } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Mes affaires" };
@@ -20,12 +20,10 @@ export default async function DealsPage() {
           <p className="text-fg-muted">{t("subtitle")}</p>
         </div>
         {hasCompanies && (
-          <Button asChild>
-            <Link href="/deals/new">
-              <Send aria-hidden="true" />
-              {t("submit")}
-            </Link>
-          </Button>
+          <NewDealButton>
+            <Send aria-hidden="true" />
+            {t("submit")}
+          </NewDealButton>
         )}
       </div>
 

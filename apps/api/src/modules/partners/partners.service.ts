@@ -36,10 +36,42 @@ export const partnersService = {
     const access = await requirePermission(ctx, organizationId, "partners.read");
     const partnerId = uuidSchema.safeParse(rawPartnerId);
     if (!partnerId.success) throw new AppError("NOT_FOUND");
+    const [{ data, error }, deals] = await Promise.all([
+      repo.findById(ctx.db, access.organizationId, partnerId.data),
+      ctx.db
+        .from("deals")
+        .select("id", { count: "exact", head: true })
+        .eq("organization_id", access.organizationId)
+        .eq("partner_id", partnerId.data),
+    ]);
+    if (error) throw error;
+    if (deals.error) throw deals.error;
+    if (!data) throw new AppError("NOT_FOUND");
+    return toPartnerDetail(data, deals.count ?? 0);
+  },
+
+  /** Deletes a partner without deals (the database refuses otherwise). */
+  async remove(ctx: AuthedContext, organizationId: string, rawPartnerId: string): Promise<void> {
+    const access = await requirePermission(ctx, organizationId, "partners.archive");
+    const partnerId = uuidSchema.safeParse(rawPartnerId);
+    if (!partnerId.success) throw new AppError("NOT_FOUND");
     const { data, error } = await repo.findById(ctx.db, access.organizationId, partnerId.data);
     if (error) throw error;
     if (!data) throw new AppError("NOT_FOUND");
-    return toPartnerDetail(data);
+    const deleted = await ctx.db.rpc("delete_partner", { p_partner_id: partnerId.data });
+    if (deleted.error?.message.includes("has deals")) {
+      throw new AppError(
+        "INVALID_STATE",
+        "Ce partenaire a des affaires : il ne peut pas être supprimé.",
+      );
+    }
+    if (deleted.error?.message.includes("signed contract")) {
+      throw new AppError(
+        "INVALID_STATE",
+        "Ce partenaire a signé son contrat : il ne peut pas être supprimé.",
+      );
+    }
+    if (deleted.error) throw deleted.error;
   },
 
   /** Partners are created active: the relationship exists before any invitation. */

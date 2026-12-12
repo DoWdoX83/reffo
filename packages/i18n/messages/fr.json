@@ -213,7 +213,12 @@
     "manageDescription": "Modifier le compte bancaire, télécharger les factures ou résilier.",
     "ownerOnly": "Seul le propriétaire de l'organisation peut gérer l'abonnement.",
     "checkoutSuccess": "Merci ! Votre mandat de prélèvement est enregistré. Le statut se met à jour dès que Stripe confirme le paiement.",
-    "checkoutCanceled": "Le paiement a été annulé. Aucun prélèvement n'a été effectué."
+    "checkoutCanceled": "Le paiement a été annulé. Aucun prélèvement n'a été effectué.",
+    "welcome": {
+      "title": "Dernière étape : activez votre abonnement",
+      "description": "Choisissez votre formule puis signez le mandat de prélèvement SEPA. Vous pourrez ensuite configurer vos commissions et ajouter vos premiers partenaires."
+    },
+    "goToHome": "Accéder à mon espace"
   },
   "entitlements": {
     "trial": "Essai gratuit : {days, plural, =0 {dernier jour} one {# jour restant} other {# jours restants}}",
@@ -257,7 +262,30 @@
       "pending": "En attente",
       "empty": "Aucune commission cette année."
     },
-    "restricted": "Votre rôle ne permet pas de consulter ces informations."
+    "restricted": "Votre rôle ne permet pas de consulter ces informations.",
+    "gettingStarted": {
+      "title": "Bien démarrer",
+      "description": "Lancez votre réseau d’apporteurs en quelques minutes.",
+      "optional": "Facultatif",
+      "done": "Fait",
+      "hide": "Masquer",
+      "commission": {
+        "title": "Créer votre système de commission",
+        "description": "Pourcentage, montant fixe ou paliers : définissez comment vos apporteurs sont rémunérés.",
+        "cta": "Configurer"
+      },
+      "payoutMode": {
+        "title": "Choisir comment vous versez les commissions",
+        "description": "Hors plateforme ou via reffo. Ce choix est définitif.",
+        "cta": "Choisir",
+        "mandateDescription": "Signez le mandat de prélèvement SEPA pour que reffo verse les commissions de vos apporteurs."
+      },
+      "partner": {
+        "title": "Ajouter votre premier partenaire",
+        "description": "Créez sa fiche, puis invitez-le à signer son contrat d’apporteur.",
+        "cta": "Ajouter un partenaire"
+      }
+    }
   },
   "partners": {
     "title": "Partenaires",
@@ -331,7 +359,29 @@
       "linkLabel": "Lien d’invitation",
       "copy": "Copier",
       "copied": "Lien copié.",
-      "expires": "Ce lien est valable jusqu’au {date}. Générer un nouveau lien annule le précédent."
+      "expires": "Ce lien est valable jusqu’au {date}. Générer un nouveau lien annule le précédent.",
+      "resumeSigning": "Signer le contrat",
+      "ruleTitle": "Choisissez la règle de commission",
+      "ruleDescription": "Elle s’appliquera à toutes les affaires apportées par ce partenaire et figurera dans son contrat d’apporteur d’affaires.",
+      "ruleNotice": "Un contrat d’apporteur d’affaires est généré avec cette règle. Vous le signez en premier, puis votre partenaire le signe en acceptant l’invitation.",
+      "noRules": "Vous n’avez encore aucune règle de commission.",
+      "createRule": "Créer une règle",
+      "generateContract": "Générer le contrat",
+      "signTitle": "Signez le contrat d’apporteur d’affaires",
+      "signDescription": "Relisez le contrat, puis signez-le électroniquement avec le code reçu par e-mail (signature électronique avancée).",
+      "consent": "J’ai lu le contrat et je le signe au nom de mon entreprise. Je reconnais que cette signature électronique a la même valeur qu’une signature manuscrite.",
+      "changeRule": "Changer de règle",
+      "signed": "Contrat signé.",
+      "partnerWillSign": "Votre partenaire relira et signera le contrat avant de rejoindre votre espace.",
+      "retry": "Réessayer",
+      "mandateRequired": "Vous payez vos apporteurs via reffo : <link>signez d’abord le mandat de prélèvement SEPA</link> pour pouvoir inviter cet apporteur."
+    },
+    "delete": {
+      "button": "Supprimer",
+      "title": "Supprimer {name} ?",
+      "description": "Ce partenaire n’a aucune affaire. Sa fiche, ses invitations et son contrat non finalisé seront définitivement supprimés. S’il a un espace apporteur, il perdra l’accès à votre entreprise.",
+      "confirm": "Supprimer définitivement",
+      "done": "{name} a été supprimé."
     }
   },
   "comingSoon": {
@@ -351,7 +401,33 @@
       "prospect": "Prospect",
       "partner": "Apporteur",
       "stage": "Étape",
-      "date": "Date"
+      "date": "Date",
+      "commission": "Commission"
+    },
+    "detail": {
+      "back": "Affaires",
+      "fromPartner": "Apporteur",
+      "createdOn": "Créée le {date}",
+      "information": "Informations",
+      "prospectName": "Contact",
+      "prospectCompany": "Société",
+      "prospectEmail": "E-mail",
+      "prospectPhone": "Téléphone",
+      "dealType": "Type d’affaire",
+      "amount": "Montant estimé",
+      "description": "Description",
+      "partner": "Apporteur d’affaires",
+      "commission": "Commission",
+      "timeline": "Suivi",
+      "finalAmount": "Montant signé"
+    },
+    "signDialog": {
+      "title": "Affaire signée",
+      "description": "Indiquez le montant signé : la commission de l’apporteur est calculée automatiquement à partir de ce montant.",
+      "amount": "Montant signé (€ HT)",
+      "amountHint": "Prérempli avec le montant estimé.",
+      "invalid": "Saisissez un montant valide.",
+      "submit": "Confirmer la signature"
     }
   },
   "partnerAuth": {
@@ -367,14 +443,16 @@
     "nav": {
       "home": "Accueil",
       "deals": "Mes affaires",
-      "companies": "Entreprises"
+      "companies": "Entreprises",
+      "payments": "Paiements"
     },
     "space": "Espace apporteur",
     "companies": "{count, plural, =0 {Aucune entreprise} =1 {# entreprise partenaire} other {# entreprises partenaires}}",
     "submitDeal": "Transmettre une affaire",
     "account": "Mon compte",
     "collapse": "Réduire le menu",
-    "openMenu": "Ouvrir le menu"
+    "openMenu": "Ouvrir le menu",
+    "pendingInvitations": "{count, plural, =1 {# invitation en attente} other {# invitations en attente}}"
   },
   "partnerHome": {
     "greeting": "Bonjour {name} 👋",
@@ -383,9 +461,8 @@
     "submitDeal": "Transmettre une affaire",
     "invitations": {
       "title": "{organization} vous invite à rejoindre son réseau d’apporteurs",
-      "description": "Acceptez pour transmettre des affaires et suivre leur avancement.",
-      "accept": "Accepter",
-      "accepted": "Invitation acceptée. Bienvenue !"
+      "description": "Relisez et signez votre contrat d’apporteur d’affaires pour rejoindre l’entreprise.",
+      "review": "Voir et signer le contrat"
     },
     "noCompany": {
       "title": "Aucune entreprise ne vous a encore rattaché",
@@ -420,9 +497,6 @@
     "new": {
       "title": "Transmettre une affaire",
       "subtitle": "Recommandez un prospect : l’entreprise est notifiée et vous suivez l’avancement ici.",
-      "company": "Entreprise",
-      "companyPlaceholder": "Choisir l’entreprise",
-      "companyRequired": "Choisissez l’entreprise à qui transmettre l’affaire.",
       "dealTitle": "Besoin du prospect",
       "dealTitleHint": "En quelques mots, par exemple « Rénovation de toiture » ou « Assurance flotte auto ».",
       "dealTitleRequired": "Décrivez le besoin en quelques mots.",
@@ -442,7 +516,17 @@
       "consentRequired": "Vous devez confirmer l’accord du prospect.",
       "cancel": "Annuler",
       "submit": "Transmettre",
-      "submitted": "Affaire transmise."
+      "submitted": "Affaire transmise.",
+      "changeCompany": "Changer d’entreprise",
+      "payoutRequired": {
+        "title": "Configurez votre compte de versement",
+        "description": "{company} vous verse vos commissions via reffo, avec Stripe. Pour pouvoir lui transmettre des affaires, configurez d’abord votre compte de versement Stripe Connect.",
+        "action": "Configurer mon compte de versement",
+        "resume": "Reprendre la configuration",
+        "expired": "Le lien Stripe a expiré : relancez la configuration.",
+        "pendingTitle": "Stripe vérifie vos informations",
+        "pendingDescription": "Vous pourrez transmettre des affaires dès que votre compte de versement sera validé, en général sous quelques minutes. Rechargez la page pour vérifier."
+      }
     },
     "detail": {
       "back": "Mes affaires",
@@ -456,6 +540,10 @@
       "amount": "Montant estimé",
       "description": "Contexte",
       "timeline": "Avancement"
+    },
+    "pickCompany": {
+      "title": "Pour quelle entreprise ?",
+      "description": "Choisissez l’entreprise à qui transmettre cette affaire."
     }
   },
   "partnerCompanies": {
@@ -463,8 +551,15 @@
     "subtitle": "Les entreprises avec lesquelles vous travaillez.",
     "emptyTitle": "Aucune entreprise pour le moment",
     "emptyDescription": "Communiquez votre adresse {email} à l’entreprise avec laquelle vous travaillez pour qu’elle vous invite.",
+    "emptyWithInvitations": "Vous avez des invitations en attente : acceptez-les pour rejoindre ces entreprises.",
+    "seeInvitations": "Voir les invitations",
+    "tabs": {
+      "companies": "Mes entreprises",
+      "invitations": "Invitations en attente"
+    },
     "deals": "{count, plural, =0 {Aucune affaire transmise} =1 {# affaire transmise} other {# affaires transmises}}",
-    "submit": "Transmettre une affaire"
+    "submit": "Transmettre une affaire",
+    "viewCompany": "Voir la fiche"
   },
   "partnerInvitation": {
     "title": "Rejoignez {organization} sur reffo.",
@@ -472,8 +567,9 @@
     "emailHint": "Invitation envoyée à {email}. Utilisez cette adresse pour créer votre compte ou vous connecter.",
     "signUp": "Créer mon compte",
     "signIn": "J’ai déjà un compte",
-    "accept": "Accepter l’invitation",
-    "accepted": "Invitation acceptée. Bienvenue !",
+    "later": "Plus tard",
+    "emailMismatch": "Cette invitation est destinée à {invited}, mais vous êtes connecté avec {current}. Connectez-vous ou créez un compte avec l’adresse invitée.",
+    "switchAccount": "Changer de compte",
     "goHome": "Aller à mon espace",
     "invalidTitle": "Lien invalide",
     "invalidDescription": "Ce lien d’invitation n’existe pas ou n’est plus valide. Demandez un nouveau lien à l’entreprise.",
@@ -483,6 +579,441 @@
       "accepted": "Cette invitation de {organization} a déjà été acceptée.",
       "revoked": "Cette invitation de {organization} a été annulée. Demandez un nouveau lien.",
       "expired": "Cette invitation de {organization} a expiré. Demandez un nouveau lien."
+    },
+    "contractNotice": "Vous allez relire et signer électroniquement votre contrat d’apporteur d’affaires avant de rejoindre l’entreprise.",
+    "review": "Voir et signer le contrat"
+  },
+  "partnerPayments": {
+    "title": "Paiements",
+    "subtitle": "Renseignez comment être payé, et retrouvez chaque mois les commissions qui vous ont été versées.",
+    "linkExpired": "Le lien de configuration a expiré. Reprenez la configuration pour en générer un nouveau.",
+    "activated": "Votre compte de paiement est actif : les entreprises peuvent désormais vous payer directement.",
+    "bankAccount": "Compte bancaire",
+    "needCompany": "Rejoignez d’abord une entreprise partenaire pour configurer vos paiements.",
+    "security": "La configuration est réalisée sur Stripe, notre prestataire de paiement. reffo ne stocke ni vos coordonnées bancaires ni vos pièces d’identité.",
+    "account": {
+      "title": "Compte de versement",
+      "not_started": "Renseignez vos informations et votre IBAN sur Stripe (environ 5 minutes). Les commissions vous seront ensuite versées directement sur votre compte bancaire.",
+      "incomplete": "Stripe a encore besoin de quelques informations pour activer vos paiements.",
+      "pending_verification": "Vos informations ont bien été transmises. Stripe les vérifie, cela prend généralement quelques minutes.",
+      "active": "Les entreprises peuvent vous payer directement : les commissions sont versées sur ce compte bancaire."
+    },
+    "status": {
+      "not_started": "Non configuré",
+      "incomplete": "À compléter",
+      "pending_verification": "Vérification en cours",
+      "active": "Actif"
+    },
+    "actions": {
+      "start": "Configurer mes paiements",
+      "resume": "Reprendre la configuration",
+      "dashboard": "Ouvrir mon espace Stripe"
+    },
+    "history": {
+      "title": "Paiements reçus",
+      "emptyTitle": "Aucun paiement reçu",
+      "emptyDescription": "Les commissions versées par les entreprises apparaîtront ici.",
+      "line": "{count, plural, one {# affaire} other {# affaires}} · {companies}",
+      "paid": "Payé"
+    },
+    "month": {
+      "print": "Imprimer / PDF",
+      "subtitle": "{count, plural, one {# affaire commissionnée} other {# affaires commissionnées}} · {amount}",
+      "deals": "Affaires payées",
+      "statements": "{count, plural, one {Relevé acquitté} other {Relevés acquittés}}"
+    },
+    "bank": {
+      "title": "Mon RIB",
+      "description": "{companies} vous paie par virement : votre RIB est affiché sur vos affaires pour que l’entreprise puisse vous régler.",
+      "descriptionGeneric": "Les entreprises qui vous paient par virement voient votre RIB sur vos affaires pour pouvoir vous régler.",
+      "status": {
+        "done": "Renseigné",
+        "missing": "À renseigner"
+      },
+      "document": "Votre RIB",
+      "fileHint": "PDF, PNG ou JPEG, 5 Mo maximum.",
+      "fileRequired": "Ajoutez votre RIB (PDF ou image).",
+      "fileType": "Le RIB doit être un PDF, un PNG ou un JPEG.",
+      "fileSize": "Le fichier ne doit pas dépasser 5 Mo.",
+      "save": "Enregistrer mon RIB",
+      "saved": "RIB enregistré.",
+      "privacy": "Votre RIB n’est visible que par les entreprises qui vous paient hors plateforme, et uniquement par les personnes habilitées à gérer les paiements.",
+      "replace": "Remplacer",
+      "updatedOn": "Déposé le {date}",
+      "dropzone": {
+        "choose": "Choisir un fichier",
+        "drag": "ou glissez-le ici",
+        "change": "Changer de fichier"
+      }
     }
+  },
+  "partnerCompany": {
+    "back": "Entreprises",
+    "deals": "{count, plural, =0 {Aucune affaire transmise} =1 {# affaire transmise} other {# affaires transmises}}",
+    "submit": "Transmettre une affaire",
+    "contractTitle": "Contrat d’apporteur d’affaires",
+    "signedOn": "Signé le {date}",
+    "print": "Imprimer / PDF",
+    "noContract": "Aucun contrat n’est associé à cette entreprise.",
+    "viewContract": "Voir le contrat signé"
+  },
+  "partnerJoin": {
+    "back": "Invitations en attente",
+    "title": "Rejoindre {organization}",
+    "subtitle": "Relisez votre contrat d’apporteur d’affaires puis signez-le pour rejoindre l’entreprise.",
+    "notReadyTitle": "Contrat en préparation",
+    "notReadyDescription": "{organization} doit d’abord signer votre contrat. Vous pourrez le signer dès qu’il sera prêt.",
+    "signTitle": "Signature électronique",
+    "signDescription": "Un code à usage unique est envoyé à votre adresse e-mail pour confirmer votre identité (signature électronique avancée).",
+    "consent": "J’ai lu et j’accepte le contrat d’apporteur d’affaires. Je reconnais que cette signature électronique a la même valeur qu’une signature manuscrite.",
+    "signAndJoin": "Signer et rejoindre",
+    "alreadySigned": "Vous avez déjà signé ce contrat.",
+    "join": "Rejoindre l’entreprise",
+    "joined": "Contrat signé. Bienvenue !"
+  },
+  "commissions": {
+    "title": "Commissions",
+    "subtitle": "Vos barèmes de commission : choisissez-en un pour chaque apporteur lors de son invitation.",
+    "add": "Nouvelle règle",
+    "created": "Règle créée.",
+    "updated": "Règle mise à jour.",
+    "archived": "Règle archivée.",
+    "edit": "Modifier",
+    "archive": "Archiver",
+    "archiveTitle": "Archiver « {name} » ?",
+    "archiveDescription": "Elle ne pourra plus être choisie pour de nouveaux apporteurs. Les contrats déjà signés ne changent pas.",
+    "version": "v{version}",
+    "empty": {
+      "title": "Aucune règle de commission",
+      "description": "Créez votre premier barème : pourcentage du montant de l’affaire, montant fixe ou paliers."
+    },
+    "bases": {
+      "revenue_percentage": "Pourcentage",
+      "fixed": "Montant fixe",
+      "tiered": "Paliers"
+    },
+    "summary": {
+      "revenue": "{rate} du montant HT",
+      "fixed": "{amount} HT par affaire",
+      "min": "Minimum {amount}",
+      "max": "Plafond {amount}",
+      "tiered": "{count} paliers selon {metric, select, deal_count {le nombre d’affaires signées} other {le CA cumulé}}",
+      "period": "{period, select, none {Cumul sans remise à zéro} year {Remise à zéro chaque année} quarter {Remise à zéro chaque trimestre} other {Remise à zéro chaque mois}}",
+      "mode": "{mode, select, progressive {Progressif} other {Rétroactif}}"
+    },
+    "form": {
+      "createTitle": "Nouvelle règle de commission",
+      "createDescription": "Configurez la rémunération de vos apporteurs en trois étapes. Le versement des commissions reste manuel.",
+      "editTitle": "Modifier la règle",
+      "editDescription": "Les modifications créent une nouvelle version du barème.",
+      "versionNotice": "Les contrats déjà signés conservent la version en vigueur au moment de leur signature.",
+      "name": "Nom",
+      "namePlaceholder": "Ex. Barème partenaires 2027",
+      "description": "Description",
+      "rate": "Pourcentage du montant HT de l’affaire",
+      "fixedAmount": "Montant par affaire (€ HT)",
+      "min": "Minimum (€)",
+      "minHint": "Commission minimale par affaire.",
+      "max": "Plafond (€)",
+      "maxHint": "Commission maximale par affaire.",
+      "submitCreate": "Créer la règle",
+      "submitEdit": "Enregistrer",
+      "stepOf": "Étape {current} sur {total}",
+      "steps": {
+        "basis": "Mode de rémunération",
+        "terms": "Barème",
+        "review": "Simulation et nom"
+      },
+      "basisQuestion": "Comment voulez-vous rémunérer vos apporteurs ?",
+      "next": "Continuer",
+      "back": "Retour",
+      "metric": "Les paliers dépendent de",
+      "metrics": {
+        "deal_count": {
+          "label": "Nombre d’affaires signées",
+          "hint": "Ex. de la 1re à la 5e affaire : 10 %, puis 15 %."
+        },
+        "revenue": {
+          "label": "Chiffre d’affaires apporté",
+          "hint": "Ex. jusqu’à 50 000 € de CA cumulé : 10 %, au-delà : 15 %."
+        }
+      },
+      "period": "Le compteur repart à zéro",
+      "periods": {
+        "year": "Chaque année civile",
+        "quarter": "Chaque trimestre",
+        "month": "Chaque mois",
+        "none": "Jamais (cumul depuis le début)"
+      },
+      "mode": "Quand un apporteur passe au palier supérieur",
+      "modes": {
+        "progressive": {
+          "label": "Progressif",
+          "hint": "Chaque affaire est payée au palier dans lequel elle se situe. Les affaires précédentes ne changent pas."
+        },
+        "retroactive": {
+          "label": "Rétroactif",
+          "hint": "Les affaires déjà signées sur la période sont réajustées au nouveau palier. Le complément s’ajoute à la commission de l’affaire qui fait passer le palier."
+        }
+      },
+      "tiersTitle": "Paliers",
+      "tier": "Palier {index}",
+      "tierFromCount": "À partir de l’affaire n°",
+      "tierFromRevenue": "À partir de (€ de CA cumulé)",
+      "tierStartCount": "Dès la 1re affaire",
+      "tierStartRevenue": "Dès le premier euro",
+      "tierKinds": {
+        "percentage": "Pourcentage",
+        "fixed": "Montant fixe"
+      },
+      "tierRate": "Taux (%)",
+      "tierFixed": "Montant (€ HT)",
+      "addTier": "Ajouter un palier",
+      "removeTier": "Supprimer le palier {index}",
+      "bounds": "Minimum et plafond",
+      "preview": {
+        "title": "Simulation",
+        "description": "Estimez ce que touchera un apporteur sur une période avec ce barème.",
+        "deals": "Affaires signées",
+        "average": "Montant moyen par affaire (€ HT)",
+        "total": "Total des commissions : {amount}",
+        "deal": "Affaire",
+        "tier": "Palier",
+        "commission": "Commission",
+        "catchUp": "dont {amount} de rattrapage",
+        "rank": "{rank, selectordinal, one {#re} other {#e}}"
+      },
+      "tierKind": "Calcul"
+    },
+    "basesHint": {
+      "revenue_percentage": "Un pourcentage du montant HT de chaque affaire signée.",
+      "fixed": "Le même montant pour chaque affaire signée.",
+      "tiered": "Une rémunération qui évolue avec le nombre d’affaires signées ou le chiffre d’affaires apporté."
+    },
+    "tiers": {
+      "countSingle": "La {from, selectordinal, one {#re} other {#e}} affaire",
+      "countBetween": "De la {from, selectordinal, one {#re} other {#e}} à la {to, selectordinal, one {#re} other {#e}} affaire",
+      "countFrom": "À partir de la {from, selectordinal, one {#re} other {#e}} affaire",
+      "revenueBelow": "CA cumulé inférieur à {to}",
+      "revenueBetween": "CA cumulé de {from} à {to}",
+      "revenueFrom": "CA cumulé à partir de {from}",
+      "percentage": "{rate} du montant HT",
+      "fixed": "{amount} HT par affaire"
+    },
+    "payoutMode": {
+      "title": "Versement des commissions",
+      "description": "Les commissions sont versées une fois par mois, pour les affaires encaissées le mois précédent.",
+      "required": "Choisissez comment vous payez vos apporteurs. Ce choix est définitif. Les commissions sont versées une fois par mois.",
+      "saved": "Mode de versement choisi.",
+      "soon": "Bientôt",
+      "modes": {
+        "off_platform": {
+          "label": "Hors plateforme",
+          "hint": "Vous payez vos apporteurs par vos propres moyens (virement…), puis vous marquez le mois comme payé : reffo génère le relevé acquitté."
+        },
+        "stripe_connect": {
+          "label": "Via reffo",
+          "hint": "Chaque mois, au jour que vous choisissez, reffo prélève sur votre compte (SEPA) les commissions des affaires encaissées, plus les frais de service, et les reverse aux apporteurs via Stripe."
+        }
+      },
+      "locked": "Définitif",
+      "confirm": {
+        "title": "Confirmer le mode de versement",
+        "description": "Vous allez verser les commissions de vos apporteurs en mode « {mode} ».",
+        "warning": "Ce choix est définitif : il ne pourra plus être modifié par la suite.",
+        "submit": "Confirmer ce choix"
+      },
+      "devChange": "Changer de mode (dev)",
+      "devHint": "Mode développement : vous pouvez changer de mode à tout moment, y compris vers le paiement via reffo. En production, ce choix est définitif.",
+      "current": "Actuel"
+    },
+    "mandate": {
+      "missing": "Signez le mandat de prélèvement SEPA pour que reffo prélève les commissions chaque mois. Tant qu’il n’est pas signé, vous ne pouvez pas inviter d’apporteurs.",
+      "setup": "Signer le mandat de prélèvement",
+      "replace": "Changer de compte",
+      "account": "Prélèvement SEPA sur le compte •••• {last4}",
+      "signedOn": "Mandat signé le {date}",
+      "active": "Actif"
+    },
+    "terms": {
+      "title": "Modalités du paiement via reffo",
+      "description": "Lisez attentivement ces conditions jusqu’en bas : elles s’appliquent à chaque prélèvement.",
+      "view": "Voir les modalités acceptées",
+      "day": {
+        "label": "Jour de prélèvement",
+        "hint": "Le jour du mois où reffo prélève vos commissions. Un changement ultérieur s’applique à partir du mois suivant.",
+        "option": "Le {day} de chaque mois",
+        "saved": "Le prélèvement aura lieu le {day} de chaque mois à partir du mois prochain.",
+        "restored": "Changement annulé : le prélèvement reste le {day} de chaque mois.",
+        "scheduled": "À partir de {month} · ce mois-ci, prélèvement le {current}",
+        "sentence": "Prélèvement le <strong>{day} de chaque mois</strong>",
+        "edit": "Modifier le jour de prélèvement"
+      },
+      "how": {
+        "title": "1. Fonctionnement",
+        "body": "Le <strong>{day} de chaque mois</strong>, reffo prélève sur votre compte bancaire, par prélèvement SEPA, le total des commissions des affaires dont vous avez indiqué l’encaissement les mois précédents et qui ne sont pas encore versées, <strong>augmenté des frais de service ci-dessous</strong>. reffo reverse ensuite à chaque apporteur sa part, via Stripe, notre prestataire de paiement agréé."
+      },
+      "fees": {
+        "title": "2. Frais de service appliqués à chaque prélèvement",
+        "intro": "Le paiement via reffo est facturé par des frais de service reffo, qui incluent les frais de paiement de Stripe (prélèvement SEPA, versement aux apporteurs). Ils s’ajoutent au montant des commissions et sont à votre charge :",
+        "partner": "pour chaque apporteur payé dans le mois : <strong>{rate} % du montant qui lui est versé, avec un minimum de {minimum}</strong>. Aucun autre frais n’est appliqué au prélèvement.",
+        "example": "Exemple : un mois où vous versez {first} à un apporteur et {second} à un autre, les frais s’élèvent à {fee} au total, prélevés en plus des commissions.",
+        "notes": "Les frais sont <strong>prélevés à chaque paiement mensuel</strong>, apparaissent sur la page Paiements avant chaque prélèvement et <strong>ne sont pas remboursables</strong> une fois le prélèvement effectué. Aucuns frais ne sont prélevés un mois sans commission à verser."
+      },
+      "mandate": {
+        "title": "3. Mandat de prélèvement SEPA",
+        "body": "Vous devez signer un mandat de prélèvement SEPA dédié aux commissions. Tant qu’il n’est pas signé, vous ne pouvez pas inviter d’apporteurs et aucune commission ne peut être versée. Vous pouvez changer de compte bancaire à tout moment."
+      },
+      "partners": {
+        "title": "4. Apporteurs",
+        "body": "Chaque apporteur doit configurer son compte de versement Stripe pour vous transmettre des affaires et recevoir ses commissions. Les commissions d’un apporteur dont le compte n’est pas actif au moment du prélèvement sont reportées au prélèvement suivant."
+      },
+      "delays": {
+        "title": "5. Délais",
+        "body": "Un prélèvement SEPA est confirmé en 3 à 5 jours ouvrés. Les apporteurs sont payés dès sa confirmation ; les fonds arrivent ensuite sur leur compte bancaire selon les délais habituels de Stripe et de leur banque."
+      },
+      "failures": {
+        "title": "6. Prélèvement refusé",
+        "body": "Si un prélèvement est refusé (provision insuffisante, compte clôturé…), les commissions concernées sont reportées au mois suivant et le motif s’affiche sur la page Paiements. Les éventuels frais de rejet de votre banque restent à votre charge."
+      },
+      "disputes": {
+        "title": "7. Contestation d’un prélèvement",
+        "body": "Vous pouvez contester un prélèvement auprès de votre banque. Les commissions déjà versées à vos apporteurs <strong>restent dues</strong> : une contestation ne les annule pas et les sommes correspondantes, frais de contestation compris, pourront vous être réclamées."
+      },
+      "statements": {
+        "title": "8. Relevés",
+        "body": "Pour chaque apporteur payé, un relevé de commissions acquitté est généré automatiquement et mis à disposition de l’apporteur et de votre entreprise."
+      },
+      "changes": {
+        "title": "9. Évolution des frais",
+        "body": "reffo pourra faire évoluer ces frais. Vous en serez informé et devrez accepter les nouvelles modalités avant qu’elles ne s’appliquent."
+      },
+      "final": {
+        "title": "10. Choix définitif",
+        "body": "Le paiement via reffo est <strong>définitif</strong> : vous ne pourrez plus revenir au paiement hors plateforme."
+      },
+      "consent": "J’ai lu l’intégralité de ces modalités et j’accepte le paiement via reffo, y compris les frais appliqués à chaque prélèvement mensuel.",
+      "scrollHint": "Faites défiler jusqu’en bas pour pouvoir accepter.",
+      "submit": "Accepter et choisir le paiement via reffo"
+    }
+  },
+  "contracts": {
+    "cardTitle": "Contrat d’apporteur d’affaires",
+    "none": "Aucun contrat. Il est généré quand vous invitez ce partenaire sur son espace.",
+    "reference": "Référence",
+    "rule": "Règle de commission",
+    "companySignedAt": "Signé par l’entreprise",
+    "partnerSignedAt": "Signé par l’apporteur",
+    "view": "Voir le contrat",
+    "print": "Imprimer / PDF",
+    "status": {
+      "awaiting_company": "À signer par vous",
+      "awaiting_partner": "En attente de l’apporteur",
+      "signed": "Signé",
+      "voided": "Annulé"
+    }
+  },
+  "stageProgress": {
+    "since": "Depuis le {date}"
+  },
+  "dealCommission": {
+    "title": "Commission",
+    "notSigned": "La commission sera calculée automatiquement à la signature de l’affaire.",
+    "none": "Aucune commission : l’apporteur n’a pas de contrat signé avec un barème de commission.",
+    "status": {
+      "forecast": "Prévisionnelle",
+      "pending": "En attente d’encaissement",
+      "to_validate": "À valider",
+      "validated": "Validée",
+      "payable": "À commissionner",
+      "partially_paid": "Partiellement versée",
+      "paid": "Commissionné",
+      "cancelled": "Annulée"
+    },
+    "base": "Montant signé",
+    "tier": "Palier {index} sur {count}",
+    "rank": "La {rank, selectordinal, one {#re} other {#e}} affaire signée {period, select, none {} year {de l’année} quarter {du trimestre} other {du mois}}",
+    "cumulative": "CA cumulé atteint : {amount}",
+    "tierAmount": "Commission du palier",
+    "catchUp": "Rattrapage des affaires précédentes",
+    "total": "Commission",
+    "paid": "Déjà versé : {amount}",
+    "statement": "Commissionné le {date} · relevé {number}",
+    "awaitingClient": "La commission passera « À commissionner » dès que vous aurez encaissé le paiement de votre client.",
+    "clientPaidOn": "Encaissée le {date} : la commission sera versée avec les paiements de {month}.",
+    "clientPaid": {
+      "trigger": "Marquer comme encaissée",
+      "title": "Paiement du client reçu",
+      "description": "Indiquez la date à laquelle vous avez encaissé le paiement de votre client. La commission de {amount} passera « À commissionner » et sera versée avec les paiements de ce mois-là.",
+      "paidOn": "Date d’encaissement",
+      "submit": "Confirmer l’encaissement",
+      "success": "Encaissement enregistré : la commission est à commissionner.",
+      "undo": "Annuler l’encaissement",
+      "undone": "Encaissement annulé : la commission est de nouveau en attente."
+    }
+  },
+  "commissionPayments": {
+    "title": "Paiements",
+    "subtitle": "Les commissions sont versées une fois par mois, par apporteur, pour les affaires que vous avez encaissées dans le mois.",
+    "dealCount": "{count, plural, one {# affaire} other {# affaires}}",
+    "toPay": "À commissionner",
+    "dues": {
+      "title": "À verser",
+      "chooseMode": "Pour verser ces commissions, <link>choisissez d’abord comment vous payez vos apporteurs</link>.",
+      "collectedOn": "Prélevé automatiquement le {date}",
+      "empty": {
+        "title": "Rien à verser",
+        "description": "Les commissions des affaires encaissées apparaîtront ici, regroupées par mois d’encaissement."
+      },
+      "mandateMissing": "Aucun mandat de prélèvement : ces commissions ne seront pas prélevées. <link>Signez le mandat SEPA</link>.",
+      "estimatedFee": "frais de service estimés {amount}"
+    },
+    "history": {
+      "title": "Historique",
+      "total": "Total versé : {amount}",
+      "line": "Relevé {number} · {count, plural, one {# affaire} other {# affaires}} · payé le {date}",
+      "empty": {
+        "title": "Aucun versement",
+        "description": "Chaque mois payé génère un relevé acquitté, visible aussi par l’apporteur."
+      }
+    },
+    "method": {
+      "off_platform": "Hors plateforme",
+      "stripe": "Via reffo"
+    },
+    "back": "Paiements",
+    "print": "Imprimer / PDF",
+    "deals": "Affaires concernées",
+    "payDialog": {
+      "trigger": "Marquer comme payé",
+      "title": "Marquer le mois comme payé",
+      "description": "Vous avez versé {amount} à {partner} pour {count, plural, one {l’affaire encaissée} other {les # affaires encaissées}} en {month}. Un relevé acquitté sera généré et mis à disposition de l’apporteur.",
+      "paidOn": "Date du paiement",
+      "reference": "Référence du virement",
+      "referencePlaceholder": "VIR-2026-0142",
+      "submit": "Confirmer le paiement",
+      "success": "Mois marqué comme payé : le relevé est disponible."
+    },
+    "awaiting": {
+      "title": "En attente d’encaissement",
+      "description": "Affaires signées dont votre client ne vous a pas encore payé. Leur commission sera à verser une fois l’encaissement indiqué.",
+      "line": "{reference} · {partner} · signée le {date}",
+      "badge": "En attente"
+    },
+    "collections": {
+      "title": "Prélèvements",
+      "description": "Chaque mois, reffo prélève vos commissions puis les reverse aux apporteurs. Les commissions d’un apporteur sans compte de versement actif attendent le mois suivant.",
+      "line": "{count, plural, one {# apporteur} other {# apporteurs}} · commissions {commissions} · frais {fee}",
+      "status": {
+        "processing": "En cours",
+        "succeeded": "Prélevé",
+        "failed": "Échec"
+      }
+    }
+  },
+  "partnerBank": {
+    "title": "Coordonnées bancaires de l’apporteur",
+    "document": "Voir le RIB",
+    "missing": "L’apporteur n’a pas encore renseigné son RIB. Il peut le faire depuis la page Paiements de son espace."
   }
 }

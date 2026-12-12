@@ -28,6 +28,11 @@ const schema = z.object({
   // Optional: billing endpoints answer 503 until Stripe is configured.
   STRIPE_SECRET_KEY: blankAsUndefined(z.string().regex(/^(sk|rk)_(test|live)_/)),
   STRIPE_WEBHOOK_SECRET: blankAsUndefined(z.string().startsWith("whsec_")),
+  // Optional: Connect endpoint (events of partners' connected accounts).
+  STRIPE_CONNECT_WEBHOOK_SECRET: blankAsUndefined(z.string().startsWith("whsec_")),
+  // Optional: transactional e-mails (signing codes). Locally, codes are returned instead.
+  RESEND_API_KEY: blankAsUndefined(z.string().startsWith("re_")),
+  EMAIL_FROM: blankAsUndefined(z.string().min(3)),
   RATE_LIMIT_DISABLED: z
     .enum(["true", "false"])
     .default("false")

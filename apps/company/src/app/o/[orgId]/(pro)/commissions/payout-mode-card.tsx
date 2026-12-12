@@ -1,0 +1,233 @@
+"use client";
+
+import type { CommissionFeeSchedule, CommissionPayoutMode } from "@reffo/types";
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Skeleton,
+  cn,
+  toast,
+} from "@reffo/ui";
+import { Building2, CreditCard } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState, useTransition, type ReactNode } from "react";
+import { setPayoutModeAction } from "./actions";
+import { CollectionDaySelect, PayoutTermsDialog, PayoutTermsLink } from "./payout-terms";
+
+const MODES: { value: CommissionPayoutMode; icon: typeof Building2; available: boolean }[] = [
+  { value: "off_platform", icon: Building2, available: true },
+  { value: "stripe_connect", icon: CreditCard, available: true },
+];
+
+/**
+ * The payout mode is chosen once: it cannot be changed afterwards.
+ * `devMode` (local only) unlocks every mode and allows switching.
+ */
+export function PayoutModeCard({
+  organizationId,
+  mode,
+  canManage,
+  devMode = false,
+  schedule,
+  collectionDay,
+  collectionDayNext,
+  children,
+}: {
+  organizationId: string;
+  mode: CommissionPayoutMode | null;
+  schedule: CommissionFeeSchedule;
+  collectionDay: number;
+  collectionDayNext: { day: number; from: string } | null;
+  canManage: boolean;
+  devMode?: boolean;
+  /** Shown under the chosen mode (e.g. the SEPA mandate when paying via reffo). */
+  children?: ReactNode;
+}) {
+  const t = useTranslations("commissions.payoutMode");
+  const tCommon = useTranslations("common");
+  const [choice, setChoice] = useState<CommissionPayoutMode | null>(null);
+  const [changing, setChanging] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState<CommissionPayoutMode | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  const confirm = (terms?: { termsVersion: string; collectionDay: number }) => {
+    if (!choice) return;
+    const selected = choice;
+    setError(null);
+    setChoice(null);
+    setSaving(selected);
+    startTransition(async () => {
+      const result = await setPayoutModeAction(organizationId, selected, terms);
+      if (!result.ok) {
+        setError(result.message);
+        setChoice(selected);
+        return;
+      }
+      setChanging(false);
+      setSaved(true);
+      toast.success(t("saved"));
+    });
+  };
+
+  if (pending && !choice) {
+    return (
+      <Card className="flex flex-col gap-4 p-5" aria-busy="true">
+        <div className="flex flex-col gap-0.5">
+          <h2 className="font-semibold">{t("title")}</h2>
+          <p className="text-fg-muted text-sm">{t("description")}</p>
+        </div>
+        <Skeleton className="h-[74px]" />
+        {saving === "stripe_connect" && (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Skeleton className="h-10 w-80" />
+              <Skeleton className="h-4 w-40" />
+            </div>
+            <Skeleton className="h-24" />
+          </>
+        )}
+      </Card>
+    );
+  }
+
+  if (mode && !changing) {
+    const chosen = MODES.find((option) => option.value === mode)!;
+    return (
+      <Card className={cn("flex flex-col gap-4 p-5", saved && "animate-fade-in")}>
+        <div className="flex flex-col gap-0.5">
+          <h2 className="font-semibold">{t("title")}</h2>
+          <p className="text-fg-muted text-sm">{t("description")}</p>
+        </div>
+        <div className="rounded-control border-border bg-surface-muted flex gap-3 border p-4 text-sm">
+          <chosen.icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <span className="flex flex-1 flex-col gap-1">
+            <span className="font-medium">{t(`modes.${mode}.label`)}</span>
+            <span className="text-fg-muted text-xs">{t(`modes.${mode}.hint`)}</span>
+          </span>
+        </div>
+        {mode === "stripe_connect" && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <CollectionDaySelect
+              organizationId={organizationId}
+              day={collectionDay}
+              next={collectionDayNext}
+              canManage={canManage}
+            />
+            <PayoutTermsLink schedule={schedule} day={collectionDay} />
+          </div>
+        )}
+        {children}
+        {devMode && canManage && (
+          <div>
+            <Button variant="secondary" size="sm" onClick={() => setChanging(true)}>
+              {t("devChange")}
+            </Button>
+          </div>
+        )}
+      </Card>
+    );
+  }
+
+  return (
+    <Card className="flex flex-col gap-4 p-5">
+      <div className="flex flex-col gap-0.5">
+        <h2 className="font-semibold">{t("title")}</h2>
+        <p className="text-fg-muted text-sm">{t("required")}</p>
+      </div>
+      {devMode && <Alert tone="info">{t("devHint")}</Alert>}
+      <div className="grid gap-2 sm:grid-cols-2">
+        {MODES.map((option) => {
+          const available = devMode || option.available;
+          const disabled = !canManage || !available || option.value === mode;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              disabled={disabled}
+              onClick={() => {
+                setError(null);
+                setChoice(option.value);
+              }}
+              className={cn(
+                "rounded-control border-border flex gap-3 border p-4 text-left text-sm transition-colors",
+                "focus-visible:ring-brand/40 focus-visible:ring-2 focus-visible:outline-none",
+                disabled ? "cursor-not-allowed opacity-60" : "hover:bg-surface-muted",
+              )}
+            >
+              <option.icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <span className="flex flex-col gap-1">
+                <span className="flex flex-wrap items-center gap-2 font-medium">
+                  {t(`modes.${option.value}.label`)}
+                  {!available && <Badge>{t("soon")}</Badge>}
+                  {option.value === mode && <Badge tone="success">{t("current")}</Badge>}
+                </span>
+                <span className="text-fg-muted text-xs">{t(`modes.${option.value}.hint`)}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {changing && (
+        <div>
+          <Button variant="ghost" size="sm" onClick={() => setChanging(false)}>
+            {tCommon("cancel")}
+          </Button>
+        </div>
+      )}
+
+      {choice === "stripe_connect" && (
+        <PayoutTermsDialog
+          open
+          onOpenChange={(open) => !open && setChoice(null)}
+          schedule={schedule}
+          initialDay={collectionDay}
+          pending={pending}
+          error={error}
+          onAccept={confirm}
+        />
+      )}
+
+      <Dialog
+        open={choice === "off_platform"}
+        onOpenChange={(open) => !open && !pending && setChoice(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("confirm.title")}</DialogTitle>
+            <DialogDescription>
+              {choice && t("confirm.description", { mode: t(`modes.${choice}.label`) })}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogBody>
+            {error ? (
+              <Alert tone="danger">{error}</Alert>
+            ) : devMode ? (
+              <Alert tone="info">{t("devHint")}</Alert>
+            ) : (
+              <Alert tone="warning">{t("confirm.warning")}</Alert>
+            )}
+          </DialogBody>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setChoice(null)} disabled={pending}>
+              {tCommon("cancel")}
+            </Button>
+            <Button onClick={() => confirm()} loading={pending}>
+              {t("confirm.submit")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </Card>
+  );
+}

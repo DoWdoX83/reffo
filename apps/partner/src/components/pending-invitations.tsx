@@ -1,32 +1,11 @@
-"use client";
-
 import type { PendingPartnerInvitation } from "@reffo/types";
-import { Button, Card, toast } from "@reffo/ui";
-import { Building2 } from "lucide-react";
+import { Button, Card } from "@reffo/ui";
+import { Building2, FileSignature } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
-import { acceptPendingInvitationAction } from "@/lib/actions";
+import Link from "next/link";
 
 export function PendingInvitations({ invitations }: { invitations: PendingPartnerInvitation[] }) {
   const t = useTranslations("partnerHome.invitations");
-  const router = useRouter();
-  const [pendingId, setPendingId] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
-
-  const accept = (id: string) => {
-    setPendingId(id);
-    startTransition(async () => {
-      const result = await acceptPendingInvitationAction(id);
-      setPendingId(null);
-      if (!result.ok) {
-        toast.error(result.message);
-        return;
-      }
-      toast.success(t("accepted"));
-      router.refresh();
-    });
-  };
 
   return (
     <div className="flex flex-col gap-3">
@@ -44,12 +23,11 @@ export function PendingInvitations({ invitations }: { invitations: PendingPartne
             </p>
             <p className="text-fg-muted text-sm">{t("description")}</p>
           </div>
-          <Button
-            onClick={() => accept(invitation.id)}
-            disabled={pendingId !== null}
-            loading={pendingId === invitation.id}
-          >
-            {t("accept")}
+          <Button asChild>
+            <Link href={`/join/${invitation.id}`}>
+              <FileSignature aria-hidden="true" />
+              {t("review")}
+            </Link>
           </Button>
         </Card>
       ))}

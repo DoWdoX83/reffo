@@ -94,6 +94,223 @@ export type Database = {
           }
         ]
       }
+      commission_collection_items: {
+        Row: {
+          collection_id: string
+          organization_id: string
+          commission_id: string
+          partner_id: string
+          destination_account: string
+          amount_minor: number
+          transfer_id: string | null
+        }
+        Insert: {
+          collection_id: string
+          organization_id: string
+          commission_id: string
+          partner_id: string
+          destination_account: string
+          amount_minor: number
+          transfer_id?: string | null
+        }
+        Update: {
+          collection_id?: string
+          organization_id?: string
+          commission_id?: string
+          partner_id?: string
+          destination_account?: string
+          amount_minor?: number
+          transfer_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commission_collection_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "commission_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commission_collection_items_commission_id_fkey"
+            columns: ["commission_id"]
+            isOneToOne: false
+            referencedRelation: "commissions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commission_collection_items_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commission_collection_items_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      commission_collections: {
+        Row: {
+          id: string
+          organization_id: string
+          period_month: string
+          currency: string
+          commissions_minor: number
+          fee_minor: number
+          total_minor: number | null
+          status: Database["public"]["Enums"]["commission_collection_status"]
+          stripe_payment_intent_id: string | null
+          failure_reason: string | null
+          created_at: string
+          settled_at: string | null
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          period_month: string
+          currency: string
+          commissions_minor: number
+          fee_minor: number
+          total_minor?: never
+          status?: Database["public"]["Enums"]["commission_collection_status"]
+          stripe_payment_intent_id?: string | null
+          failure_reason?: string | null
+          created_at?: string
+          settled_at?: string | null
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          period_month?: string
+          currency?: string
+          commissions_minor?: number
+          fee_minor?: number
+          total_minor?: never
+          status?: Database["public"]["Enums"]["commission_collection_status"]
+          stripe_payment_intent_id?: string | null
+          failure_reason?: string | null
+          created_at?: string
+          settled_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commission_collections_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      commission_debit_mandates: {
+        Row: {
+          organization_id: string
+          stripe_payment_method_id: string
+          stripe_mandate_id: string | null
+          bank_name: string | null
+          bank_last4: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          organization_id: string
+          stripe_payment_method_id: string
+          stripe_mandate_id?: string | null
+          bank_name?: string | null
+          bank_last4?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          organization_id?: string
+          stripe_payment_method_id?: string
+          stripe_mandate_id?: string | null
+          bank_name?: string | null
+          bank_last4?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commission_debit_mandates_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      commission_fee_schedule: {
+        Row: {
+          id: boolean
+          terms_version: string
+          partner_rate_bps: number
+          currency: string
+          updated_at: string
+          partner_min_minor: number
+        }
+        Insert: {
+          id?: boolean
+          terms_version: string
+          partner_rate_bps: number
+          currency?: string
+          updated_at?: string
+          partner_min_minor?: number
+        }
+        Update: {
+          id?: boolean
+          terms_version?: string
+          partner_rate_bps?: number
+          currency?: string
+          updated_at?: string
+          partner_min_minor?: number
+        }
+        Relationships: [
+
+        ]
+      }
+      commission_payout_terms_acceptances: {
+        Row: {
+          id: string
+          organization_id: string
+          user_id: string | null
+          terms_version: string
+          fee_schedule: Json
+          collection_day: number
+          accepted_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          user_id?: string | null
+          terms_version: string
+          fee_schedule: Json
+          collection_day: number
+          accepted_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          user_id?: string | null
+          terms_version?: string
+          fee_schedule?: Json
+          collection_day?: number
+          accepted_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commission_payout_terms_acceptances_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       commission_rule_versions: {
         Row: {
           id: string
@@ -111,6 +328,10 @@ export type Database = {
           due_date: string | null
           created_by: string | null
           created_at: string
+          tiers: Json | null
+          tier_metric: Database["public"]["Enums"]["commission_tier_metric"] | null
+          tier_mode: Database["public"]["Enums"]["commission_tier_mode"] | null
+          tier_period: Database["public"]["Enums"]["commission_tier_period"] | null
         }
         Insert: {
           id?: string
@@ -128,6 +349,10 @@ export type Database = {
           due_date?: string | null
           created_by?: string | null
           created_at?: string
+          tiers?: Json | null
+          tier_metric?: Database["public"]["Enums"]["commission_tier_metric"] | null
+          tier_mode?: Database["public"]["Enums"]["commission_tier_mode"] | null
+          tier_period?: Database["public"]["Enums"]["commission_tier_period"] | null
         }
         Update: {
           id?: string
@@ -145,6 +370,10 @@ export type Database = {
           due_date?: string | null
           created_by?: string | null
           created_at?: string
+          tiers?: Json | null
+          tier_metric?: Database["public"]["Enums"]["commission_tier_metric"] | null
+          tier_mode?: Database["public"]["Enums"]["commission_tier_mode"] | null
+          tier_period?: Database["public"]["Enums"]["commission_tier_period"] | null
         }
         Relationships: [
           {
@@ -227,6 +456,115 @@ export type Database = {
           }
         ]
       }
+      commission_statement_items: {
+        Row: {
+          statement_id: string
+          organization_id: string
+          commission_id: string
+          amount_minor: number
+        }
+        Insert: {
+          statement_id: string
+          organization_id: string
+          commission_id: string
+          amount_minor: number
+        }
+        Update: {
+          statement_id?: string
+          organization_id?: string
+          commission_id?: string
+          amount_minor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commission_statement_items_organization_id_commission_id_fkey"
+            columns: ["organization_id", "commission_id"]
+            isOneToOne: false
+            referencedRelation: "commissions"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "commission_statement_items_organization_id_statement_id_fkey"
+            columns: ["organization_id", "statement_id"]
+            isOneToOne: false
+            referencedRelation: "commission_statements"
+            referencedColumns: ["organization_id", "id"]
+          }
+        ]
+      }
+      commission_statements: {
+        Row: {
+          id: string
+          organization_id: string
+          partner_id: string
+          period_month: string
+          number: string
+          currency: string
+          total_minor: number
+          method: Database["public"]["Enums"]["statement_payment_method"]
+          payment_id: string
+          paid_on: string
+          reference: string | null
+          content: Json
+          created_by: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          partner_id: string
+          period_month: string
+          number: string
+          currency: string
+          total_minor: number
+          method: Database["public"]["Enums"]["statement_payment_method"]
+          payment_id: string
+          paid_on: string
+          reference?: string | null
+          content: Json
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          partner_id?: string
+          period_month?: string
+          number?: string
+          currency?: string
+          total_minor?: number
+          method?: Database["public"]["Enums"]["statement_payment_method"]
+          payment_id?: string
+          paid_on?: string
+          reference?: string | null
+          content?: Json
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commission_statements_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commission_statements_organization_id_partner_id_fkey"
+            columns: ["organization_id", "partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "commission_statements_organization_id_payment_id_fkey"
+            columns: ["organization_id", "payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["organization_id", "id"]
+          }
+        ]
+      }
       commission_status_history: {
         Row: {
           id: string
@@ -292,6 +630,8 @@ export type Database = {
           cancel_reason: string | null
           created_at: string
           updated_at: string
+          client_paid_on: string | null
+          collection_id: string | null
         }
         Insert: {
           id?: string
@@ -316,6 +656,8 @@ export type Database = {
           cancel_reason?: string | null
           created_at?: string
           updated_at?: string
+          client_paid_on?: string | null
+          collection_id?: string | null
         }
         Update: {
           id?: string
@@ -340,8 +682,17 @@ export type Database = {
           cancel_reason?: string | null
           created_at?: string
           updated_at?: string
+          client_paid_on?: string | null
+          collection_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "commissions_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "commission_collections"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "commissions_organization_id_deal_id_partner_id_fkey"
             columns: ["organization_id", "deal_id", "partner_id"]
@@ -354,6 +705,62 @@ export type Database = {
             columns: ["organization_id", "rule_version_id"]
             isOneToOne: false
             referencedRelation: "commission_rule_versions"
+            referencedColumns: ["organization_id", "id"]
+          }
+        ]
+      }
+      contract_signatures: {
+        Row: {
+          id: string
+          organization_id: string
+          contract_id: string
+          role: Database["public"]["Enums"]["signer_role"]
+          user_id: string
+          signer_name: string
+          signer_email: string
+          content_hash: string
+          method: string
+          otp_verified_at: string
+          ip: string | null
+          user_agent: string | null
+          signed_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          contract_id: string
+          role: Database["public"]["Enums"]["signer_role"]
+          user_id: string
+          signer_name: string
+          signer_email: string
+          content_hash: string
+          method?: string
+          otp_verified_at: string
+          ip?: string | null
+          user_agent?: string | null
+          signed_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          contract_id?: string
+          role?: Database["public"]["Enums"]["signer_role"]
+          user_id?: string
+          signer_name?: string
+          signer_email?: string
+          content_hash?: string
+          method?: string
+          otp_verified_at?: string
+          ip?: string | null
+          user_agent?: string | null
+          signed_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_signatures_organization_id_contract_id_fkey"
+            columns: ["organization_id", "contract_id"]
+            isOneToOne: false
+            referencedRelation: "partner_contracts"
             referencedColumns: ["organization_id", "id"]
           }
         ]
@@ -1047,6 +1454,10 @@ export type Database = {
           created_at: string
           updated_at: string
           closed_at: string | null
+          commission_payout_mode: Database["public"]["Enums"]["commission_payout_mode"] | null
+          commission_collection_day: number
+          commission_collection_day_next: number | null
+          commission_collection_day_next_from: string | null
         }
         Insert: {
           id?: string
@@ -1063,6 +1474,10 @@ export type Database = {
           created_at?: string
           updated_at?: string
           closed_at?: string | null
+          commission_payout_mode?: Database["public"]["Enums"]["commission_payout_mode"] | null
+          commission_collection_day?: number
+          commission_collection_day_next?: number | null
+          commission_collection_day_next_from?: string | null
         }
         Update: {
           id?: string
@@ -1079,6 +1494,10 @@ export type Database = {
           created_at?: string
           updated_at?: string
           closed_at?: string | null
+          commission_payout_mode?: Database["public"]["Enums"]["commission_payout_mode"] | null
+          commission_collection_day?: number
+          commission_collection_day_next?: number | null
+          commission_collection_day_next_from?: string | null
         }
         Relationships: [
 
@@ -1134,6 +1553,111 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          }
+        ]
+      }
+      partner_bank_accounts: {
+        Row: {
+          user_id: string
+          document_path: string
+          document_name: string
+          document_mime: string
+          document_size: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          document_path: string
+          document_name: string
+          document_mime: string
+          document_size: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          document_path?: string
+          document_name?: string
+          document_mime?: string
+          document_size?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+
+        ]
+      }
+      partner_contracts: {
+        Row: {
+          id: string
+          organization_id: string
+          partner_id: string
+          commission_rule_version_id: string
+          reference: string
+          status: Database["public"]["Enums"]["contract_status"]
+          content: Json
+          content_hash: string
+          company_signed_at: string | null
+          partner_signed_at: string | null
+          voided_at: string | null
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          partner_id: string
+          commission_rule_version_id: string
+          reference: string
+          status?: Database["public"]["Enums"]["contract_status"]
+          content: Json
+          content_hash: string
+          company_signed_at?: string | null
+          partner_signed_at?: string | null
+          voided_at?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          partner_id?: string
+          commission_rule_version_id?: string
+          reference?: string
+          status?: Database["public"]["Enums"]["contract_status"]
+          content?: Json
+          content_hash?: string
+          company_signed_at?: string | null
+          partner_signed_at?: string | null
+          voided_at?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_contracts_organization_id_commission_rule_version__fkey"
+            columns: ["organization_id", "commission_rule_version_id"]
+            isOneToOne: false
+            referencedRelation: "commission_rule_versions"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "partner_contracts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_contracts_organization_id_partner_id_fkey"
+            columns: ["organization_id", "partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["organization_id", "id"]
           }
         ]
       }
@@ -1460,6 +1984,59 @@ export type Database = {
           }
         ]
       }
+      payout_accounts: {
+        Row: {
+          user_id: string
+          stripe_account_id: string
+          country: string
+          details_submitted: boolean
+          payouts_enabled: boolean
+          transfers_active: boolean
+          requirements_due: string[]
+          disabled_reason: string | null
+          bank_name: string | null
+          bank_last4: string | null
+          default_currency: string | null
+          synced_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          stripe_account_id: string
+          country?: string
+          details_submitted?: boolean
+          payouts_enabled?: boolean
+          transfers_active?: boolean
+          requirements_due?: string[]
+          disabled_reason?: string | null
+          bank_name?: string | null
+          bank_last4?: string | null
+          default_currency?: string | null
+          synced_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          stripe_account_id?: string
+          country?: string
+          details_submitted?: boolean
+          payouts_enabled?: boolean
+          transfers_active?: boolean
+          requirements_due?: string[]
+          disabled_reason?: string | null
+          bank_name?: string | null
+          bank_last4?: string | null
+          default_currency?: string | null
+          synced_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+
+        ]
+      }
       permissions: {
         Row: {
           key: string
@@ -1750,6 +2327,50 @@ export type Database = {
 
         ]
       }
+      signature_challenges: {
+        Row: {
+          id: string
+          contract_id: string
+          role: Database["public"]["Enums"]["signer_role"]
+          user_id: string
+          code_hash: string
+          attempts: number
+          expires_at: string
+          consumed_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          contract_id: string
+          role: Database["public"]["Enums"]["signer_role"]
+          user_id: string
+          code_hash: string
+          attempts?: number
+          expires_at: string
+          consumed_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          contract_id?: string
+          role?: Database["public"]["Enums"]["signer_role"]
+          user_id?: string
+          code_hash?: string
+          attempts?: number
+          expires_at?: string
+          consumed_at?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signature_challenges_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "partner_contracts"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       subscription_overrides: {
         Row: {
           id: string
@@ -1943,6 +2564,45 @@ export type Database = {
         }
         Returns: Json
       }
+      archive_commission_rule: {
+        Args: {
+          p_rule_id: string
+        }
+        Returns: undefined
+      }
+      commission_collection_candidates: {
+        Args: never
+        Returns: {
+          organization_id: string
+          period_month: string
+          currency: string
+        }[]
+      }
+      create_commission_collection: {
+        Args: {
+          p_organization_id: string
+          p_period_month: string
+          p_currency: string
+        }
+        Returns: string
+      }
+      create_commission_rule: {
+        Args: {
+          p_organization_id: string
+          p_name: string
+          p_description: string
+          p_basis: Database["public"]["Enums"]["commission_basis"]
+          p_rate_percent: number
+          p_fixed_amount_minor: number
+          p_min_amount_minor: number
+          p_max_amount_minor: number
+          p_tiers: Json
+          p_tier_metric: Database["public"]["Enums"]["commission_tier_metric"]
+          p_tier_mode: Database["public"]["Enums"]["commission_tier_mode"]
+          p_tier_period: Database["public"]["Enums"]["commission_tier_period"]
+        }
+        Returns: string
+      }
       create_invitation: {
         Args: {
           p_organization_id: string
@@ -1962,6 +2622,42 @@ export type Database = {
           p_country?: string
         }
         Returns: string
+      }
+      create_partner_contract: {
+        Args: {
+          p_partner_id: string
+          p_rule_version_id: string
+          p_content: Json
+          p_created_by: string
+        }
+        Returns: string
+      }
+      deal_commission_statement: {
+        Args: {
+          p_deal_id: string
+        }
+        Returns: Json
+      }
+      delete_partner: {
+        Args: {
+          p_partner_id: string
+        }
+        Returns: undefined
+      }
+      dev_accept_commission_payout_terms: {
+        Args: {
+          p_organization_id: string
+          p_terms_version: string
+          p_collection_day: number
+        }
+        Returns: undefined
+      }
+      fail_commission_collection: {
+        Args: {
+          p_collection_id: string
+          p_reason: string
+        }
+        Returns: undefined
       }
       get_my_permissions: {
         Args: {
@@ -1992,6 +2688,13 @@ export type Database = {
           p_token: string
         }
         Returns: Json
+      }
+      mark_deal_client_paid: {
+        Args: {
+          p_deal_id: string
+          p_paid_on: string
+        }
+        Returns: undefined
       }
       my_partner_deal: {
         Args: {
@@ -2028,17 +2731,56 @@ export type Database = {
           organization_name: string
           brand_color: string
           logo_path: string
+          commission_payout_mode: Database["public"]["Enums"]["commission_payout_mode"]
         }[]
       }
       my_pending_partner_invitations: {
         Args: never
         Returns: {
           id: string
+          partner_id: string
           organization_name: string
           partner_display_name: string
+          contract_id: string
           expires_at: string
           created_at: string
         }[]
+      }
+      organization_commission_dues: {
+        Args: {
+          p_organization_id: string
+        }
+        Returns: {
+          partner_id: string
+          partner_name: string
+          period_month: string
+          currency: string
+          deal_count: number
+          amount_minor: number
+        }[]
+      }
+      partner_bank_account: {
+        Args: {
+          p_organization_id: string
+          p_partner_id: string
+        }
+        Returns: Json
+      }
+      partner_commission_statement: {
+        Args: {
+          p_statement_id: string
+        }
+        Returns: Json
+      }
+      partner_commission_statements: {
+        Args: never
+        Returns: Json
+      }
+      partner_deal_commission: {
+        Args: {
+          p_deal_id: string
+        }
+        Returns: Json
       }
       partner_deal_types: {
         Args: {
@@ -2048,6 +2790,17 @@ export type Database = {
           id: string
           name: string
         }[]
+      }
+      pay_commission_statement: {
+        Args: {
+          p_organization_id: string
+          p_partner_id: string
+          p_period_month: string
+          p_currency: string
+          p_paid_on: string
+          p_reference: string
+        }
+        Returns: string
       }
       rate_limit_consume: {
         Args: {
@@ -2071,6 +2824,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_contract_signature: {
+        Args: {
+          p_contract_id: string
+          p_role: Database["public"]["Enums"]["signer_role"]
+          p_user_id: string
+          p_signer_name: string
+          p_signer_email: string
+          p_otp_verified_at: string
+          p_ip: string
+          p_user_agent: string
+        }
+        Returns: undefined
+      }
       remove_member: {
         Args: {
           p_member_id: string
@@ -2090,6 +2856,30 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_commission_collection_day: {
+        Args: {
+          p_organization_id: string
+          p_day: number
+        }
+        Returns: undefined
+      }
+      set_commission_payout_mode: {
+        Args: {
+          p_organization_id: string
+          p_mode: Database["public"]["Enums"]["commission_payout_mode"]
+          p_terms_version?: string
+          p_collection_day?: number
+        }
+        Returns: undefined
+      }
+      settle_commission_collection_partner: {
+        Args: {
+          p_collection_id: string
+          p_partner_id: string
+          p_transfer_id: string
+        }
+        Returns: string
+      }
       submit_partner_deal: {
         Args: {
           p_partner_id: string
@@ -2105,6 +2895,35 @@ export type Database = {
         }
         Returns: string
       }
+      succeed_commission_collection: {
+        Args: {
+          p_collection_id: string
+        }
+        Returns: undefined
+      }
+      unmark_deal_client_paid: {
+        Args: {
+          p_deal_id: string
+        }
+        Returns: undefined
+      }
+      update_commission_rule: {
+        Args: {
+          p_rule_id: string
+          p_name: string
+          p_description: string
+          p_basis: Database["public"]["Enums"]["commission_basis"]
+          p_rate_percent: number
+          p_fixed_amount_minor: number
+          p_min_amount_minor: number
+          p_max_amount_minor: number
+          p_tiers: Json
+          p_tier_metric: Database["public"]["Enums"]["commission_tier_metric"]
+          p_tier_mode: Database["public"]["Enums"]["commission_tier_mode"]
+          p_tier_period: Database["public"]["Enums"]["commission_tier_period"]
+        }
+        Returns: undefined
+      }
       update_member: {
         Args: {
           p_member_id: string
@@ -2116,10 +2935,16 @@ export type Database = {
     }
     Enums: {
       billing_interval: "month" | "year"
-      commission_basis: "fixed" | "revenue_percentage" | "margin_percentage" | "custom"
+      commission_basis: "fixed" | "revenue_percentage" | "margin_percentage" | "tiered"
+      commission_collection_status: "processing" | "succeeded" | "failed"
+      commission_payout_mode: "off_platform" | "stripe_connect"
       commission_status: "forecast" | "pending" | "to_validate" | "validated" | "payable" | "partially_paid" | "paid" | "cancelled"
+      commission_tier_metric: "deal_count" | "revenue"
+      commission_tier_mode: "progressive" | "retroactive"
+      commission_tier_period: "none" | "month" | "quarter" | "year"
       commission_trigger: "deal_signed" | "deal_completed" | "client_paid" | "manual" | "specific_date"
       content_visibility: "internal" | "shared"
+      contract_status: "awaiting_company" | "awaiting_partner" | "signed" | "voided"
       deal_source: "company" | "partner"
       invitation_kind: "member" | "partner"
       invitation_status: "pending" | "accepted" | "revoked" | "expired"
@@ -2132,7 +2957,9 @@ export type Database = {
       partner_status: "draft" | "invited" | "active" | "archived"
       payment_method: "bank_transfer" | "check" | "cash" | "other"
       payment_status: "recorded" | "reversed"
+      signer_role: "company" | "partner"
       stage_category: "new" | "in_progress" | "won" | "completed" | "lost"
+      statement_payment_method: "off_platform" | "stripe"
       subscription_status: "trialing" | "active" | "past_due" | "unpaid" | "canceled" | "incomplete" | "incomplete_expired" | "paused"
       webhook_status: "received" | "processed" | "failed" | "ignored"
     }

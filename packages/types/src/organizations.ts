@@ -1,4 +1,5 @@
 import type { MemberRole, Permission } from "./auth";
+import type { CommissionPayoutMode } from "./commissions";
 
 export type CurrencyCode = "EUR" | "CHF";
 export type LocaleCode = "fr" | "en" | "de" | "it";
@@ -29,6 +30,12 @@ export type OrganizationDetail = {
   slug: string;
   industry: string | null;
   defaultCurrency: CurrencyCode;
+  /** Null until the company chose how it pays its partners. */
+  commissionPayoutMode: CommissionPayoutMode | null;
+  /** Day of the month (1–28) of the commission debit, when paying via reffo. */
+  commissionCollectionDay: number;
+  /** Day chosen for a future month (`from`: YYYY-MM-01); the current month keeps the day in force. */
+  commissionCollectionDayNext: { day: number; from: string } | null;
   country: string | null;
   status: "active" | "suspended" | "closed";
   onboardingCompletedAt: string | null;
@@ -146,6 +153,8 @@ export type PartnerDetail = PartnerSummary & {
   registrationNumber: string | null;
   country: string | null;
   partnershipStartedOn: string | null;
+  /** Deals brought by this partner, archived ones included (a partner with deals cannot be deleted). */
+  dealCount: number;
 };
 
 export type PartnerRelationship = {
@@ -155,6 +164,8 @@ export type PartnerRelationship = {
   organizationName: string;
   brandColor: string | null;
   logoPath: string | null;
+  /** How this company pays its partners (null until it chose). */
+  commissionPayoutMode: CommissionPayoutMode | null;
 };
 
 export type Me = {

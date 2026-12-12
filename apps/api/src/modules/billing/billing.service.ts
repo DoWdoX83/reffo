@@ -7,7 +7,9 @@ import { AppError } from "@/errors/app-error";
 import { isStripeError, stripe } from "@/integrations/stripe";
 import type { AuthedContext } from "@/lib/http/route";
 import type { Logger } from "@/lib/logger";
+import { commissionCollectionsService } from "@/modules/commission-collections/commission-collections.service";
 import { requirePermission } from "@/modules/organizations/organizations.policy";
+import { payoutsService } from "@/modules/payouts/payouts.service";
 import { idOf, pickSubscription, toInvoice, toSubscriptionColumns } from "./billing.mapper";
 import { billingRepository as repo } from "./billing.repository";
 
@@ -256,7 +258,20 @@ export const billingService = {
     const attempts = record.attempts + 1;
     try {
       let outcome: "processed" | "ignored" = "ignored";
-      if (HANDLED_EVENTS.has(event.type)) {
+      const commissions =
+        event.type === "checkout.session.completed"
+          ? await commissionCollectionsService.handleCheckoutSession(
+              event.data.object as Stripe.Checkout.Session,
+              log,
+            )
+          : event.type.startsWith("payment_intent.")
+            ? await commissionCollectionsService.handlePaymentIntent(event, log)
+            : null;
+      if (commissions) {
+        outcome = commissions;
+      } else if (event.type === "account.updated") {
+        outcome = await payoutsService.applyAccountEvent(event.data.object as Stripe.Account);
+      } else if (HANDLED_EVENTS.has(event.type)) {
         const customerId = idOf(
           (event.data.object as { customer?: string | { id: string } | null }).customer,
         );

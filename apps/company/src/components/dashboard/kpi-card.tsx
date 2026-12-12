@@ -33,10 +33,7 @@ export function KpiCard({
       <div className="flex flex-col gap-1">
         <p className="text-fg-muted text-sm font-medium">{label}</p>
         <div
-          className={cn(
-            "flex flex-wrap items-center gap-2",
-            redacted && "blur-[7px] select-none",
-          )}
+          className={cn("flex flex-wrap items-center gap-2", redacted && "blur-[7px] select-none")}
           aria-hidden={redacted || undefined}
         >
           <p className="tabular text-fg text-2xl font-semibold tracking-tight sm:text-[1.75rem]">

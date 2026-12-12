@@ -13,7 +13,7 @@ export function OnboardingForm() {
       submitLabel={t("submit")}
       action={createOrganizationAction}
       onSuccess={({ id }) => {
-        router.replace(`/o/${id}`);
+        router.replace(`/o/${id}/billing`);
         router.refresh();
       }}
       footer={<p className="text-fg-muted text-sm">{t("billingNote")}</p>}

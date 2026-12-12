@@ -3,13 +3,25 @@ import { formatMoneyShort } from "@reffo/utils";
 import { BriefcaseBusiness, ChartColumn, Layers, Sparkles, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { cookies } from "next/headers";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { AddPartnerDialog } from "./(pro)/partners/add-partner-dialog";
 import { CommissionsDonut } from "@/components/dashboard/commissions-donut";
+import { GettingStarted } from "@/components/dashboard/getting-started";
 import { KpiCard } from "@/components/dashboard/kpi-card";
 import { RecentDeals } from "@/components/dashboard/recent-deals";
 import { SAMPLE_DASHBOARD } from "@/components/dashboard/sample-dashboard";
-import { getDashboard, getMe, getOrganization, hasFullAccess } from "@/lib/api";
+import {
+  getCommissionMandate,
+  getDashboard,
+  getMe,
+  getOrganization,
+  hasFullAccess,
+  listCommissionRules,
+  listPartners,
+} from "@/lib/api";
+import { gettingStartedCookie } from "@/lib/getting-started";
 
 export const metadata: Metadata = { title: "Accueil" };
 
@@ -26,7 +38,30 @@ export default async function OrganizationHome({ params }: PageProps<"/o/[orgId]
     getTranslations("dashboard"),
   ]);
   const locked = !hasFullAccess(organization);
-  const dashboard = locked ? SAMPLE_DASHBOARD : await getDashboard(orgId);
+  const can = (permission: (typeof organization.permissions)[number]) =>
+    organization.permissions.includes(permission);
+
+  // The SEPA mandate comes first: an organization that never subscribed starts on billing.
+  if (
+    locked &&
+    organization.entitlements.access === "read_only" &&
+    organization.billing?.interval === null &&
+    can("billing.manage")
+  ) {
+    redirect(`/o/${orgId}/billing`);
+  }
+
+  const showGettingStarted = !locked && !(await cookies()).has(gettingStartedCookie(orgId));
+  const checkMandate =
+    showGettingStarted &&
+    organization.commissionPayoutMode === "stripe_connect" &&
+    can("payments.read");
+  const [dashboard, rules, partners, mandate] = await Promise.all([
+    locked ? SAMPLE_DASHBOARD : getDashboard(orgId),
+    showGettingStarted && can("commission_rules.read") ? listCommissionRules(orgId) : null,
+    showGettingStarted && can("partners.read") ? listPartners(orgId, { pageSize: 1 }) : null,
+    checkMandate ? getCommissionMandate(orgId) : null,
+  ]);
   const { deals, commissions } = dashboard;
   const currency = locked ? "EUR" : organization.defaultCurrency;
   const firstName = me.fullName?.split(" ")[0];
@@ -49,11 +84,24 @@ export default async function OrganizationHome({ params }: PageProps<"/o/[orgId]
             </Link>
           </Button>
         ) : (
-          organization.permissions.includes("partners.create") && (
+          can("partners.create") && (
             <AddPartnerDialog organizationId={orgId} label={t("newPartner")} />
           )
         )}
       </div>
+
+      {showGettingStarted && rules && (
+        <GettingStarted
+          organizationId={orgId}
+          currency={organization.defaultCurrency}
+          hasCommissionRules={rules.length > 0}
+          hasPartners={(partners?.meta.total ?? 0) > 0}
+          payoutMode={organization.commissionPayoutMode}
+          mandateMissing={checkMandate && !mandate}
+          canManageRules={can("commission_rules.manage")}
+          canCreatePartners={can("partners.create")}
+        />
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
@@ -87,7 +135,12 @@ export default async function OrganizationHome({ params }: PageProps<"/o/[orgId]
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         {deals ? (
-          <RecentDeals deals={deals.recent} seeAllHref={`/o/${orgId}/deals`} redacted={locked} />
+          <RecentDeals
+            deals={deals.recent}
+            seeAllHref={`/o/${orgId}/deals`}
+            dealsBaseHref={`/o/${orgId}/deals`}
+            redacted={locked}
+          />
         ) : (
           <Alert tone="info">{t("restricted")}</Alert>
         )}

@@ -3,7 +3,7 @@ import type { DbClient } from "@reffo/database";
 import type { Json } from "@reffo/database/types";
 
 const ORGANIZATION_COLUMNS =
-  "id, name, slug, industry, default_currency, country, status, onboarding_completed_at, created_at";
+  "id, name, slug, industry, default_currency, commission_payout_mode, commission_collection_day, commission_collection_day_next, commission_collection_day_next_from, country, status, onboarding_completed_at, created_at";
 
 /** Data access only: no authorization decisions here (RLS + policies handle them). */
 export const organizationsRepository = {

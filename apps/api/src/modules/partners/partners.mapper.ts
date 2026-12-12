@@ -36,11 +36,12 @@ export function toPartnerSummary(row: PartnerRow): PartnerSummary {
   };
 }
 
-export function toPartnerDetail(row: PartnerRow): PartnerDetail {
+export function toPartnerDetail(row: PartnerRow, dealCount = 0): PartnerDetail {
   return {
     ...toPartnerSummary(row),
     registrationNumber: row.registration_number,
     country: row.country,
     partnershipStartedOn: row.partnership_started_on,
+    dealCount,
   };
 }

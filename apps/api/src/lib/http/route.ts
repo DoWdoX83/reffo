@@ -29,6 +29,8 @@ type BaseContext = {
   query: <S extends z.ZodType>(schema: S) => z.infer<S>;
   /** Parses and validates the JSON body. */
   body: <S extends z.ZodType>(schema: S) => Promise<z.infer<S>>;
+  /** Reads a multipart body (file uploads) up to `maxBytes`. */
+  formData: (maxBytes: number) => Promise<FormData>;
 };
 
 export type PublicContext = BaseContext & { user: AuthUser | null };
@@ -111,6 +113,21 @@ function buildContext(
         throw new AppError("BAD_REQUEST", "Le corps de la requête n'est pas un JSON valide.");
       }
       return schema.parse(json);
+    },
+    formData: async (maxBytes) => {
+      if (bodyRead) throw new AppError("BAD_REQUEST");
+      bodyRead = true;
+      const type = request.headers.get("content-type") ?? "";
+      if (!type.toLowerCase().startsWith("multipart/form-data")) {
+        throw new AppError("UNSUPPORTED_MEDIA_TYPE");
+      }
+      const length = Number(request.headers.get("content-length") ?? "0");
+      if (!length || length > maxBytes) throw new AppError("PAYLOAD_TOO_LARGE");
+      try {
+        return await request.formData();
+      } catch {
+        throw new AppError("BAD_REQUEST", "Le formulaire envoyé est illisible.");
+      }
     },
   };
   return ctx;

@@ -163,10 +163,10 @@ export function AppShell({
   );
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
-      {banner && <div className="shrink-0">{banner}</div>}
-      <div className="flex min-h-0 flex-1">
-        <aside className="border-border bg-surface hidden w-60 shrink-0 overflow-hidden border-r lg:block">
+    <div className="flex h-dvh flex-col overflow-hidden print:block print:h-auto print:overflow-visible">
+      {banner && <div className="shrink-0 print:hidden">{banner}</div>}
+      <div className="flex min-h-0 flex-1 print:block">
+        <aside className="border-border bg-surface hidden w-60 shrink-0 overflow-hidden border-r lg:block print:hidden">
           {sidebar}
         </aside>
 
@@ -196,8 +196,8 @@ export function AppShell({
           </div>
         )}
 
-        <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-          <header className="bg-background/90 sticky top-0 z-30 flex h-16 items-center gap-2 px-4 backdrop-blur lg:px-8">
+        <div className="flex min-w-0 flex-1 flex-col overflow-y-auto print:overflow-visible">
+          <header className="bg-background/90 sticky top-0 z-30 flex h-16 items-center gap-2 px-4 backdrop-blur lg:px-8 print:hidden">
             <IconButton
               label={t("openMenu")}
               className="lg:hidden"

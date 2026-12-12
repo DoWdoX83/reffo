@@ -1,7 +1,7 @@
 import "server-only";
 import { createPartnerSchema, listPartnersQuerySchema } from "@reffo/validation";
 import { authed } from "@/lib/http/route";
-import { created, ok, paginated } from "@/lib/http/response";
+import { created, noContent, ok, paginated } from "@/lib/http/response";
 import { partnersService } from "./partners.service";
 
 export const listPartners = authed(async (ctx) => {
@@ -22,3 +22,8 @@ export const createPartner = authed(async (ctx) => {
 export const getPartner = authed(async (ctx) =>
   ok(await partnersService.get(ctx, ctx.params.orgId ?? "", ctx.params.partnerId ?? "")),
 );
+
+export const deletePartner = authed(async (ctx) => {
+  await partnersService.remove(ctx, ctx.params.orgId ?? "", ctx.params.partnerId ?? "");
+  return noContent();
+});

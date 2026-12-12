@@ -5,7 +5,17 @@ import type {
   ApiList,
   BillingHistory,
   ApiSuccess,
+  CommissionCollection,
+  CommissionDue,
+  CommissionFeeSchedule,
+  CommissionMandate,
+  CommissionRule,
+  CommissionStatement,
+  CommissionStatementSummary,
   CompanyDeal,
+  CompanyDealDetail,
+  PartnerBankAccount,
+  PartnerContract,
   PipelineStage,
   Me,
   OrganizationDashboard,
@@ -82,8 +92,77 @@ export const listPipelineStages = cache((organizationId: string) =>
   read<PipelineStage[]>(`organizations/${encodeURIComponent(organizationId)}/deals/stages`),
 );
 
+export const getDeal = cache((organizationId: string, dealId: string) =>
+  read<CompanyDealDetail>(
+    `organizations/${encodeURIComponent(organizationId)}/deals/${encodeURIComponent(dealId)}`,
+  ),
+);
+
+export const listCommissionRules = cache((organizationId: string) =>
+  read<CommissionRule[]>(`organizations/${encodeURIComponent(organizationId)}/commission-rules`),
+);
+
+export const getPartnerContract = cache((organizationId: string, partnerId: string) =>
+  read<PartnerContract | null>(
+    `organizations/${encodeURIComponent(organizationId)}/partners/${encodeURIComponent(partnerId)}/contract`,
+  ),
+);
+
 export const getPartner = cache((organizationId: string, partnerId: string) =>
   read<PartnerDetail>(
     `organizations/${encodeURIComponent(organizationId)}/partners/${encodeURIComponent(partnerId)}`,
+  ),
+);
+
+export const listCommissionDues = cache((organizationId: string) =>
+  read<CommissionDue[]>(`organizations/${encodeURIComponent(organizationId)}/commission-dues`),
+);
+
+export const listCommissionStatements = cache((organizationId: string) =>
+  read<CommissionStatementSummary[]>(
+    `organizations/${encodeURIComponent(organizationId)}/commission-statements`,
+  ),
+);
+
+export const getCommissionStatement = cache((organizationId: string, statementId: string) =>
+  read<CommissionStatement>(
+    `organizations/${encodeURIComponent(organizationId)}/commission-statements/${encodeURIComponent(statementId)}`,
+  ),
+);
+
+export const getPartnerBankAccount = cache((organizationId: string, partnerId: string) =>
+  read<PartnerBankAccount | null>(
+    `organizations/${encodeURIComponent(organizationId)}/partners/${encodeURIComponent(partnerId)}/bank-account`,
+  ),
+);
+
+export const getCommissionMandate = cache((organizationId: string) =>
+  read<CommissionMandate | null>(
+    `organizations/${encodeURIComponent(organizationId)}/commission-mandate`,
+  ),
+);
+
+export const listCommissionCollections = cache((organizationId: string) =>
+  read<CommissionCollection[]>(
+    `organizations/${encodeURIComponent(organizationId)}/commission-collections`,
+  ),
+);
+
+/** Stores the mandate on return from Stripe Checkout (before the webhook lands). */
+export async function syncCommissionMandate(organizationId: string, sessionId: string) {
+  const api = await serverApi("company");
+  try {
+    await api.post(`organizations/${encodeURIComponent(organizationId)}/commission-mandate/sync`, {
+      body: { sessionId },
+    });
+  } catch (error) {
+    if (isApiError(error) && error.status === 401) redirect("/sign-in");
+    throw error;
+  }
+}
+
+export const getCommissionFeeSchedule = cache((organizationId: string) =>
+  read<CommissionFeeSchedule>(
+    `organizations/${encodeURIComponent(organizationId)}/commission-fee-schedule`,
   ),
 );

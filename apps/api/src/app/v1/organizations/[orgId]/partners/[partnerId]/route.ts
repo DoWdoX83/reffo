@@ -1,4 +1,4 @@
 import { preflight } from "@/security/cors";
 
-export { getPartner as GET } from "@/modules/partners/partners.controller";
+export { deletePartner as DELETE, getPartner as GET } from "@/modules/partners/partners.controller";
 export const OPTIONS = preflight;

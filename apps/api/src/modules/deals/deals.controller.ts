@@ -22,3 +22,7 @@ export const updateDealStage = authed(async (ctx) =>
     ),
   ),
 );
+
+export const getDeal = authed(async (ctx) =>
+  ok(await dealsService.get(ctx, ctx.params.orgId ?? "", ctx.params.dealId ?? "")),
+);

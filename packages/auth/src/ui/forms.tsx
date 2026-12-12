@@ -139,6 +139,14 @@ export function SignUpForm({
     defaultValues: { fullName: "", email: "", password: "", acceptTerms: false as unknown as true },
   });
   const { errors } = form.formState;
+  const [fullName, email, password, acceptTerms] = form.watch([
+    "fullName",
+    "email",
+    "password",
+    "acceptTerms",
+  ]);
+  const requiredFilled =
+    Boolean(fullName.trim()) && Boolean(email.trim()) && Boolean(password) && acceptTerms === true;
 
   return (
     <form
@@ -215,7 +223,14 @@ export function SignUpForm({
           </p>
         )}
       </div>
-      <Button type="submit" size="lg" block loading={pending} className="mt-2">
+      <Button
+        type="submit"
+        size="lg"
+        block
+        loading={pending}
+        disabled={!requiredFilled}
+        className="mt-2"
+      >
         {t("submit")}
       </Button>
       <p className="text-fg-muted text-center text-sm">

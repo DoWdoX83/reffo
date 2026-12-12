@@ -39,6 +39,7 @@ export const meService = {
         organizationName: r.organization_name,
         brandColor: r.brand_color,
         logoPath: r.logo_path,
+        commissionPayoutMode: r.commission_payout_mode,
       })),
     };
   },

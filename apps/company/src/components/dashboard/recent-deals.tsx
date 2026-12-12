@@ -16,10 +16,13 @@ const STAGE_TONES: Record<StageCategory, BadgeTone> = {
 export async function RecentDeals({
   deals,
   seeAllHref,
+  dealsBaseHref,
   redacted,
 }: {
   deals: DashboardDeal[];
   seeAllHref: string;
+  /** Rows link to `${dealsBaseHref}/${deal.id}`. */
+  dealsBaseHref: string;
   redacted?: boolean;
 }) {
   const t = await getTranslations("dashboard.recent");
@@ -62,14 +65,29 @@ export async function RecentDeals({
               aria-hidden={redacted || undefined}
             >
               {deals.map((deal) => (
-                <tr key={deal.id} className="border-border border-b last:border-b-0">
+                <tr
+                  key={deal.id}
+                  className={cn(
+                    "border-border border-b last:border-b-0",
+                    !redacted && "hover:bg-surface-muted/60 relative transition-colors",
+                  )}
+                >
                   <td className="py-3 pr-3 pl-5">
                     <div className="flex items-center gap-3">
                       <span className="rounded-control bg-surface-muted text-fg-muted flex size-8 shrink-0 items-center justify-center">
                         <BriefcaseBusiness className="size-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate font-semibold">{deal.reference}</p>
+                        {redacted ? (
+                          <p className="truncate font-semibold">{deal.reference}</p>
+                        ) : (
+                          <Link
+                            href={`${dealsBaseHref}/${deal.id}`}
+                            className="block truncate font-semibold after:absolute after:inset-0"
+                          >
+                            {deal.reference}
+                          </Link>
+                        )}
                         <p className="text-fg-muted truncate text-xs">
                           {deal.dealType ?? deal.title}
                         </p>

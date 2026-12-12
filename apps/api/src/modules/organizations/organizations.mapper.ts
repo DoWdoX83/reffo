@@ -73,6 +73,10 @@ type OrganizationRow = Pick<
   | "slug"
   | "industry"
   | "default_currency"
+  | "commission_payout_mode"
+  | "commission_collection_day"
+  | "commission_collection_day_next"
+  | "commission_collection_day_next_from"
   | "country"
   | "status"
   | "onboarding_completed_at"
@@ -87,12 +91,21 @@ export function toOrganizationDetail(
   stats: OrganizationDetail["stats"],
   billing: OrganizationDetail["billing"],
 ): OrganizationDetail {
+  const currentMonth = `${new Date().toISOString().slice(0, 7)}-01`;
+  const next =
+    row.commission_collection_day_next !== null && row.commission_collection_day_next_from !== null
+      ? { day: row.commission_collection_day_next, from: row.commission_collection_day_next_from }
+      : null;
+  const nextInForce = next !== null && next.from <= currentMonth;
   return {
     id: row.id,
     name: row.name,
     slug: row.slug,
     industry: row.industry,
     defaultCurrency: row.default_currency as CurrencyCode,
+    commissionPayoutMode: row.commission_payout_mode,
+    commissionCollectionDay: nextInForce ? next.day : row.commission_collection_day,
+    commissionCollectionDayNext: nextInForce ? null : next,
     country: row.country,
     status: row.status,
     onboardingCompletedAt: row.onboarding_completed_at,

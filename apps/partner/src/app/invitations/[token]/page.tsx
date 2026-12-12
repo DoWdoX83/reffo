@@ -5,8 +5,9 @@ import { Handshake } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { switchAccountAction } from "@/app/(auth)/actions";
 import { getInvitationPreview } from "@/lib/api";
-import { AcceptInvitationButton } from "./accept-button";
 
 export const metadata: Metadata = { title: "Invitation" };
 
@@ -20,6 +21,9 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
   const next = encodeURIComponent(`/invitations/${token}`);
 
   const usable = preview?.kind === "partner" && preview.status === "pending";
+  if (user && usable && preview.forCurrentUser) {
+    redirect(`/?invitation=${encodeURIComponent(token)}`);
+  }
 
   return (
     <AuthShell
@@ -58,18 +62,29 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
             subtitle={t("subtitle", { organization: preview.organizationName })}
           />
           <div className="flex flex-col gap-4">
-            <Alert tone="info">{t("emailHint", { email: preview.emailHint })}</Alert>
             {user ? (
-              <AcceptInvitationButton token={token} />
+              <>
+                <Alert tone="warning">
+                  {t("emailMismatch", { invited: preview.emailHint, current: user.email ?? "" })}
+                </Alert>
+                <form action={switchAccountAction.bind(null, token)}>
+                  <Button type="submit" className="w-full">
+                    {t("switchAccount")}
+                  </Button>
+                </form>
+              </>
             ) : (
-              <div className="flex flex-col gap-2">
-                <Button asChild className="w-full">
-                  <Link href={`/sign-up?next=${next}`}>{t("signUp")}</Link>
-                </Button>
-                <Button asChild variant="secondary" className="w-full">
-                  <Link href={`/sign-in?next=${next}`}>{t("signIn")}</Link>
-                </Button>
-              </div>
+              <>
+                <Alert tone="info">{t("emailHint", { email: preview.emailHint })}</Alert>
+                <div className="flex flex-col gap-2">
+                  <Button asChild className="w-full">
+                    <Link href={`/sign-up?next=${next}`}>{t("signUp")}</Link>
+                  </Button>
+                  <Button asChild variant="secondary" className="w-full">
+                    <Link href={`/sign-in?next=${next}`}>{t("signIn")}</Link>
+                  </Button>
+                </div>
+              </>
             )}
           </div>
         </>
