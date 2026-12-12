@@ -5,7 +5,7 @@ import { cn } from "../lib/cn";
 export function LogoMark({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 0 48 40"
+      viewBox="-3 0 54 40"
       fill="none"
       aria-hidden="true"
       className={cn("h-7 w-auto", className)}

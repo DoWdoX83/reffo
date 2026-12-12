@@ -9,7 +9,8 @@
     "signOut": "Se déconnecter",
     "loading": "Chargement…",
     "optional": "facultatif",
-    "requestId": "Référence de la requête : {id}"
+    "requestId": "Référence de la requête : {id}",
+    "close": "Fermer"
   },
   "errors": {
     "VALIDATION_ERROR": "Certaines informations sont invalides.",
@@ -173,7 +174,8 @@
     "perYear": "{amount} HT / an",
     "vatNote": "TVA 20 % en sus.",
     "nextPayment": "Prochain prélèvement le {date}",
-    "since": "Abonné depuis le {date}",    "invoices": {
+    "since": "Abonné depuis le {date}",
+    "invoices": {
       "title": "Factures",
       "description": "Une facture par prélèvement de votre abonnement.",
       "empty": "Aucune facture pour l'instant.",
@@ -185,6 +187,13 @@
       "status": "Statut",
       "download": "PDF",
       "view": "Voir",
+      "filterMonth": "Filtrer par mois",
+      "filterYear": "Filtrer par année",
+      "allMonths": "Tous les mois",
+      "allYears": "Toutes les années",
+      "resetFilters": "Réinitialiser",
+      "count": "{count, plural, =0 {Aucune facture} one {# facture} other {# factures}}",
+      "noResults": "Aucune facture sur cette période.",
       "statuses": {
         "paid": "Payée",
         "open": "À payer",
@@ -313,10 +322,167 @@
       "since": "Partenaire depuis le",
       "account": "Espace partenaire",
       "notProvided": "Non renseigné"
+    },
+    "invite": {
+      "button": "Inviter sur son espace",
+      "emailRequired": "Ajoutez une adresse e-mail pour inviter ce partenaire.",
+      "title": "Lien d’invitation créé",
+      "description": "Envoyez ce lien à {email}. Il pourra créer son compte (ou se connecter) avec cette adresse et accéder à son espace apporteur.",
+      "linkLabel": "Lien d’invitation",
+      "copy": "Copier",
+      "copied": "Lien copié.",
+      "expires": "Ce lien est valable jusqu’au {date}. Générer un nouveau lien annule le précédent."
     }
   },
   "comingSoon": {
     "title": "Bientôt disponible",
     "description": "Ce module est en cours de construction. Il apparaîtra ici dès qu'il sera prêt."
+  },
+  "deals": {
+    "title": "Affaires",
+    "subtitle": "Les affaires transmises par vos apporteurs et celles que vous avez créées.",
+    "count": "{count, plural, =1 {# affaire} other {# affaires}}",
+    "emptyTitle": "Aucune affaire pour le moment",
+    "emptyDescription": "Les affaires transmises par vos apporteurs depuis leur espace apparaîtront ici.",
+    "fromPartner": "Apporteur",
+    "stageUpdated": "Étape mise à jour.",
+    "columns": {
+      "deal": "Affaire",
+      "prospect": "Prospect",
+      "partner": "Apporteur",
+      "stage": "Étape",
+      "date": "Date"
+    }
+  },
+  "partnerAuth": {
+    "signIn": {
+      "subtitle": "Accédez à votre espace apporteur d’affaires."
+    },
+    "signUp": {
+      "title": "Créer votre espace apporteur",
+      "subtitle": "Transmettez vos recommandations et suivez leur avancement en temps réel."
+    }
+  },
+  "partnerShell": {
+    "nav": {
+      "home": "Accueil",
+      "deals": "Mes affaires",
+      "companies": "Entreprises"
+    },
+    "space": "Espace apporteur",
+    "companies": "{count, plural, =0 {Aucune entreprise} =1 {# entreprise partenaire} other {# entreprises partenaires}}",
+    "submitDeal": "Transmettre une affaire",
+    "account": "Mon compte",
+    "collapse": "Réduire le menu",
+    "openMenu": "Ouvrir le menu"
+  },
+  "partnerHome": {
+    "greeting": "Bonjour {name} 👋",
+    "greetingFallback": "Bonjour 👋",
+    "subtitle": "Voici où en sont vos recommandations.",
+    "submitDeal": "Transmettre une affaire",
+    "invitations": {
+      "title": "{organization} vous invite à rejoindre son réseau d’apporteurs",
+      "description": "Acceptez pour transmettre des affaires et suivre leur avancement.",
+      "accept": "Accepter",
+      "accepted": "Invitation acceptée. Bienvenue !"
+    },
+    "noCompany": {
+      "title": "Aucune entreprise ne vous a encore rattaché",
+      "description": "Communiquez votre adresse {email} à l’entreprise avec laquelle vous travaillez : dès qu’elle vous invite, l’invitation apparaîtra ici."
+    },
+    "kpi": {
+      "submitted": "Affaires transmises",
+      "inProgress": "En cours",
+      "signed": "Signées"
+    },
+    "recent": {
+      "title": "Affaires récentes",
+      "seeAll": "Tout voir",
+      "emptyTitle": "Aucune affaire transmise",
+      "emptyDescription": "Recommandez un prospect à une entreprise partenaire en quelques secondes."
+    }
+  },
+  "partnerDeals": {
+    "title": "Mes affaires",
+    "subtitle": "Toutes les affaires que vous avez transmises, et leur avancement.",
+    "submit": "Transmettre une affaire",
+    "count": "{count, plural, =1 {# affaire} other {# affaires}}",
+    "emptyTitle": "Aucune affaire transmise",
+    "emptyDescription": "Vos recommandations apparaîtront ici, avec leur avancement.",
+    "table": {
+      "deal": "Affaire",
+      "prospect": "Prospect",
+      "company": "Entreprise",
+      "status": "Avancement",
+      "date": "Transmise le"
+    },
+    "new": {
+      "title": "Transmettre une affaire",
+      "subtitle": "Recommandez un prospect : l’entreprise est notifiée et vous suivez l’avancement ici.",
+      "company": "Entreprise",
+      "companyPlaceholder": "Choisir l’entreprise",
+      "companyRequired": "Choisissez l’entreprise à qui transmettre l’affaire.",
+      "dealTitle": "Besoin du prospect",
+      "dealTitleHint": "En quelques mots, par exemple « Rénovation de toiture » ou « Assurance flotte auto ».",
+      "dealTitleRequired": "Décrivez le besoin en quelques mots.",
+      "dealType": "Type d’affaire",
+      "dealTypePlaceholder": "Choisir un type",
+      "prospectSection": "Prospect",
+      "prospectName": "Nom du contact",
+      "prospectNameRequired": "Le nom du prospect est requis.",
+      "prospectCompany": "Société",
+      "prospectEmail": "E-mail",
+      "prospectPhone": "Téléphone",
+      "amount": "Montant estimé (€)",
+      "amountHint": "Si vous avez une idée du budget du prospect.",
+      "invalidAmount": "Montant invalide.",
+      "description": "Contexte",
+      "consent": "Je confirme que le prospect a accepté que ses coordonnées soient transmises à cette entreprise.",
+      "consentRequired": "Vous devez confirmer l’accord du prospect.",
+      "cancel": "Annuler",
+      "submit": "Transmettre",
+      "submitted": "Affaire transmise."
+    },
+    "detail": {
+      "back": "Mes affaires",
+      "submittedOn": "Transmise le {date}",
+      "information": "Informations",
+      "prospectName": "Contact",
+      "prospectCompany": "Société",
+      "prospectEmail": "E-mail",
+      "prospectPhone": "Téléphone",
+      "dealType": "Type d’affaire",
+      "amount": "Montant estimé",
+      "description": "Contexte",
+      "timeline": "Avancement"
+    }
+  },
+  "partnerCompanies": {
+    "title": "Entreprises",
+    "subtitle": "Les entreprises avec lesquelles vous travaillez.",
+    "emptyTitle": "Aucune entreprise pour le moment",
+    "emptyDescription": "Communiquez votre adresse {email} à l’entreprise avec laquelle vous travaillez pour qu’elle vous invite.",
+    "deals": "{count, plural, =0 {Aucune affaire transmise} =1 {# affaire transmise} other {# affaires transmises}}",
+    "submit": "Transmettre une affaire"
+  },
+  "partnerInvitation": {
+    "title": "Rejoignez {organization} sur reffo.",
+    "subtitle": "{organization} vous invite à devenir apporteur d’affaires : transmettez vos recommandations et suivez leur avancement.",
+    "emailHint": "Invitation envoyée à {email}. Utilisez cette adresse pour créer votre compte ou vous connecter.",
+    "signUp": "Créer mon compte",
+    "signIn": "J’ai déjà un compte",
+    "accept": "Accepter l’invitation",
+    "accepted": "Invitation acceptée. Bienvenue !",
+    "goHome": "Aller à mon espace",
+    "invalidTitle": "Lien invalide",
+    "invalidDescription": "Ce lien d’invitation n’existe pas ou n’est plus valide. Demandez un nouveau lien à l’entreprise.",
+    "unavailableTitle": "Invitation indisponible",
+    "status": {
+      "pending": "Cette invitation est en attente.",
+      "accepted": "Cette invitation de {organization} a déjà été acceptée.",
+      "revoked": "Cette invitation de {organization} a été annulée. Demandez un nouveau lien.",
+      "expired": "Cette invitation de {organization} a expiré. Demandez un nouveau lien."
+    }
   }
 }

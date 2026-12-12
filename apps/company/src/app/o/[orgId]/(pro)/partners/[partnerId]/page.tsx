@@ -4,8 +4,9 @@ import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getPartner } from "@/lib/api";
+import { getOrganization, getPartner } from "@/lib/api";
 import { PartnerStatusBadge } from "../partner-status";
+import { InvitePartnerDialog } from "./invite-partner-dialog";
 
 export async function generateMetadata({
   params,
@@ -28,11 +29,16 @@ export default async function PartnerPage({
   params,
 }: PageProps<"/o/[orgId]/partners/[partnerId]">) {
   const { orgId, partnerId } = await params;
-  const [partner, t, format] = await Promise.all([
+  const [partner, organization, t, format] = await Promise.all([
     getPartner(orgId, partnerId),
+    getOrganization(orgId),
     getTranslations("partners"),
     getFormatter(),
   ]);
+  const canInvite =
+    !partner.hasAccount &&
+    partner.status !== "archived" &&
+    organization.permissions.includes("invitations.manage");
   const missing = <span className="text-fg-subtle font-normal">{t("detail.notProvided")}</span>;
   const contactPerson = [partner.firstName, partner.lastName].filter(Boolean).join(" ");
 
@@ -46,9 +52,9 @@ export default async function PartnerPage({
         {t("back")}
       </Link>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Avatar name={partner.displayName} size="lg" />
-        <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <h1 className="truncate text-2xl font-semibold tracking-tight">{partner.displayName}</h1>
           <div className="flex flex-wrap items-center gap-2">
             <PartnerStatusBadge status={partner.status} />
@@ -62,6 +68,13 @@ export default async function PartnerPage({
             </Badge>
           </div>
         </div>
+        {canInvite && (
+          <InvitePartnerDialog
+            organizationId={orgId}
+            partnerId={partner.id}
+            email={partner.email}
+          />
+        )}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">

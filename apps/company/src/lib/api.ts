@@ -5,16 +5,16 @@ import type {
   ApiList,
   BillingHistory,
   ApiSuccess,
+  CompanyDeal,
+  PipelineStage,
   Me,
   OrganizationDashboard,
   OrganizationDetail,
   PartnerDetail,
   PartnerSummary,
 } from "@reffo/types";
-import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
-import { DEV_ACCESS_COOKIE, type DevAccessMode } from "./dev-access";
 
 /**
  * Server-side reads through the API. Authentication failures send the user back to
@@ -44,27 +44,15 @@ export const getOrganization = cache((organizationId: string) =>
   read<OrganizationDetail>(`organizations/${encodeURIComponent(organizationId)}`),
 );
 
-/**
- * False when the organization has no active subscription: the app shows a locked preview.
- * In development, the `DEV_ACCESS_COOKIE` cookie forces either state.
- */
-export async function hasFullAccess(organization: OrganizationDetail) {
-  const override = await devAccessOverride();
-  if (override) return override === "full";
+/** False when the organization has no active subscription: the app shows a locked preview. */
+export function hasFullAccess(organization: OrganizationDetail) {
   return organization.entitlements.access === "full";
-}
-
-/** Development only: the subscription state forced from the header switch, if any. */
-export async function devAccessOverride(): Promise<DevAccessMode | null> {
-  if (process.env.NODE_ENV !== "development") return null;
-  const value = (await cookies()).get(DEV_ACCESS_COOKIE)?.value;
-  return value === "full" || value === "locked" ? value : null;
 }
 
 /** Sends organizations without an active subscription back to the locked home page. */
 export async function requireFullAccess(organizationId: string) {
   const organization = await getOrganization(organizationId);
-  if (!(await hasFullAccess(organization))) redirect(`/o/${organizationId}`);
+  if (!hasFullAccess(organization)) redirect(`/o/${organizationId}`);
   return organization;
 }
 
@@ -85,6 +73,14 @@ export function listPartners(
     query,
   );
 }
+
+export const listDeals = cache((organizationId: string) =>
+  read<CompanyDeal[]>(`organizations/${encodeURIComponent(organizationId)}/deals`),
+);
+
+export const listPipelineStages = cache((organizationId: string) =>
+  read<PipelineStage[]>(`organizations/${encodeURIComponent(organizationId)}/deals/stages`),
+);
 
 export const getPartner = cache((organizationId: string, partnerId: string) =>
   read<PartnerDetail>(

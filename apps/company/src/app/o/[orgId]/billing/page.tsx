@@ -1,10 +1,9 @@
 import { serverApi } from "@reffo/auth/server";
-import type { BillingHistory, BillingInvoiceStatus } from "@reffo/types";
+import type { BillingHistory } from "@reffo/types";
 import {
   Alert,
   Badge,
   type BadgeTone,
-  Button,
   Card,
   CardContent,
   CardDescription,
@@ -13,11 +12,12 @@ import {
   EmptyState,
 } from "@reffo/ui";
 import { formatMoney } from "@reffo/utils";
-import { Download, ExternalLink, Receipt } from "lucide-react";
+import { Receipt } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { getBillingHistory, getOrganization } from "@/lib/api";
 import { ManageButton, SubscribeForm } from "./billing-actions";
+import { InvoicesTable } from "./invoices-table";
 
 export const metadata: Metadata = { title: "Abonnement" };
 
@@ -30,12 +30,6 @@ const STATUS_TONES: Record<string, BadgeTone> = {
   incomplete: "warning",
   incomplete_expired: "danger",
   paused: "neutral",
-};
-const INVOICE_TONES: Record<BillingInvoiceStatus, BadgeTone> = {
-  paid: "success",
-  open: "warning",
-  uncollectible: "danger",
-  void: "neutral",
 };
 const ENDED = new Set(["canceled", "incomplete_expired"]);
 
@@ -171,69 +165,7 @@ export default async function BillingPage({
             ) : history.invoices.length === 0 ? (
               <EmptyState icon={Receipt} title={t("invoices.empty")} className="py-6" />
             ) : (
-              <div className="-mx-5 overflow-x-auto">
-                <table className="w-full min-w-[560px] text-sm">
-                  <thead>
-                    <tr className="text-fg-muted border-border border-b text-left text-xs">
-                      <th className="py-2 pr-3 pl-5 font-medium">{t("invoices.date")}</th>
-                      <th className="px-3 py-2 font-medium">{t("invoices.number")}</th>
-                      <th className="px-3 py-2 font-medium">{t("invoices.period")}</th>
-                      <th className="px-3 py-2 text-right font-medium">{t("invoices.amount")}</th>
-                      <th className="px-3 py-2 font-medium">{t("invoices.status")}</th>
-                      <th className="py-2 pr-5 pl-3" />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {history.invoices.map((invoice) => (
-                      <tr key={invoice.id} className="border-border border-b last:border-b-0">
-                        <td className="py-3 pr-3 pl-5 whitespace-nowrap">
-                          {date(invoice.createdAt)}
-                        </td>
-                        <td className="text-fg-muted px-3 py-3">{invoice.number ?? "—"}</td>
-                        <td className="text-fg-muted px-3 py-3 whitespace-nowrap">
-                          {invoice.periodStart && invoice.periodEnd
-                            ? format.dateTimeRange(
-                                new Date(invoice.periodStart),
-                                new Date(invoice.periodEnd),
-                                { dateStyle: "short" },
-                              )
-                            : "—"}
-                        </td>
-                        <td className="tabular px-3 py-3 text-right font-semibold whitespace-nowrap">
-                          {formatMoney(invoice.totalMinor, invoice.currency)}
-                        </td>
-                        <td className="px-3 py-3">
-                          <Badge tone={INVOICE_TONES[invoice.status]}>
-                            {t(`invoices.statuses.${invoice.status}`)}
-                          </Badge>
-                        </td>
-                        <td className="py-3 pr-5 pl-3 text-right whitespace-nowrap">
-                          {invoice.pdfUrl ? (
-                            <Button asChild variant="ghost" size="sm">
-                              <a href={invoice.pdfUrl} target="_blank" rel="noreferrer">
-                                <Download aria-hidden="true" />
-                                {t("invoices.download")}
-                              </a>
-                            </Button>
-                          ) : invoice.hostedUrl ? (
-                            <Button asChild variant="ghost" size="sm">
-                              <a href={invoice.hostedUrl} target="_blank" rel="noreferrer">
-                                <ExternalLink aria-hidden="true" />
-                                {t("invoices.view")}
-                              </a>
-                            </Button>
-                          ) : (
-                            <Button variant="ghost" size="sm" disabled>
-                              <Download aria-hidden="true" />
-                              {t("invoices.download")}
-                            </Button>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <InvoicesTable invoices={history.invoices} />
             )}
           </CardContent>
         </Card>

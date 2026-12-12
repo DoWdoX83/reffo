@@ -1,0 +1,78 @@
+import type { CurrencyCode, StageCategory } from "./organizations";
+
+/** A deal as seen by the partner who brought it (no internal data). */
+export type PartnerDeal = {
+  id: string;
+  organizationId: string;
+  organizationName: string;
+  partnerId: string;
+  reference: string;
+  title: string;
+  prospectName: string;
+  prospectCompany: string | null;
+  dealType: string | null;
+  stageName: string;
+  stageCategory: StageCategory;
+  estimatedAmountMinor: number | null;
+  currency: CurrencyCode;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type DealStageEvent = { stageName: string; stageCategory: StageCategory; at: string };
+
+export type PartnerDealDetail = PartnerDeal & {
+  prospectEmail: string | null;
+  prospectPhone: string | null;
+  description: string | null;
+  source: "company" | "partner";
+  history: DealStageEvent[];
+};
+
+export type PartnerDealType = { id: string; name: string };
+
+/** A pending partner invitation addressed to the signed-in user. */
+export type PendingPartnerInvitation = {
+  id: string;
+  organizationName: string;
+  partnerDisplayName: string;
+  expiresAt: string;
+  createdAt: string;
+};
+
+/** Public preview of an invitation link (no authentication). */
+export type InvitationPreview = {
+  kind: "member" | "partner";
+  status: "pending" | "accepted" | "revoked" | "expired";
+  organizationName: string;
+  partnerDisplayName: string | null;
+  emailHint: string;
+  expiresAt: string;
+};
+
+/** A partner invitation link created by the company, to share with the partner. */
+export type PartnerInvitationLink = { url: string; email: string; expiresAt: string };
+
+export type PipelineStage = {
+  id: string;
+  name: string;
+  category: StageCategory;
+  position: number;
+};
+
+/** A deal in the company's list. */
+export type CompanyDeal = {
+  id: string;
+  reference: string;
+  title: string;
+  prospectName: string;
+  prospectCompany: string | null;
+  partnerId: string;
+  partnerName: string;
+  dealType: string | null;
+  stageId: string;
+  source: "company" | "partner";
+  estimatedAmountMinor: number | null;
+  currency: CurrencyCode;
+  createdAt: string;
+};

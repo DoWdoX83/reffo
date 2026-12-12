@@ -1937,6 +1937,12 @@ export type Database = {
         }
         Returns: Json
       }
+      accept_partner_invitation: {
+        Args: {
+          p_invitation_id: string
+        }
+        Returns: Json
+      }
       create_invitation: {
         Args: {
           p_organization_id: string
@@ -1987,6 +1993,32 @@ export type Database = {
         }
         Returns: Json
       }
+      my_partner_deal: {
+        Args: {
+          p_deal_id: string
+        }
+        Returns: Json
+      }
+      my_partner_deals: {
+        Args: never
+        Returns: {
+          id: string
+          organization_id: string
+          organization_name: string
+          partner_id: string
+          reference: string
+          title: string
+          prospect_name: string
+          prospect_company: string
+          deal_type: string
+          stage_name: string
+          stage_category: Database["public"]["Enums"]["stage_category"]
+          estimated_amount_minor: number
+          currency: string
+          created_at: string
+          updated_at: string
+        }[]
+      }
       my_partner_relationships: {
         Args: never
         Returns: {
@@ -1996,6 +2028,25 @@ export type Database = {
           organization_name: string
           brand_color: string
           logo_path: string
+        }[]
+      }
+      my_pending_partner_invitations: {
+        Args: never
+        Returns: {
+          id: string
+          organization_name: string
+          partner_display_name: string
+          expires_at: string
+          created_at: string
+        }[]
+      }
+      partner_deal_types: {
+        Args: {
+          p_partner_id: string
+        }
+        Returns: {
+          id: string
+          name: string
         }[]
       }
       rate_limit_consume: {
@@ -2038,6 +2089,21 @@ export type Database = {
           p_token_hash: string
         }
         Returns: undefined
+      }
+      submit_partner_deal: {
+        Args: {
+          p_partner_id: string
+          p_title: string
+          p_prospect_name: string
+          p_prospect_company?: string
+          p_prospect_email?: string
+          p_prospect_phone?: string
+          p_description?: string
+          p_deal_type_id?: string
+          p_estimated_amount_minor?: number
+          p_prospect_consent?: boolean
+        }
+        Returns: string
       }
       update_member: {
         Args: {

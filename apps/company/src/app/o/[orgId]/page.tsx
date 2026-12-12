@@ -25,7 +25,7 @@ export default async function OrganizationHome({ params }: PageProps<"/o/[orgId]
     getOrganization(orgId),
     getTranslations("dashboard"),
   ]);
-  const locked = !(await hasFullAccess(organization));
+  const locked = !hasFullAccess(organization);
   const dashboard = locked ? SAMPLE_DASHBOARD : await getDashboard(orgId);
   const { deals, commissions } = dashboard;
   const currency = locked ? "EUR" : organization.defaultCurrency;

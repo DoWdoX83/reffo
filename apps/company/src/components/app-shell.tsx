@@ -34,9 +34,8 @@ import {
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, useTransition, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { signOutAction } from "@/app/(auth)/actions";
-import { setDevAccessAction } from "@/app/o/[orgId]/dev-actions";
 
 type NavItem = { href: string; label: string; icon: typeof Home; exact?: boolean };
 
@@ -45,15 +44,12 @@ export function AppShell({
   organizations,
   user,
   locked,
-  devAccessToggle,
   banner,
   children,
 }: {
   organization: { id: string; name: string };
   /** No active subscription: only the home page is reachable. */
   locked: boolean;
-  /** Development only: show a switch between the subscribed and unsubscribed experience. */
-  devAccessToggle?: boolean;
   organizations: OrganizationSummary[];
   user: { name: string | null; email: string };
   banner?: ReactNode;
@@ -64,7 +60,6 @@ export function AppShell({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [switchingAccess, startAccessSwitch] = useTransition();
   const signOutForm = useRef<HTMLFormElement>(null);
   const base = `/o/${organization.id}`;
 
@@ -213,25 +208,6 @@ export function AppShell({
             <Logo className="lg:hidden" />
 
             <div className="ml-auto flex items-center gap-2">
-              {devAccessToggle && (
-                <button
-                  type="button"
-                  disabled={switchingAccess}
-                  onClick={() =>
-                    startAccessSwitch(() => setDevAccessAction(locked ? "full" : "locked"))
-                  }
-                  title="Mode dev : basculer abonné / non abonné"
-                  className={cn(
-                    "rounded-pill flex h-8 items-center gap-2 border border-dashed px-3 text-xs font-semibold disabled:opacity-50",
-                    locked
-                      ? "border-warning-fg/40 bg-warning-soft text-warning-fg"
-                      : "border-success-fg/40 bg-success-soft text-success-fg",
-                  )}
-                >
-                  <span className="opacity-60">DEV</span>
-                  {locked ? "Non abonné" : "Abonné"}
-                </button>
-              )}
               {locked ? null : searchOpen ? (
                 <form role="search" action={`${base}/partners`} className="relative">
                   <Search
