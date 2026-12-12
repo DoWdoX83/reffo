@@ -3,3 +3,4 @@
 
 @source "../../../../packages/ui/src";
 @source "../../../../packages/auth/src/ui";
+@source "../../../../packages/auth/src/notifications";

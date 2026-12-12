@@ -42,11 +42,13 @@ export function AppShell({
   user,
   companies,
   pendingInvitations,
+  notifications,
   children,
 }: {
   user: { name: string | null; email: string };
   companies: DealCompany[];
   pendingInvitations: number;
+  notifications?: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("partnerShell");
@@ -175,6 +177,7 @@ export function AppShell({
             <Logo className="lg:hidden" />
 
             <div className="ml-auto flex items-center gap-2">
+              {notifications}
               <DropdownMenu>
                 <DropdownMenuTrigger
                   className="rounded-full"

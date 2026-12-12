@@ -44,7 +44,7 @@ apps/api/src/
 | Décision                                      | Raison                                                                                                          |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `cacheComponents` désactivé                   | Les pages authentifiées sont dynamiques par nature ; on évite toute mise en cache de données par utilisateur.   |
-| Schéma `public` + schéma `private` non exposé | Le projet Supabase est dédié à reffo ; les helpers d'autorisation vivent dans `private`.                        |
+| Schéma `public` + schéma `private` non exposé | Le projet Supabase est dédié à Reffo ; les helpers d'autorisation vivent dans `private`.                        |
 | Pas d'ORM                                     | Migrations SQL versionnées, types générés depuis `pg_catalog`, aucun Docker requis.                             |
 | Montants en `bigint` (unités mineures)        | Aucun flottant dans les calculs financiers.                                                                     |
 | Proxy exclu de `/bff`                         | Le proxy Next met les corps de requête en mémoire et peut les tronquer ; le BFF rafraîchit lui-même la session. |

@@ -170,7 +170,7 @@ export async function enrollTotp(app: AuthApp) {
   }
   const { data, error } = await supabase.auth.mfa.enroll({
     factorType: "totp",
-    friendlyName: "reffo admin",
+    friendlyName: "Reffo admin",
   });
   if (error || !data) return fail(error) as Extract<FlowResult, { ok: false }>;
   return {

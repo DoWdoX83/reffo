@@ -123,12 +123,12 @@ export function StatementDocument({
       <section className="border-border text-fg-muted flex flex-col gap-1 border-t pt-4 text-xs">
         <p>
           {statement.method === "stripe"
-            ? `Montant prélevé sur le compte de l'Entreprise et versé à l'Apporteur via reffo (Stripe) le ${date(statement.paidOn)}.`
-            : `Paiement effectué directement par l'Entreprise le ${date(statement.paidOn)} et déclaré sur reffo.`}
+            ? `Montant prélevé sur le compte de l'Entreprise et versé à l'Apporteur via Reffo (Stripe) le ${date(statement.paidOn)}.`
+            : `Paiement effectué directement par l'Entreprise le ${date(statement.paidOn)} et déclaré sur Reffo.`}
           {statement.reference ? ` Référence : ${statement.reference}.` : ""}
         </p>
         <p>
-          Document émis par reffo le {date(statement.createdAt)} pour le compte de l'Entreprise. Son
+          Document émis par Reffo le {date(statement.createdAt)} pour le compte de l'Entreprise. Son
           contenu est figé à l'émission.
         </p>
       </section>

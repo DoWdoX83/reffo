@@ -1,6 +1,7 @@
 import type { Tables } from "@reffo/database/types";
 import type {
   CurrencyCode,
+  OrganizationAnalytics,
   OrganizationDashboard,
   OrganizationDetail,
   StageCategory,
@@ -115,5 +116,84 @@ export function toOrganizationDetail(
     entitlements: access.entitlements,
     stats,
     billing,
+  };
+}
+
+/** Shape returned by public.get_organization_analytics (commission keys absent without permission). */
+export type RawAnalytics = {
+  period: { from: string | null; previous_from: string | null };
+  received: number;
+  received_prev: number | null;
+  signed: number;
+  signed_prev: number | null;
+  lost: number;
+  client_paid: number;
+  revenue_minor: number;
+  revenue_prev_minor: number | null;
+  avg_days_to_sign: number | null;
+  open_count: number;
+  open_value_minor: number;
+  active_partners: number;
+  funnel: { received: number; in_progress: number; signed: number; client_paid: number };
+  monthly: { month: string; received: number; signed: number; revenue_minor: number }[];
+  partners: {
+    id: string;
+    name: string;
+    received: number;
+    signed: number;
+    revenue_minor: number;
+    commission_minor: number | null;
+  }[];
+  commissions_minor?: number;
+  commissions_prev_minor?: number | null;
+  commissions_paid_minor?: number;
+};
+
+const nullableNumber = (value: number | string | null | undefined) =>
+  value === null || value === undefined ? null : Number(value);
+
+export function toOrganizationAnalytics(raw: RawAnalytics): OrganizationAnalytics {
+  return {
+    period: { from: raw.period.from, previousFrom: raw.period.previous_from },
+    received: Number(raw.received),
+    receivedPrev: nullableNumber(raw.received_prev),
+    signed: Number(raw.signed),
+    signedPrev: nullableNumber(raw.signed_prev),
+    lost: Number(raw.lost),
+    clientPaid: Number(raw.client_paid),
+    revenueMinor: Number(raw.revenue_minor),
+    revenuePrevMinor: nullableNumber(raw.revenue_prev_minor),
+    avgDaysToSign: nullableNumber(raw.avg_days_to_sign),
+    openCount: Number(raw.open_count),
+    openValueMinor: Number(raw.open_value_minor),
+    activePartners: Number(raw.active_partners),
+    funnel: {
+      received: Number(raw.funnel.received),
+      inProgress: Number(raw.funnel.in_progress),
+      signed: Number(raw.funnel.signed),
+      clientPaid: Number(raw.funnel.client_paid),
+    },
+    monthly: (raw.monthly ?? []).map((m) => ({
+      month: m.month,
+      received: Number(m.received),
+      signed: Number(m.signed),
+      revenueMinor: Number(m.revenue_minor),
+    })),
+    partners: raw.partners.map((p) => ({
+      id: p.id,
+      name: p.name,
+      received: Number(p.received),
+      signed: Number(p.signed),
+      revenueMinor: Number(p.revenue_minor),
+      commissionMinor: nullableNumber(p.commission_minor),
+    })),
+    commissions:
+      raw.commissions_minor === undefined
+        ? null
+        : {
+            totalMinor: Number(raw.commissions_minor),
+            prevMinor: nullableNumber(raw.commissions_prev_minor),
+            paidMinor: Number(raw.commissions_paid_minor ?? 0),
+          },
   };
 }

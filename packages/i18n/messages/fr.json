@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "reffo.",
+    "appName": "Reffo",
     "continue": "Continuer",
     "cancel": "Annuler",
     "save": "Enregistrer",
@@ -39,7 +39,7 @@
   "auth": {
     "signIn": {
       "title": "Connexion",
-      "subtitle": "Accédez à votre espace reffo.",
+      "subtitle": "Accédez à votre espace Reffo.",
       "email": "Adresse e-mail",
       "password": "Mot de passe",
       "forgot": "Mot de passe oublié ?",
@@ -84,7 +84,7 @@
     },
     "mfa": {
       "enrollTitle": "Activez la double authentification",
-      "enrollSubtitle": "L'administration de reffo exige une application d'authentification (TOTP).",
+      "enrollSubtitle": "L'administration de Reffo exige une application d'authentification (TOTP).",
       "scan": "Scannez ce QR code avec votre application, puis saisissez le code à 6 chiffres.",
       "secret": "Ou saisissez cette clé manuellement :",
       "challengeTitle": "Vérification en deux étapes",
@@ -157,7 +157,7 @@
     "title": "Abonnement",
     "subtitle": "Un abonnement par organisation, partenaires et membres illimités.",
     "noAccess": "Votre rôle ne permet pas de consulter l'abonnement de cette organisation.",
-    "plan": "Offre reffo.",
+    "plan": "Offre Reffo",
     "planDescription": "Partenaires illimités, membres internes illimités.",
     "status": {
       "none": "Non abonné",
@@ -223,8 +223,11 @@
   "entitlements": {
     "trial": "Essai gratuit : {days, plural, =0 {dernier jour} one {# jour restant} other {# jours restants}}",
     "readOnly": "Votre organisation est en lecture seule : son abonnement n'est pas actif. Vos données restent consultables.",
-    "suspended": "Cette organisation est suspendue. Contactez le support reffo.",
-    "choosePlan": "Choisir une offre"
+    "suspended": "Cette organisation est suspendue. Contactez le support Reffo.",
+    "choosePlan": "Choisir une offre",
+    "freeTier": "Période gratuite : {days, plural, =0 {dernier jour} one {# jour restant} other {# jours restants}}",
+    "freeTierHint": "Abonnez-vous pour continuer après cette date (le paiement ne commence qu'à la fin de la période gratuite).",
+    "subscribe": "S'abonner"
   },
   "dashboard": {
     "greeting": "Bonjour {name} 👋",
@@ -233,7 +236,7 @@
     "newPartner": "Nouveau partenaire",
     "upgrade": {
       "cta": "Passer à Pro",
-      "title": "Débloquez reffo. Pro",
+      "title": "Débloquez Reffo Pro",
       "description": "Les chiffres ci-dessous sont un exemple. Abonnez-vous pour suivre vos partenaires, vos affaires et vos commissions.",
       "seePlan": "Voir l'offre"
     },
@@ -276,9 +279,9 @@
       },
       "payoutMode": {
         "title": "Choisir comment vous versez les commissions",
-        "description": "Hors plateforme ou via reffo. Ce choix est définitif.",
+        "description": "Hors plateforme ou via Reffo. Ce choix est définitif.",
         "cta": "Choisir",
-        "mandateDescription": "Signez le mandat de prélèvement SEPA pour que reffo verse les commissions de vos apporteurs."
+        "mandateDescription": "Signez le mandat de prélèvement SEPA pour que Reffo verse les commissions de vos apporteurs."
       },
       "partner": {
         "title": "Ajouter votre premier partenaire",
@@ -316,7 +319,7 @@
       "archived": "Archivé"
     },
     "account": {
-      "linked": "Compte reffo actif",
+      "linked": "Compte Reffo actif",
       "none": "Pas encore de compte"
     },
     "previous": "Précédent",
@@ -374,7 +377,7 @@
       "signed": "Contrat signé.",
       "partnerWillSign": "Votre partenaire relira et signera le contrat avant de rejoindre votre espace.",
       "retry": "Réessayer",
-      "mandateRequired": "Vous payez vos apporteurs via reffo : <link>signez d’abord le mandat de prélèvement SEPA</link> pour pouvoir inviter cet apporteur."
+      "mandateRequired": "Vous payez vos apporteurs via Reffo : <link>signez d’abord le mandat de prélèvement SEPA</link> pour pouvoir inviter cet apporteur."
     },
     "delete": {
       "button": "Supprimer",
@@ -520,7 +523,7 @@
       "changeCompany": "Changer d’entreprise",
       "payoutRequired": {
         "title": "Configurez votre compte de versement",
-        "description": "{company} vous verse vos commissions via reffo, avec Stripe. Pour pouvoir lui transmettre des affaires, configurez d’abord votre compte de versement Stripe Connect.",
+        "description": "{company} vous verse vos commissions via Reffo, avec Stripe. Pour pouvoir lui transmettre des affaires, configurez d’abord votre compte de versement Stripe Connect.",
         "action": "Configurer mon compte de versement",
         "resume": "Reprendre la configuration",
         "expired": "Le lien Stripe a expiré : relancez la configuration.",
@@ -562,7 +565,7 @@
     "viewCompany": "Voir la fiche"
   },
   "partnerInvitation": {
-    "title": "Rejoignez {organization} sur reffo.",
+    "title": "Rejoignez {organization} sur Reffo.",
     "subtitle": "{organization} vous invite à devenir apporteur d’affaires : transmettez vos recommandations et suivez leur avancement.",
     "emailHint": "Invitation envoyée à {email}. Utilisez cette adresse pour créer votre compte ou vous connecter.",
     "signUp": "Créer mon compte",
@@ -590,7 +593,7 @@
     "activated": "Votre compte de paiement est actif : les entreprises peuvent désormais vous payer directement.",
     "bankAccount": "Compte bancaire",
     "needCompany": "Rejoignez d’abord une entreprise partenaire pour configurer vos paiements.",
-    "security": "La configuration est réalisée sur Stripe, notre prestataire de paiement. reffo ne stocke ni vos coordonnées bancaires ni vos pièces d’identité.",
+    "security": "La configuration est réalisée sur Stripe, notre prestataire de paiement. Reffo ne stocke ni vos coordonnées bancaires ni vos pièces d’identité.",
     "account": {
       "title": "Compte de versement",
       "not_started": "Renseignez vos informations et votre IBAN sur Stripe (environ 5 minutes). Les commissions vous seront ensuite versées directement sur votre compte bancaire.",
@@ -803,32 +806,38 @@
     "payoutMode": {
       "title": "Versement des commissions",
       "description": "Les commissions sont versées une fois par mois, pour les affaires encaissées le mois précédent.",
-      "required": "Choisissez comment vous payez vos apporteurs. Ce choix est définitif. Les commissions sont versées une fois par mois.",
+      "required": "Choisissez comment vous payez vos apporteurs. Les commissions sont versées une fois par mois.",
       "saved": "Mode de versement choisi.",
       "soon": "Bientôt",
       "modes": {
         "off_platform": {
           "label": "Hors plateforme",
-          "hint": "Vous payez vos apporteurs par vos propres moyens (virement…), puis vous marquez le mois comme payé : reffo génère le relevé acquitté."
+          "hint": "Vous payez vos apporteurs par vos propres moyens (virement…), puis vous marquez le mois comme payé : Reffo génère le relevé acquitté."
         },
         "stripe_connect": {
-          "label": "Via reffo",
-          "hint": "Chaque mois, au jour que vous choisissez, reffo prélève sur votre compte (SEPA) les commissions des affaires encaissées, plus les frais de service, et les reverse aux apporteurs via Stripe."
+          "label": "Via Reffo",
+          "hint": "Chaque mois, au jour que vous choisissez, Reffo prélève sur votre compte (SEPA) les commissions des affaires encaissées, plus les frais de service, et les reverse aux apporteurs via Stripe."
         }
       },
       "locked": "Définitif",
       "confirm": {
         "title": "Confirmer le mode de versement",
         "description": "Vous allez verser les commissions de vos apporteurs en mode « {mode} ».",
-        "warning": "Ce choix est définitif : il ne pourra plus être modifié par la suite.",
+        "warning": "Vous pourrez passer plus tard au paiement via Reffo (avec un abonnement), mais pas revenir en arrière.",
         "submit": "Confirmer ce choix"
       },
       "devChange": "Changer de mode (dev)",
-      "devHint": "Mode développement : vous pouvez changer de mode à tout moment, y compris vers le paiement via reffo. En production, ce choix est définitif.",
-      "current": "Actuel"
+      "devHint": "Mode développement : vous pouvez changer de mode à tout moment, y compris vers le paiement via Reffo. En production, ce choix est définitif.",
+      "current": "Actuel",
+      "subscribersOnly": "Réservé aux abonnés",
+      "upgrade": {
+        "freeTier": "Le paiement via Reffo (prélèvement unique, virements automatiques aux apporteurs) est disponible une fois abonné.",
+        "hint": "Envie d'automatiser ? Passez au paiement via Reffo : un seul prélèvement par mois, les apporteurs sont payés automatiquement.",
+        "button": "Passer au paiement via Reffo"
+      }
     },
     "mandate": {
-      "missing": "Signez le mandat de prélèvement SEPA pour que reffo prélève les commissions chaque mois. Tant qu’il n’est pas signé, vous ne pouvez pas inviter d’apporteurs.",
+      "missing": "Signez le mandat de prélèvement SEPA pour que Reffo prélève les commissions chaque mois. Tant qu’il n’est pas signé, vous ne pouvez pas inviter d’apporteurs.",
       "setup": "Signer le mandat de prélèvement",
       "replace": "Changer de compte",
       "account": "Prélèvement SEPA sur le compte •••• {last4}",
@@ -836,12 +845,12 @@
       "active": "Actif"
     },
     "terms": {
-      "title": "Modalités du paiement via reffo",
+      "title": "Modalités du paiement via Reffo",
       "description": "Lisez attentivement ces conditions jusqu’en bas : elles s’appliquent à chaque prélèvement.",
       "view": "Voir les modalités acceptées",
       "day": {
         "label": "Jour de prélèvement",
-        "hint": "Le jour du mois où reffo prélève vos commissions. Un changement ultérieur s’applique à partir du mois suivant.",
+        "hint": "Le jour du mois où Reffo prélève vos commissions. Un changement ultérieur s’applique à partir du mois suivant.",
         "option": "Le {day} de chaque mois",
         "saved": "Le prélèvement aura lieu le {day} de chaque mois à partir du mois prochain.",
         "restored": "Changement annulé : le prélèvement reste le {day} de chaque mois.",
@@ -851,11 +860,11 @@
       },
       "how": {
         "title": "1. Fonctionnement",
-        "body": "Le <strong>{day} de chaque mois</strong>, reffo prélève sur votre compte bancaire, par prélèvement SEPA, le total des commissions des affaires dont vous avez indiqué l’encaissement les mois précédents et qui ne sont pas encore versées, <strong>augmenté des frais de service ci-dessous</strong>. reffo reverse ensuite à chaque apporteur sa part, via Stripe, notre prestataire de paiement agréé."
+        "body": "Le <strong>{day} de chaque mois</strong>, Reffo prélève sur votre compte bancaire, par prélèvement SEPA, le total des commissions des affaires dont vous avez indiqué l’encaissement les mois précédents et qui ne sont pas encore versées, <strong>augmenté des frais de service ci-dessous</strong>. Reffo reverse ensuite à chaque apporteur sa part, via Stripe, notre prestataire de paiement agréé."
       },
       "fees": {
         "title": "2. Frais de service appliqués à chaque prélèvement",
-        "intro": "Le paiement via reffo est facturé par des frais de service reffo, qui incluent les frais de paiement de Stripe (prélèvement SEPA, versement aux apporteurs). Ils s’ajoutent au montant des commissions et sont à votre charge :",
+        "intro": "Le paiement via Reffo est facturé par des frais de service Reffo, qui incluent les frais de paiement de Stripe (prélèvement SEPA, versement aux apporteurs). Ils s’ajoutent au montant des commissions et sont à votre charge :",
         "partner": "pour chaque apporteur payé dans le mois : <strong>{rate} % du montant qui lui est versé, avec un minimum de {minimum}</strong>. Aucun autre frais n’est appliqué au prélèvement.",
         "example": "Exemple : un mois où vous versez {first} à un apporteur et {second} à un autre, les frais s’élèvent à {fee} au total, prélevés en plus des commissions.",
         "notes": "Les frais sont <strong>prélevés à chaque paiement mensuel</strong>, apparaissent sur la page Paiements avant chaque prélèvement et <strong>ne sont pas remboursables</strong> une fois le prélèvement effectué. Aucuns frais ne sont prélevés un mois sans commission à verser."
@@ -886,15 +895,15 @@
       },
       "changes": {
         "title": "9. Évolution des frais",
-        "body": "reffo pourra faire évoluer ces frais. Vous en serez informé et devrez accepter les nouvelles modalités avant qu’elles ne s’appliquent."
+        "body": "Reffo pourra faire évoluer ces frais. Vous en serez informé et devrez accepter les nouvelles modalités avant qu’elles ne s’appliquent."
       },
       "final": {
         "title": "10. Choix définitif",
-        "body": "Le paiement via reffo est <strong>définitif</strong> : vous ne pourrez plus revenir au paiement hors plateforme."
+        "body": "Le paiement via Reffo est <strong>définitif</strong> : vous ne pourrez plus revenir au paiement hors plateforme."
       },
-      "consent": "J’ai lu l’intégralité de ces modalités et j’accepte le paiement via reffo, y compris les frais appliqués à chaque prélèvement mensuel.",
+      "consent": "J’ai lu l’intégralité de ces modalités et j’accepte le paiement via Reffo, y compris les frais appliqués à chaque prélèvement mensuel.",
       "scrollHint": "Faites défiler jusqu’en bas pour pouvoir accepter.",
-      "submit": "Accepter et choisir le paiement via reffo"
+      "submit": "Accepter et choisir le paiement via Reffo"
     }
   },
   "contracts": {
@@ -979,7 +988,7 @@
     },
     "method": {
       "off_platform": "Hors plateforme",
-      "stripe": "Via reffo"
+      "stripe": "Via Reffo"
     },
     "back": "Paiements",
     "print": "Imprimer / PDF",
@@ -1002,7 +1011,7 @@
     },
     "collections": {
       "title": "Prélèvements",
-      "description": "Chaque mois, reffo prélève vos commissions puis les reverse aux apporteurs. Les commissions d’un apporteur sans compte de versement actif attendent le mois suivant.",
+      "description": "Chaque mois, Reffo prélève vos commissions puis les reverse aux apporteurs. Les commissions d’un apporteur sans compte de versement actif attendent le mois suivant.",
       "line": "{count, plural, one {# apporteur} other {# apporteurs}} · commissions {commissions} · frais {fee}",
       "status": {
         "processing": "En cours",
@@ -1015,5 +1024,457 @@
     "title": "Coordonnées bancaires de l’apporteur",
     "document": "Voir le RIB",
     "missing": "L’apporteur n’a pas encore renseigné son RIB. Il peut le faire depuis la page Paiements de son espace."
+  },
+  "analytics": {
+    "title": "Statistiques",
+    "description": "Mesurez ce que vous rapportent vos apporteurs d’affaires.",
+    "periodLabel": "Période",
+    "periods": {
+      "30d": "30 jours",
+      "90d": "90 jours",
+      "12m": "12 mois",
+      "ytd": "Cette année",
+      "all": "Tout"
+    },
+    "restricted": "Vous n’avez pas accès aux affaires de cette entreprise.",
+    "trendHint": "Par rapport à la période précédente de même durée",
+    "kpi": {
+      "received": "Affaires reçues",
+      "signed": "Affaires signées",
+      "conversion": "Taux de conversion",
+      "revenue": "CA signé",
+      "averageDeal": "Panier moyen",
+      "timeToSign": "Délai moyen de signature",
+      "days": "{count, plural, =0 {Moins d’un jour} one {# jour} other {# jours}}",
+      "commissions": "Commissions générées",
+      "costRatio": "Part du CA reversée"
+    },
+    "monthly": {
+      "dealsTitle": "Affaires par mois",
+      "revenueTitle": "CA signé par mois",
+      "received": "Reçues",
+      "signed": "Signées",
+      "dealsTooltip": "{received} reçue(s), {signed} signée(s)",
+      "revenueTotal": "{amount} sur 12 mois"
+    },
+    "funnel": {
+      "title": "Entonnoir de conversion",
+      "description": "Ce que deviennent les affaires reçues sur la période.",
+      "received": "Reçues",
+      "inProgress": "Traitées",
+      "signed": "Signées",
+      "clientPaid": "Encaissées",
+      "stepRate": "{rate} % de l’étape précédente",
+      "open": "{count, plural, =0 {Aucune affaire en cours} one {# affaire en cours} other {# affaires en cours}}"
+    },
+    "partners": {
+      "title": "Meilleurs apporteurs",
+      "active": "{count, plural, =0 {Aucun apporteur actif} one {# apporteur actif} other {# apporteurs actifs}}",
+      "partner": "Apporteur",
+      "received": "Reçues",
+      "signed": "Signées",
+      "conversion": "Conversion",
+      "revenue": "CA signé",
+      "commission": "Commissions",
+      "emptyTitle": "Aucune affaire sur la période",
+      "emptyDescription": "Les apporteurs qui vous transmettent des affaires apparaîtront ici."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Toute l’activité de votre compte, de la plus récente à la plus ancienne.",
+    "bell": "Notifications",
+    "bellUnread": "{count, plural, one {Notifications — # nouvelle} other {Notifications — # nouvelles}}",
+    "unclicked": "{count, plural, one {# nouvelle} other {# nouvelles}}",
+    "unread": "Non lue",
+    "empty": "Aucune notification pour le moment",
+    "emptyHint": "Vous serez prévenu ici des nouveaux prospects, signatures, commissions et paiements.",
+    "seeAll": "Voir plus",
+    "open": "Ouvrir",
+    "pagination": "Pagination des notifications",
+    "pageOf": "Page {page} sur {pageCount}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "types": {
+      "company_deal_submitted": {
+        "title": "Nouveau prospect",
+        "body": "{partner} vous a transmis {prospect}."
+      },
+      "company_collection_succeeded": {
+        "title": "Paiement effectué",
+        "body": "Le prélèvement de {amount} pour les commissions de {month} a abouti."
+      },
+      "company_collection_failed": {
+        "title": "Prélèvement échoué",
+        "body": "Le prélèvement de {amount} pour les commissions de {month} n’a pas abouti. Vérifiez votre moyen de paiement."
+      },
+      "partner_deal_signed": {
+        "title": "Affaire signée",
+        "body": "{prospect} a signé avec {company}."
+      },
+      "partner_commission_payable": {
+        "title": "Commission due",
+        "body": "{company} vous doit {amount} de commission pour {prospect}."
+      },
+      "partner_payment_received": {
+        "title": "Paiement effectué",
+        "body": "{company} vous a versé {amount}."
+      }
+    }
+  },
+  "admin": {
+    "auth": {
+      "title": "Administration Reffo",
+      "subtitle": "Accès réservé à l'équipe Reffo."
+    },
+    "denied": {
+      "title": "Accès refusé",
+      "description": "Le compte {email} n'a pas accès à l'administration de Reffo.",
+      "signOut": "Se connecter avec un autre compte"
+    },
+    "shell": {
+      "nav": {
+        "overview": "Vue d'ensemble",
+        "organizations": "Organisations",
+        "users": "Utilisateurs",
+        "collections": "Prélèvements",
+        "settings": "Paramètres"
+      },
+      "badge": "Admin",
+      "navLabel": "Navigation principale",
+      "roles": {
+        "super_admin": "Super admin",
+        "support": "Support (lecture seule)"
+      },
+      "collapse": "Fermer le menu",
+      "openMenu": "Ouvrir le menu",
+      "account": "Mon compte"
+    },
+    "common": {
+      "pagination": "Pagination",
+      "pageOf": "Page {page} sur {count} · {total, plural, one {# résultat} other {# résultats}}",
+      "previous": "Précédent",
+      "next": "Suivant"
+    },
+    "access": {
+      "full": "Accès complet",
+      "read_only": "Lecture seule",
+      "suspended": "Suspendue"
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "description": "L'activité de toute la plateforme.",
+      "mrr": "Revenu mensuel récurrent",
+      "mrrHint": "Abonnements payants, annuels lissés par mois",
+      "organizations": "Organisations",
+      "organizationsHint": "{full} en accès complet · {complimentary} offertes · {new} nouvelles sur 30 j",
+      "users": "Utilisateurs",
+      "new30d": "{count, plural, =0 {Aucun nouveau} one {# nouveau} other {# nouveaux}} sur 30 jours",
+      "partners": "Apporteurs actifs",
+      "deals": "Affaires",
+      "dealsHint": "{new} reçues et {signed} signées sur 30 jours",
+      "signedRevenue": "CA signé",
+      "last30d": "30 derniers jours",
+      "fees": "Frais de service encaissés",
+      "feesHint": "30 jours, sur {commissions} de commissions · {total} au total",
+      "watch": "À surveiller",
+      "watchHint": "{readOnly} en lecture seule · {suspended} suspendues · {failed} prélèvements échoués (30 j) · {processing} en cours",
+      "signups": "Nouvelles organisations par mois",
+      "recent": "Dernières inscriptions",
+      "recentEmpty": "Aucune organisation pour le moment."
+    },
+    "organizations": {
+      "title": "Organisations",
+      "description": "{count, plural, =0 {Aucune organisation} one {# organisation} other {# organisations}}",
+      "search": "Rechercher par nom, slug ou e-mail…",
+      "filter": "Filtrer par accès",
+      "all": "Toutes",
+      "empty": "Aucune organisation ne correspond.",
+      "columns": {
+        "name": "Organisation",
+        "owner": "Propriétaire",
+        "access": "Accès",
+        "members": "Membres",
+        "partners": "Apporteurs",
+        "deals": "Affaires",
+        "createdAt": "Créée le"
+      },
+      "reasons": {
+        "active": "Abonnement actif",
+        "trialing": "Période gratuite",
+        "grace_period": "Délai de grâce (paiement en échec)",
+        "complimentary": "Licence offerte",
+        "trial_expired": "Période gratuite terminée",
+        "no_subscription": "Aucun abonnement",
+        "past_due": "Paiement en retard",
+        "unpaid": "Impayé",
+        "canceled": "Abonnement résilié",
+        "incomplete": "Abonnement incomplet",
+        "incomplete_expired": "Abonnement expiré",
+        "paused": "Abonnement en pause",
+        "organization_suspended": "Organisation suspendue",
+        "organization_closed": "Organisation fermée"
+      }
+    },
+    "organization": {
+      "back": "Organisations",
+      "createdOn": "créée le {date}",
+      "suspendedNotice": "Organisation suspendue le {date}. Motif : {reason}",
+      "reasons": {
+        "active": "Abonnement actif",
+        "trialing": "Période gratuite",
+        "grace_period": "Délai de grâce (paiement en échec)",
+        "complimentary": "Licence offerte",
+        "trial_expired": "Période gratuite terminée",
+        "no_subscription": "Aucun abonnement",
+        "past_due": "Paiement en retard",
+        "unpaid": "Impayé",
+        "canceled": "Abonnement résilié",
+        "incomplete": "Abonnement incomplet",
+        "incomplete_expired": "Abonnement expiré",
+        "paused": "Abonnement en pause",
+        "organization_suspended": "Organisation suspendue",
+        "organization_closed": "Organisation fermée"
+      },
+      "roles": {
+        "owner": "Propriétaire",
+        "admin": "Administrateur",
+        "manager": "Manager",
+        "finance": "Finance"
+      },
+      "stats": {
+        "partners": "Apporteurs",
+        "deals": "Affaires",
+        "signed": "{count, plural, =0 {Aucune signée} one {# signée} other {# signées}}",
+        "revenue": "CA signé",
+        "commissionsPaid": "Commissions versées"
+      },
+      "info": {
+        "title": "Informations",
+        "owner": "Propriétaire",
+        "industry": "Secteur",
+        "country": "Pays · devise",
+        "payoutMode": "Versement des commissions",
+        "collectionDay": "Jour de prélèvement",
+        "day": "le {day} de chaque mois",
+        "mandate": "Mandat SEPA",
+        "noMandate": "Aucun mandat",
+        "id": "Identifiant"
+      },
+      "payoutModes": {
+        "off_platform": "Hors plateforme",
+        "stripe_connect": "Via Reffo (Stripe)",
+        "none": "Pas encore choisi"
+      },
+      "subscription": {
+        "title": "Abonnement",
+        "access": "Accès",
+        "status": "Statut Stripe",
+        "plan": "Offre",
+        "periodEnd": "Fin de période",
+        "cancels": "résiliation programmée",
+        "stripe": "Client Stripe",
+        "none": "Aucun abonnement",
+        "intervals": {
+          "month": "mensuel",
+          "year": "annuel"
+        },
+        "trialUntil": "Essai Stripe jusqu'au"
+      },
+      "overrides": {
+        "title": "Dérogations",
+        "kinds": {
+          "trial_extension": "Essai prolongé",
+          "complimentary_license": "Licence offerte",
+          "limit_override": "Limites relevées"
+        },
+        "until": "jusqu'au {date}",
+        "active": "Active",
+        "revoked": "Révoquée",
+        "expired": "Expirée",
+        "revoke": "Révoquer",
+        "revokeTitle": "Révoquer cette dérogation ?",
+        "revokeDescription": "L'organisation retrouvera immédiatement l'accès correspondant à son abonnement.",
+        "revokedToast": "Dérogation révoquée."
+      },
+      "license": {
+        "grant": "Offrir une licence",
+        "title": "Offrir une licence",
+        "description": "L'organisation bénéficie d'un accès complet sans abonnement jusqu'à la date choisie. L'action est tracée dans le journal.",
+        "endsOn": "Jusqu'au",
+        "reason": "Motif",
+        "cancel": "Annuler",
+        "granted": "Licence offerte."
+      },
+      "status": {
+        "suspend": "Suspendre",
+        "suspendTitle": "Suspendre l'organisation ?",
+        "suspendDescription": "Ses membres et ses apporteurs perdent l'accès à ses données jusqu'à sa réactivation. L'action est tracée dans le journal.",
+        "reason": "Motif (visible dans le journal)",
+        "cancel": "Annuler",
+        "suspended": "Organisation suspendue.",
+        "reactivate": "Réactiver",
+        "reactivateTitle": "Réactiver l'organisation ?",
+        "reactivateDescription": "Ses membres et ses apporteurs retrouvent l'accès selon son abonnement.",
+        "reactivated": "Organisation réactivée."
+      },
+      "members": {
+        "title": "Membres",
+        "empty": "Aucun membre.",
+        "user": "Utilisateur",
+        "role": "Rôle",
+        "status": "Statut",
+        "since": "Depuis le",
+        "statuses": {
+          "active": "Actif",
+          "suspended": "Suspendu"
+        }
+      },
+      "collections": "Prélèvements",
+      "collectionColumns": {
+        "month": "Mois",
+        "status": "Statut",
+        "commissions": "Commissions",
+        "fee": "Frais",
+        "total": "Total prélevé"
+      },
+      "audit": {
+        "title": "Journal d'activité",
+        "empty": "Aucune activité enregistrée.",
+        "actors": {
+          "user": "Utilisateur",
+          "platform_admin": "équipe Reffo",
+          "system": "Système"
+        }
+      },
+      "freeTier": {
+        "until": "Gratuit jusqu'au",
+        "grant": "Offrir une période gratuite",
+        "edit": "Modifier la période gratuite",
+        "title": "Période gratuite",
+        "description": "Accès complet jusqu'à la date choisie, sans abonnement. Ensuite, l'organisation passe en lecture seule jusqu'à ce qu'elle s'abonne. Le paiement des commissions via Reffo reste réservé aux abonnés.",
+        "endsOn": "Gratuit jusqu'au",
+        "endsOnHint": "Une date passée met fin à la période gratuite immédiatement.",
+        "reason": "Motif",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "saved": "Période gratuite mise à jour."
+      }
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "description": "{count, plural, =0 {Aucun compte} one {# compte} other {# comptes}}",
+      "search": "Rechercher par e-mail ou nom…",
+      "empty": "Aucun utilisateur ne correspond.",
+      "unconfirmed": "E-mail non confirmé",
+      "roles": {
+        "super_admin": "Super admin",
+        "support": "Support (lecture seule)"
+      },
+      "columns": {
+        "user": "Utilisateur",
+        "organizations": "Organisations",
+        "partners": "Relations apporteur",
+        "lastSignIn": "Dernière connexion",
+        "createdAt": "Inscrit le"
+      }
+    },
+    "user": {
+      "back": "Utilisateurs",
+      "roles": {
+        "super_admin": "Super admin",
+        "support": "Support (lecture seule)"
+      },
+      "account": "Compte",
+      "createdAt": "Inscription",
+      "lastSignIn": "Dernière connexion",
+      "emailConfirmed": "E-mail confirmé",
+      "mfa": "Double authentification",
+      "id": "Identifiant",
+      "yes": "Oui",
+      "no": "Non",
+      "revoked": "Révoquée",
+      "payout": {
+        "title": "Compte de versement Stripe",
+        "account": "Compte",
+        "details": "Informations transmises",
+        "transfers": "Virements actifs",
+        "payouts": "Versements bancaires",
+        "syncedAt": "Synchronisé le",
+        "none": "Aucun compte de versement."
+      },
+      "organizations": "Organisations",
+      "organizationsEmpty": "Membre d'aucune organisation.",
+      "partners": "Relations apporteur",
+      "partnersEmpty": "Apporteur pour aucune entreprise.",
+      "columns": {
+        "organization": "Organisation",
+        "role": "Rôle",
+        "status": "Statut",
+        "since": "Depuis le"
+      }
+    },
+    "collections": {
+      "title": "Prélèvements",
+      "description": "Les prélèvements SEPA mensuels des commissions versées via Reffo.",
+      "filter": "Filtrer par statut",
+      "all": "Tous",
+      "empty": "Aucun prélèvement.",
+      "status": {
+        "processing": "En cours",
+        "succeeded": "Réussi",
+        "failed": "Échoué"
+      },
+      "columns": {
+        "organization": "Organisation",
+        "month": "Mois",
+        "status": "Statut",
+        "partners": "Apporteurs",
+        "commissions": "Commissions",
+        "fee": "Frais",
+        "total": "Total",
+        "date": "Date"
+      }
+    },
+    "settings": {
+      "title": "Paramètres",
+      "description": "Réglages globaux de la plateforme.",
+      "fees": {
+        "title": "Frais de service",
+        "description": "Prélevés aux entreprises qui versent leurs commissions via Reffo, frais Stripe inclus. Changer la version des conditions trace la nouvelle grille.",
+        "rate": "Taux (%)",
+        "rateHint": "Par commission versée",
+        "minimum": "Minimum (€)",
+        "minimumHint": "Par commission versée",
+        "version": "Version des conditions",
+        "versionHint": "Ex. 2026-12-12.2",
+        "save": "Enregistrer",
+        "saved": "Frais de service mis à jour.",
+        "updatedAt": "Dernière modification : {date}"
+      },
+      "flags": {
+        "title": "Fonctionnalités",
+        "description": "Activez ou désactivez des fonctionnalités pour toute la plateforme.",
+        "empty": "Aucune fonctionnalité configurable.",
+        "enabled": "« {key} » activée.",
+        "disabled": "« {key} » désactivée.",
+        "failed": "La modification n'a pas abouti. Rechargez la page et réessayez."
+      }
+    },
+    "invite": {
+      "button": "Inviter une entreprise",
+      "title": "Inviter une entreprise",
+      "description": "La personne reçoit un e-mail pour choisir son mot de passe, puis crée son organisation sur Reffo. Si elle a déjà un compte, elle reçoit un lien de réinitialisation.",
+      "email": "E-mail de la personne",
+      "cancel": "Annuler",
+      "submit": "Envoyer l'invitation",
+      "sent": "Invitation envoyée à {email}.",
+      "sentExisting": "Ce compte existait déjà : lien de réinitialisation envoyé à {email}.",
+      "devLink": "L'e-mail n'est pas configuré en local. Transmettez ce lien :",
+      "freeDays": "Période gratuite",
+      "freeDaysHint": "Démarre à la création de son organisation. Ensuite, elle devra s'abonner pour continuer. Le paiement des commissions via Reffo est réservé aux abonnés.",
+      "freeDaysOption": "{days, plural, =0 {Aucune (abonnement requis dès le départ)} =365 {1 an} other {# jours}}",
+      "freeDaysToast": "{days} jours gratuits à la création de son organisation."
+    }
   }
 }

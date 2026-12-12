@@ -1,5 +1,9 @@
 import "server-only";
-import { createOrganizationSchema, updateOrganizationSchema } from "@reffo/validation";
+import {
+  analyticsQuerySchema,
+  createOrganizationSchema,
+  updateOrganizationSchema,
+} from "@reffo/validation";
 import { authed } from "@/lib/http/route";
 import { created, ok } from "@/lib/http/response";
 import { organizationsService } from "./organizations.service";
@@ -23,6 +27,16 @@ export const getOrganization = authed(async (ctx) =>
 
 export const getDashboard = authed(async (ctx) =>
   ok(await organizationsService.dashboard(ctx, ctx.params.orgId ?? "")),
+);
+
+export const getAnalytics = authed(async (ctx) =>
+  ok(
+    await organizationsService.analytics(
+      ctx,
+      ctx.params.orgId ?? "",
+      ctx.query(analyticsQuerySchema).period,
+    ),
+  ),
 );
 
 export const updateOrganization = authed(async (ctx) =>

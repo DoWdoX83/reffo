@@ -114,7 +114,7 @@ export function commissionTerms(terms: RuleTerms): { summary: string; details: s
 }
 
 const PAYOUT_SUMMARY =
-  "La commission est acquise à la signature de l'Affaire apportée. Son versement est déclenché manuellement par l'Entreprise depuis la plateforme reffo.";
+  "La commission est acquise à la signature de l'Affaire apportée. Son versement est déclenché manuellement par l'Entreprise depuis la plateforme Reffo.";
 
 export function buildContractContent(input: {
   company: ContractContent["company"];
@@ -148,7 +148,7 @@ export function buildContractContent(input: {
       {
         title: "Article 2 — Transmission des affaires",
         paragraphs: [
-          "Les prospects sont transmis par l'Apporteur au moyen de la plateforme reffo. Seules les Affaires transmises par ce moyen et acceptées par l'Entreprise ouvrent droit à commission.",
+          "Les prospects sont transmis par l'Apporteur au moyen de la plateforme Reffo. Seules les Affaires transmises par ce moyen et acceptées par l'Entreprise ouvrent droit à commission.",
           "L'Apporteur garantit avoir recueilli l'accord préalable de chaque prospect pour la transmission de ses coordonnées à l'Entreprise.",
           "Un prospect déjà connu de l'Entreprise ou déjà transmis par un autre apporteur à la date de transmission n'ouvre pas droit à commission.",
         ],
@@ -168,7 +168,7 @@ export function buildContractContent(input: {
         title: "Article 4 — Modalités de paiement",
         paragraphs: [
           PAYOUT_SUMMARY,
-          "Les commissions sont versées par virement sur le compte bancaire renseigné par l'Apporteur, le cas échéant par l'intermédiaire du prestataire de paiement de la plateforme reffo. Le détail des affaires et des commissions est consultable à tout moment dans l'espace de chaque partie.",
+          "Les commissions sont versées par virement sur le compte bancaire renseigné par l'Apporteur, le cas échéant par l'intermédiaire du prestataire de paiement de la plateforme Reffo. Le détail des affaires et des commissions est consultable à tout moment dans l'espace de chaque partie.",
         ],
       },
       {
@@ -195,7 +195,7 @@ export function buildContractContent(input: {
       {
         title: "Article 8 — Signature électronique",
         paragraphs: [
-          "Les parties conviennent de signer le présent contrat par voie électronique, au moyen d'une signature électronique avancée au sens du Règlement (UE) n° 910/2014 (eIDAS) : chaque signataire est authentifié sur la plateforme reffo et confirme sa signature par un code à usage unique envoyé à son adresse e-mail.",
+          "Les parties conviennent de signer le présent contrat par voie électronique, au moyen d'une signature électronique avancée au sens du Règlement (UE) n° 910/2014 (eIDAS) : chaque signataire est authentifié sur la plateforme Reffo et confirme sa signature par un code à usage unique envoyé à son adresse e-mail.",
           "Le contenu du contrat est figé et identifié par son empreinte SHA-256, reproduite dans le dossier de preuve avec l'identité des signataires, la date et l'heure de signature, l'adresse IP et le navigateur utilisés. Les parties reconnaissent à ce dossier la même valeur probante qu'un écrit signé à la main.",
         ],
       },

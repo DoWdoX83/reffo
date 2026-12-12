@@ -29,13 +29,14 @@ const MODES: { value: CommissionPayoutMode; icon: typeof Building2; available: b
 ];
 
 /**
- * The payout mode is chosen once: it cannot be changed afterwards.
- * `devMode` (local only) unlocks every mode and allows switching.
+ * The payout mode is chosen once; the only change allowed is off-platform → reffo, for
+ * subscribed organizations (not on the free tier). `devMode` (local only) allows switching.
  */
 export function PayoutModeCard({
   organizationId,
   mode,
   canManage,
+  freeTier = false,
   devMode = false,
   schedule,
   collectionDay,
@@ -48,6 +49,8 @@ export function PayoutModeCard({
   collectionDay: number;
   collectionDayNext: { day: number; from: string } | null;
   canManage: boolean;
+  /** Free tier granted by reffo: paying through reffo requires a subscription. */
+  freeTier?: boolean;
   devMode?: boolean;
   /** Shown under the chosen mode (e.g. the SEPA mandate when paying via reffo). */
   children?: ReactNode;
@@ -128,6 +131,29 @@ export function PayoutModeCard({
           </div>
         )}
         {children}
+        {mode === "off_platform" &&
+          (freeTier ? (
+            <p className="text-fg-muted text-xs">{t("upgrade.freeTier")}</p>
+          ) : (
+            canManage &&
+            !devMode && (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-fg-muted text-xs">{t("upgrade.hint")}</p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setError(null);
+                    setChanging(true);
+                    setChoice("stripe_connect");
+                  }}
+                >
+                  <CreditCard aria-hidden="true" />
+                  {t("upgrade.button")}
+                </Button>
+              </div>
+            )
+          ))}
         {devMode && canManage && (
           <div>
             <Button variant="secondary" size="sm" onClick={() => setChanging(true)}>
@@ -148,8 +174,9 @@ export function PayoutModeCard({
       {devMode && <Alert tone="info">{t("devHint")}</Alert>}
       <div className="grid gap-2 sm:grid-cols-2">
         {MODES.map((option) => {
+          const restricted = freeTier && option.value === "stripe_connect";
           const available = devMode || option.available;
-          const disabled = !canManage || !available || option.value === mode;
+          const disabled = !canManage || !available || restricted || option.value === mode;
           return (
             <button
               key={option.value}
@@ -170,9 +197,12 @@ export function PayoutModeCard({
                 <span className="flex flex-wrap items-center gap-2 font-medium">
                   {t(`modes.${option.value}.label`)}
                   {!available && <Badge>{t("soon")}</Badge>}
+                  {restricted && <Badge tone="brand">{t("subscribersOnly")}</Badge>}
                   {option.value === mode && <Badge tone="success">{t("current")}</Badge>}
                 </span>
-                <span className="text-fg-muted text-xs">{t(`modes.${option.value}.hint`)}</span>
+                <span className="text-fg-muted text-xs">
+                  {restricted ? t("upgrade.freeTier") : t(`modes.${option.value}.hint`)}
+                </span>
               </span>
             </button>
           );

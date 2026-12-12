@@ -60,6 +60,7 @@ export default async function CommissionsPage({
         organizationId={orgId}
         mode={organization.commissionPayoutMode}
         canManage={canManage}
+        freeTier={organization.entitlements.freeTier}
         devMode={process.env.NODE_ENV === "development"}
         schedule={schedule}
         collectionDay={organization.commissionCollectionDay}

@@ -2,6 +2,7 @@ import "server-only";
 import { isApiError } from "@reffo/api-client";
 import { serverApi } from "@reffo/auth/server";
 import type {
+  AnalyticsPeriod,
   ApiList,
   BillingHistory,
   ApiSuccess,
@@ -18,6 +19,7 @@ import type {
   PartnerContract,
   PipelineStage,
   Me,
+  OrganizationAnalytics,
   OrganizationDashboard,
   OrganizationDetail,
   PartnerDetail,
@@ -68,6 +70,16 @@ export async function requireFullAccess(organizationId: string) {
 
 export const getDashboard = cache((organizationId: string) =>
   read<OrganizationDashboard>(`organizations/${encodeURIComponent(organizationId)}/dashboard`),
+);
+
+export const getAnalytics = cache(
+  async (organizationId: string, period: AnalyticsPeriod) =>
+    (
+      await readEnvelope<ApiSuccess<OrganizationAnalytics>>(
+        `organizations/${encodeURIComponent(organizationId)}/analytics`,
+        { period },
+      )
+    ).data,
 );
 
 export const getBillingHistory = cache((organizationId: string) =>

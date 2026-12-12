@@ -6,3 +6,5 @@ export * from "./billing";
 export * from "./deals";
 export * from "./commissions";
 export * from "./payouts";
+export * from "./admin";
+export * from "./notifications";

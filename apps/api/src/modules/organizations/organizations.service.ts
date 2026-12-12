@@ -1,9 +1,11 @@
 import "server-only";
 import type {
+  AnalyticsPeriod,
   BillingOffer,
   CurrencyCode,
   MemberRole,
   OrganizationBilling,
+  OrganizationAnalytics,
   OrganizationDashboard,
   OrganizationDetail,
   OrganizationSummary,
@@ -14,7 +16,9 @@ import { createOrganizationSchema, updateOrganizationSchema } from "@reffo/valid
 import { AppError } from "@/errors/app-error";
 import type { AuthedContext } from "@/lib/http/route";
 import {
+  type RawAnalytics,
   type RawDashboard,
+  toOrganizationAnalytics,
   toOrganizationDashboard,
   toOrganizationDetail,
 } from "./organizations.mapper";
@@ -72,6 +76,19 @@ export const organizationsService = {
     if (error) throw error;
     if (!data) throw new AppError("NOT_FOUND");
     return toOrganizationDashboard(data as unknown as RawDashboard);
+  },
+
+  async analytics(
+    ctx: AuthedContext,
+    organizationId: string,
+    period: AnalyticsPeriod,
+  ): Promise<OrganizationAnalytics> {
+    const access = await loadOrganizationAccess(ctx, organizationId);
+    if (!access.permissions.has("deals.read")) throw new AppError("FORBIDDEN");
+    const { data, error } = await repo.analytics(ctx.db, access.organizationId, period);
+    if (error) throw error;
+    if (!data) throw new AppError("NOT_FOUND");
+    return toOrganizationAnalytics(data as unknown as RawAnalytics);
   },
 
   async billing(

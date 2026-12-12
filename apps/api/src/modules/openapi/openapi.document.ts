@@ -29,10 +29,10 @@ export function buildOpenApiDocument(serverUrl: string) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "reffo. API",
+      title: "Reffo API",
       version: "1.0.0",
       description:
-        "API REST de reffo. Toutes les réponses suivent l'enveloppe { data, meta } ; les erreurs { error: { code, message, details, requestId } }.",
+        "API REST de Reffo. Toutes les réponses suivent l'enveloppe { data, meta } ; les erreurs { error: { code, message, details, requestId } }.",
     },
     servers: [{ url: serverUrl }],
     security: [{ bearerAuth: [] }],

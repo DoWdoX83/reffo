@@ -25,7 +25,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: securityHeaders({ kind: "frontend", imgSrc: [supabaseUrl].filter(Boolean) }),
+        headers: securityHeaders({
+          kind: "frontend",
+          imgSrc: [supabaseUrl].filter(Boolean),
+          // Realtime (notifications) opens a WebSocket to Supabase.
+          connectSrc: supabaseUrl ? [supabaseUrl.replace(/^http/, "ws")] : [],
+        }),
       },
     ];
   },

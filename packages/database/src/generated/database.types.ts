@@ -1141,6 +1141,44 @@ export type Database = {
 
         ]
       }
+      free_tier_grants: {
+        Row: {
+          id: string
+          user_id: string
+          days: number
+          granted_by: string | null
+          created_at: string
+          consumed_at: string | null
+          organization_id: string | null
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          days: number
+          granted_by?: string | null
+          created_at?: string
+          consumed_at?: string | null
+          organization_id?: string | null
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          days?: number
+          granted_by?: string | null
+          created_at?: string
+          consumed_at?: string | null
+          organization_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "free_tier_grants_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       idempotency_keys: {
         Row: {
           id: string
@@ -1293,6 +1331,7 @@ export type Database = {
           data: Json
           read_at: string | null
           created_at: string
+          clicked_at: string | null
         }
         Insert: {
           id?: string
@@ -1302,6 +1341,7 @@ export type Database = {
           data?: Json
           read_at?: string | null
           created_at?: string
+          clicked_at?: string | null
         }
         Update: {
           id?: string
@@ -1311,6 +1351,7 @@ export type Database = {
           data?: Json
           read_at?: string | null
           created_at?: string
+          clicked_at?: string | null
         }
         Relationships: [
           {
@@ -2564,6 +2605,109 @@ export type Database = {
         }
         Returns: Json
       }
+      admin_commission_collections: {
+        Args: {
+          p_status?: Database["public"]["Enums"]["commission_collection_status"]
+          p_page?: number
+          p_page_size?: number
+        }
+        Returns: Json
+      }
+      admin_grant_license: {
+        Args: {
+          p_organization_id: string
+          p_ends_at: string
+          p_reason: string
+        }
+        Returns: string
+      }
+      admin_organization: {
+        Args: {
+          p_organization_id: string
+        }
+        Returns: Json
+      }
+      admin_organizations: {
+        Args: {
+          p_search?: string
+          p_access?: string
+          p_page?: number
+          p_page_size?: number
+        }
+        Returns: Json
+      }
+      admin_overview: {
+        Args: never
+        Returns: Json
+      }
+      admin_record_company_invitation: {
+        Args: {
+          p_user_id: string
+          p_email: string
+          p_created: boolean
+          p_free_days: number
+        }
+        Returns: undefined
+      }
+      admin_require_writer: {
+        Args: never
+        Returns: undefined
+      }
+      admin_revoke_override: {
+        Args: {
+          p_override_id: string
+        }
+        Returns: undefined
+      }
+      admin_set_feature_flag: {
+        Args: {
+          p_key: string
+          p_enabled: boolean
+        }
+        Returns: undefined
+      }
+      admin_set_free_tier: {
+        Args: {
+          p_organization_id: string
+          p_ends_at: string
+          p_reason: string
+        }
+        Returns: undefined
+      }
+      admin_set_organization_status: {
+        Args: {
+          p_organization_id: string
+          p_status: Database["public"]["Enums"]["organization_status"]
+          p_reason?: string
+        }
+        Returns: undefined
+      }
+      admin_settings: {
+        Args: never
+        Returns: Json
+      }
+      admin_update_fee_schedule: {
+        Args: {
+          p_partner_rate_bps: number
+          p_partner_min_minor: number
+          p_terms_version: string
+        }
+        Returns: undefined
+      }
+      admin_user: {
+        Args: {
+          p_user_id: string
+        }
+        Returns: Json
+      }
+      admin_users: {
+        Args: {
+          p_search?: string
+          p_page?: number
+          p_page_size?: number
+        }
+        Returns: Json
+      }
       archive_commission_rule: {
         Args: {
           p_rule_id: string
@@ -2664,6 +2808,13 @@ export type Database = {
           p_organization_id: string
         }
         Returns: string[]
+      }
+      get_organization_analytics: {
+        Args: {
+          p_organization_id: string
+          p_period: string
+        }
+        Returns: Json
       }
       get_organization_dashboard: {
         Args: {

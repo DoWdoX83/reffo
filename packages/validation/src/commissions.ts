@@ -139,7 +139,7 @@ export const commissionPayoutModeSchema = z
   })
   .refine((v) => v.mode !== "stripe_connect" || v.termsVersion, {
     path: ["termsVersion"],
-    message: "Acceptez les modalités du paiement via reffo.",
+    message: "Acceptez les modalités du paiement via Reffo.",
   })
   .refine((v) => v.mode !== "stripe_connect" || v.collectionDay, {
     path: ["collectionDay"],

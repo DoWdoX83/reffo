@@ -19,7 +19,8 @@
     "db:migrate:dry-run": "node scripts/db/migrate.mjs --dry-run",
     "db:status": "node scripts/db/migrate.mjs --status",
     "db:test": "node scripts/db/test.mjs",
-    "stripe:sync-plan": "node scripts/stripe/sync-plan.mjs"
+    "stripe:sync-plan": "node scripts/stripe/sync-plan.mjs",
+    "admin:grant": "node scripts/admin/grant.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

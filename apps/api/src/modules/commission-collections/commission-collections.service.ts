@@ -269,7 +269,7 @@ export const commissionCollectionsService = {
       .single();
     if (error) throw error;
     if (organization.commission_payout_mode !== "stripe_connect") {
-      throw new AppError("INVALID_STATE", "Choisissez d'abord le paiement via reffo.");
+      throw new AppError("INVALID_STATE", "Choisissez d'abord le paiement via Reffo.");
     }
     const customer = await stripeCustomer(orgId);
     if (!customer) {
@@ -286,7 +286,7 @@ export const commissionCollectionsService = {
         locale: "fr",
         metadata: { kind: MANDATE_KIND, organization_id: orgId },
         setup_intent_data: {
-          description: "Prélèvement mensuel des commissions apporteurs (reffo)",
+          description: "Prélèvement mensuel des commissions apporteurs (Reffo)",
           metadata: { kind: MANDATE_KIND, organization_id: orgId },
         },
         success_url: `${page}?mandate=success&session_id={CHECKOUT_SESSION_ID}`,

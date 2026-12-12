@@ -8,7 +8,7 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "reffo.", template: "%s · reffo." },
+  title: { default: "Reffo", template: "%s · Reffo" },
   description: "Gérez vos apporteurs d'affaires, vos affaires et vos commissions.",
   robots: { index: false, follow: false },
 };

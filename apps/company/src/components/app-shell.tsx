@@ -45,6 +45,7 @@ export function AppShell({
   user,
   locked,
   banner,
+  notifications,
   children,
 }: {
   organization: { id: string; name: string };
@@ -53,6 +54,7 @@ export function AppShell({
   organizations: OrganizationSummary[];
   user: { name: string | null; email: string };
   banner?: ReactNode;
+  notifications?: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("shell");
@@ -234,6 +236,8 @@ export function AppShell({
                   <Search />
                 </IconButton>
               )}
+
+              {notifications}
 
               <DropdownMenu>
                 <DropdownMenuTrigger

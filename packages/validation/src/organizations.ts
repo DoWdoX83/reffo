@@ -51,3 +51,7 @@ export const updateOrganizationSchema = z
   .partial()
   .refine((v) => Object.keys(v).length > 0, { message: "Aucune modification transmise." });
 export type UpdateOrganizationInput = z.input<typeof updateOrganizationSchema>;
+
+export const analyticsQuerySchema = z.object({
+  period: z.enum(["30d", "90d", "12m", "ytd", "all"]).default("12m"),
+});

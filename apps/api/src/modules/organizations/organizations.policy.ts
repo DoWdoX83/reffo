@@ -19,6 +19,7 @@ type RawEntitlements = {
   max_active_partners: number | null;
   max_internal_members: number | null;
   trial_ends_at: string | null;
+  free_tier?: boolean;
 };
 
 export function mapEntitlements(raw: RawEntitlements): Entitlements {
@@ -30,6 +31,7 @@ export function mapEntitlements(raw: RawEntitlements): Entitlements {
     maxActivePartners: raw.max_active_partners,
     maxInternalMembers: raw.max_internal_members,
     trialEndsAt: raw.trial_ends_at,
+    freeTier: raw.free_tier ?? false,
   };
 }
 

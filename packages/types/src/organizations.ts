@@ -14,6 +14,8 @@ export type Entitlements = {
   maxActivePartners: number | null;
   maxInternalMembers: number | null;
   trialEndsAt: string | null;
+  /** Free period granted by reffo, before any Stripe subscription. */
+  freeTier: boolean;
 };
 
 export type OrganizationSummary = {
@@ -179,4 +181,42 @@ export type Me = {
   isPlatformAdmin: boolean;
   organizations: OrganizationSummary[];
   partnerRelationships: PartnerRelationship[];
+};
+
+export const ANALYTICS_PERIODS = ["30d", "90d", "12m", "ytd", "all"] as const;
+export type AnalyticsPeriod = (typeof ANALYTICS_PERIODS)[number];
+
+/**
+ * Company analytics over a period. `*Prev` values cover the previous period of the same
+ * length (null for `all`). Commission values are null without `commissions.read`.
+ */
+export type OrganizationAnalytics = {
+  period: { from: string | null; previousFrom: string | null };
+  received: number;
+  receivedPrev: number | null;
+  signed: number;
+  signedPrev: number | null;
+  lost: number;
+  clientPaid: number;
+  revenueMinor: number;
+  revenuePrevMinor: number | null;
+  avgDaysToSign: number | null;
+  /** Deals currently open (whatever the period). */
+  openCount: number;
+  openValueMinor: number;
+  /** Partners who sent at least one deal in the period. */
+  activePartners: number;
+  /** Deals received in the period and how far they went. */
+  funnel: { received: number; inProgress: number; signed: number; clientPaid: number };
+  /** Last 12 months, oldest first (`month`: YYYY-MM). */
+  monthly: { month: string; received: number; signed: number; revenueMinor: number }[];
+  partners: {
+    id: string;
+    name: string;
+    received: number;
+    signed: number;
+    revenueMinor: number;
+    commissionMinor: number | null;
+  }[];
+  commissions: { totalMinor: number; prevMinor: number | null; paidMinor: number } | null;
 };

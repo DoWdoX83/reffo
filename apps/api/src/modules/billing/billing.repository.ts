@@ -37,7 +37,7 @@ export const billingRepository = {
   subscription(organizationId: string) {
     return service()
       .from("subscriptions")
-      .select("organization_id, status, stripe_customer_id, stripe_subscription_id")
+      .select("organization_id, status, stripe_customer_id, stripe_subscription_id, trial_ends_at")
       .eq("organization_id", organizationId)
       .maybeSingle();
   },

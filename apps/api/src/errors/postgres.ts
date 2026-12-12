@@ -13,6 +13,7 @@ const DOMAIN_CODES: Record<string, ApiErrorCode> = {
   FORBIDDEN: "FORBIDDEN",
   NOT_FOUND: "NOT_FOUND",
   UNAUTHENTICATED: "UNAUTHENTICATED",
+  MFA_REQUIRED: "MFA_REQUIRED",
   QUOTA_EXCEEDED: "QUOTA_EXCEEDED",
   SUBSCRIPTION_READ_ONLY: "SUBSCRIPTION_READ_ONLY",
   INVALID_STATE: "INVALID_STATE",
@@ -33,10 +34,12 @@ const DOMAIN_CODES: Record<string, ApiErrorCode> = {
   PAYOUT_MODE_REQUIRED: "INVALID_STATE",
   PAYOUT_MODE_UNAVAILABLE: "INVALID_STATE",
   PAYOUT_MODE_LOCKED: "INVALID_STATE",
+  FREE_TIER_RESTRICTED: "INVALID_STATE",
+  ORGANIZATION_SUBSCRIBED: "INVALID_STATE",
   MANDATE_REQUIRED:
     "Signez d'abord le mandat de prélèvement SEPA (page Commissions) pour inviter des apporteurs.",
   TERMS_NOT_ACCEPTED:
-    "Les modalités du paiement via reffo ont changé : relisez-les et acceptez-les à nouveau.",
+    "Les modalités du paiement via Reffo ont changé : relisez-les et acceptez-les à nouveau.",
   PAYOUT_ACCOUNT_REQUIRED: "INVALID_STATE",
   MANDATE_REQUIRED: "INVALID_STATE",
   TERMS_NOT_ACCEPTED: "INVALID_STATE",
@@ -57,6 +60,10 @@ const DOMAIN_MESSAGES: Partial<Record<string, string>> = {
   PAYOUT_MODE_UNAVAILABLE: "Le paiement via la plateforme n'est pas encore disponible.",
   PAYOUT_MODE_LOCKED:
     "Le mode de versement des commissions a déjà été choisi : il ne peut plus être modifié.",
+  FREE_TIER_RESTRICTED:
+    "Le paiement des commissions via Reffo est réservé aux abonnés : abonnez-vous pour l'activer.",
+  ORGANIZATION_SUBSCRIBED:
+    "Cette organisation a déjà un abonnement Stripe : la période gratuite ne peut plus être modifiée.",
   PAYOUT_ACCOUNT_REQUIRED:
     "Configurez votre compte de versement (page Paiements) avant de transmettre une affaire à cette entreprise.",
   LAST_OWNER: "Une organisation doit conserver au moins un propriétaire.",

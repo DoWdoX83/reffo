@@ -159,6 +159,13 @@ export const billingService = {
       if (!customerId) throw new AppError("INTERNAL_ERROR");
     }
 
+    // Subscribing during the free tier: Stripe starts billing when it ends (min. 48 h ahead).
+    const freeUntil =
+      current.status === "trialing" && current.trial_ends_at
+        ? Math.floor(new Date(current.trial_ends_at).getTime() / 1000)
+        : 0;
+    const trialEnd = freeUntil > Date.now() / 1000 + 49 * 3600 ? freeUntil : undefined;
+
     const page = billingPage(orgId);
     const session = await callStripe(ctx.log, "checkout.sessions.create", () =>
       stripe().checkout.sessions.create({
@@ -172,7 +179,10 @@ export const billingService = {
         customer_update: { address: "auto", name: "auto" },
         locale: "fr",
         metadata: { organization_id: orgId },
-        subscription_data: { metadata: { organization_id: orgId } },
+        subscription_data: {
+          metadata: { organization_id: orgId },
+          ...(trialEnd ? { trial_end: trialEnd } : {}),
+        },
         success_url: `${page}?checkout=success`,
         cancel_url: `${page}?checkout=canceled`,
       }),

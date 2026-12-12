@@ -1,5 +1,6 @@
 import "server-only";
 import type { DbClient } from "@reffo/database";
+import type { AnalyticsPeriod } from "@reffo/types";
 import type { Json } from "@reffo/database/types";
 
 const ORGANIZATION_COLUMNS =
@@ -50,6 +51,13 @@ export const organizationsRepository = {
 
   dashboard(db: DbClient, organizationId: string) {
     return db.rpc("get_organization_dashboard", { p_organization_id: organizationId });
+  },
+
+  analytics(db: DbClient, organizationId: string, period: AnalyticsPeriod) {
+    return db.rpc("get_organization_analytics", {
+      p_organization_id: organizationId,
+      p_period: period,
+    });
   },
 
   stats(db: DbClient, organizationId: string) {

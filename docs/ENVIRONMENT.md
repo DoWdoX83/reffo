@@ -13,7 +13,7 @@ n'est chargée que par `apps/api`. Modèle documenté : [`.env.example`](../.env
 | `NEXT_PUBLIC_*_URL`, `REFFO_API_URL`                               | toutes                    | en développement, `http://localhost:3000` à `3004` par défaut ; obligatoires ailleurs |
 | `API_CORS_ORIGINS`                                                 | api                       | par défaut, les origines des 4 applications                                           |
 | `CRON_SECRET`                                                      | api                       | pour le worker outbox et le prélèvement mensuel des commissions                       |
-| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`                       | api                       | pour la facturation et les commissions via reffo                                      |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`                       | api                       | pour la facturation et les commissions via Reffo                                      |
 | `STRIPE_CONNECT_WEBHOOK_SECRET`                                    | api                       | endpoint Connect (`account.updated` des comptes apporteurs)                           |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                     | api                       | pour les e-mails                                                                      |
 | `RATE_LIMIT_DISABLED`                                              | api                       | `false` ; ne jamais activer en production                                             |

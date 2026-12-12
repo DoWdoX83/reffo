@@ -60,8 +60,8 @@ export async function issueChallenge(
     {
       to: email,
       subject: `Votre code de signature — ${contract.reference}`,
-      text: `Votre code pour signer le contrat ${contract.reference} sur reffo : ${code}\n\nIl est valable 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.`,
-      html: `<p>Votre code pour signer le contrat <strong>${escapeHtml(contract.reference)}</strong> sur reffo :</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>Il est valable 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>`,
+      text: `Votre code pour signer le contrat ${contract.reference} sur Reffo : ${code}\n\nIl est valable 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.`,
+      html: `<p>Votre code pour signer le contrat <strong>${escapeHtml(contract.reference)}</strong> sur Reffo :</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>Il est valable 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>`,
     },
     ctx.log,
   );
