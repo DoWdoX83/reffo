@@ -1,7 +1,12 @@
 import "server-only";
 import type Stripe from "stripe";
 import { createServiceClient, type DbClient } from "@reffo/database";
-import type { CommissionCollection, CommissionMandate, PayoutRedirect } from "@reffo/types";
+import type {
+  CommissionCollection,
+  CommissionMandate,
+  CurrencyCode,
+  PayoutRedirect,
+} from "@reffo/types";
 import { databaseConfig, env } from "@/config/env";
 import { AppError } from "@/errors/app-error";
 import { isStripeError, stripe } from "@/integrations/stripe";
@@ -119,12 +124,14 @@ async function loadCollection(id: string): Promise<CollectionRow | null> {
   const { data, error } = await service()
     .from("commission_collections")
     .select(
-      "id, organization_id, period_month, currency, total_minor, status, stripe_payment_intent_id",
+      "id, organization_id, period_month, currency, commissions_minor, fee_minor, total_minor, status, stripe_payment_intent_id",
     )
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
-  return data;
+  if (!data) return null;
+  const { commissions_minor, fee_minor, ...row } = data;
+  return { ...row, total_minor: row.total_minor ?? commissions_minor + fee_minor };
 }
 
 async function failCollection(id: string, reason: string, log: Logger) {
@@ -323,10 +330,10 @@ export const commissionCollectionsService = {
     return (data ?? []).map((row) => ({
       id: row.id,
       periodMonth: row.period_month,
-      currency: row.currency,
+      currency: row.currency as CurrencyCode,
       commissionsMinor: row.commissions_minor,
       feeMinor: row.fee_minor,
-      totalMinor: row.total_minor,
+      totalMinor: row.total_minor ?? row.commissions_minor + row.fee_minor,
       status: row.status,
       failureReason: row.failure_reason,
       partnerCount: new Set(row.commission_collection_items.map((i) => i.partner_id)).size,

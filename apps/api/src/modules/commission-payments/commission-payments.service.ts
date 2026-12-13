@@ -206,7 +206,7 @@ export const commissionPaymentsService = {
       termsVersion: data.terms_version,
       partnerRateBps: data.partner_rate_bps,
       partnerMinMinor: data.partner_min_minor,
-      currency: data.currency,
+      currency: data.currency as CurrencyCode,
     };
   },
 

@@ -36,10 +36,6 @@ const DOMAIN_CODES: Record<string, ApiErrorCode> = {
   PAYOUT_MODE_LOCKED: "INVALID_STATE",
   FREE_TIER_RESTRICTED: "INVALID_STATE",
   ORGANIZATION_SUBSCRIBED: "INVALID_STATE",
-  MANDATE_REQUIRED:
-    "Signez d'abord le mandat de prélèvement SEPA (page Commissions) pour inviter des apporteurs.",
-  TERMS_NOT_ACCEPTED:
-    "Les modalités du paiement via Reffo ont changé : relisez-les et acceptez-les à nouveau.",
   PAYOUT_ACCOUNT_REQUIRED: "INVALID_STATE",
   MANDATE_REQUIRED: "INVALID_STATE",
   TERMS_NOT_ACCEPTED: "INVALID_STATE",
@@ -66,6 +62,10 @@ const DOMAIN_MESSAGES: Partial<Record<string, string>> = {
     "Cette organisation a déjà un abonnement Stripe : la période gratuite ne peut plus être modifiée.",
   PAYOUT_ACCOUNT_REQUIRED:
     "Configurez votre compte de versement (page Paiements) avant de transmettre une affaire à cette entreprise.",
+  MANDATE_REQUIRED:
+    "Signez d'abord le mandat de prélèvement SEPA (page Commissions) pour inviter des apporteurs.",
+  TERMS_NOT_ACCEPTED:
+    "Les modalités du paiement via Reffo ont changé : relisez-les et acceptez-les à nouveau.",
   LAST_OWNER: "Une organisation doit conserver au moins un propriétaire.",
   ORGANIZATION_LIMIT_REACHED: "Vous avez atteint le nombre maximal d'organisations.",
 };

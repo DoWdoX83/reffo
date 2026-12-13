@@ -158,7 +158,7 @@ export const contractsService = {
         vatNumber: settings?.vat_number ?? null,
       },
       partner: {
-        displayName: partner.display_name,
+        displayName: partner.display_name ?? contactName ?? partner.email ?? "Apporteur",
         kind: partner.kind,
         registrationNumber: partner.registration_number,
         contactName,
