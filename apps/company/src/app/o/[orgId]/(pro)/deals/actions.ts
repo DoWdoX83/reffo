@@ -1,7 +1,13 @@
 "use server";
 
 import { serverApi } from "@reffo/auth/server";
-import { clientPaymentSchema, updateDealStageSchema, uuidSchema } from "@reffo/validation";
+import {
+  clientPaymentSchema,
+  updateDealProspectSchema,
+  updateDealStageSchema,
+  uuidSchema,
+  type UpdateDealProspectInput,
+} from "@reffo/validation";
 import { revalidatePath } from "next/cache";
 import { toActionError, type ActionResult } from "@/lib/action-result";
 
@@ -21,6 +27,35 @@ export async function updateDealStageAction(
   try {
     const api = await serverApi("company");
     await api.patch(`organizations/${orgId.data}/deals/${id.data}/stage`, { body: parsed.data });
+    revalidatePath(`/o/${orgId.data}`, "layout");
+    return { ok: true, data: undefined };
+  } catch (error) {
+    return toActionError(error);
+  }
+}
+
+export async function updateDealProspectAction(
+  organizationId: string,
+  dealId: string,
+  input: UpdateDealProspectInput,
+): Promise<ActionResult> {
+  const orgId = uuidSchema.safeParse(organizationId);
+  const id = uuidSchema.safeParse(dealId);
+  if (!orgId.success || !id.success) {
+    return { ok: false, message: "Certaines informations sont invalides." };
+  }
+  const parsed = updateDealProspectSchema.safeParse(input);
+  if (!parsed.success) return toActionError(parsed.error);
+  try {
+    const api = await serverApi("company");
+    await api.patch(`organizations/${orgId.data}/deals/${id.data}`, {
+      body: {
+        prospectName: parsed.data.prospectName,
+        prospectCompany: parsed.data.prospectCompany ?? "",
+        prospectEmail: parsed.data.prospectEmail ?? "",
+        prospectPhone: parsed.data.prospectPhone ?? "",
+      },
+    });
     revalidatePath(`/o/${orgId.data}`, "layout");
     return { ok: true, data: undefined };
   } catch (error) {

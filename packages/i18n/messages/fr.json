@@ -423,7 +423,14 @@
       "partner": "Apporteur d’affaires",
       "commission": "Commission",
       "timeline": "Suivi",
-      "finalAmount": "Montant signé"
+      "finalAmount": "Montant signé",
+      "editProspect": {
+        "trigger": "Modifier",
+        "title": "Modifier le contact",
+        "description": "Ces informations sont aussi visibles par l’apporteur d’affaires.",
+        "submit": "Enregistrer",
+        "success": "Contact mis à jour."
+      }
     },
     "signDialog": {
       "title": "Affaire signée",

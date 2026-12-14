@@ -3,7 +3,8 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { RouteLoadingOverlay } from "@/components/route-loading-overlay";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -21,6 +22,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
           <Toaster />
+          <Suspense fallback={null}>
+            <RouteLoadingOverlay />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

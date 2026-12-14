@@ -35,6 +35,15 @@ export const submitPartnerDealSchema = z.object({
 });
 export type SubmitPartnerDealInput = z.input<typeof submitPartnerDealSchema>;
 
+/** Contact details of the prospect. Every field is sent: empty optional fields are cleared. */
+export const updateDealProspectSchema = z.object({
+  prospectName: submitPartnerDealSchema.shape.prospectName,
+  prospectCompany: optionalText(160),
+  prospectEmail: optionalEmail,
+  prospectPhone: optionalPhone,
+});
+export type UpdateDealProspectInput = z.input<typeof updateDealProspectSchema>;
+
 export const updateDealStageSchema = z.object({
   stageId: uuidSchema,
   /** Signed amount (excl. tax), asked when the deal moves to a signed stage. */

@@ -6,7 +6,13 @@ import type {
   DealCommission,
   PipelineStage,
 } from "@reffo/types";
-import { updateDealStageSchema, uuidSchema, type UpdateDealStageInput } from "@reffo/validation";
+import {
+  updateDealProspectSchema,
+  updateDealStageSchema,
+  uuidSchema,
+  type UpdateDealProspectInput,
+  type UpdateDealStageInput,
+} from "@reffo/validation";
 import { AppError } from "@/errors/app-error";
 import type { AuthedContext } from "@/lib/http/route";
 import { dealCommissionsService } from "@/modules/deal-commissions/deal-commissions.service";
@@ -178,6 +184,45 @@ export const dealsService = {
       dealId.data,
     ]);
     return toCompanyDeal(data as unknown as DealRow, commissions.get(dealId.data) ?? null);
+  },
+
+  async updateProspect(
+    ctx: AuthedContext,
+    organizationId: string,
+    rawDealId: string,
+    rawInput: UpdateDealProspectInput,
+  ): Promise<CompanyDealDetail> {
+    const access = await requireWrite(ctx, organizationId, "deals.update");
+    const dealId = uuidSchema.safeParse(rawDealId);
+    if (!dealId.success) throw new AppError("NOT_FOUND");
+    const input = updateDealProspectSchema.parse(rawInput);
+
+    const { data, error } = await ctx.db
+      .from("deals")
+      .update({
+        prospect_name: input.prospectName,
+        prospect_company: input.prospectCompany ?? null,
+        prospect_email: input.prospectEmail ?? null,
+        prospect_phone: input.prospectPhone ?? null,
+      })
+      .eq("organization_id", access.organizationId)
+      .eq("id", dealId.data)
+      .is("archived_at", null)
+      .select("id")
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new AppError("NOT_FOUND");
+
+    const audit = await ctx.db.rpc("record_audit_event", {
+      p_organization_id: access.organizationId,
+      p_action: "deal.prospect_updated",
+      p_entity_type: "deal",
+      p_entity_id: dealId.data,
+      p_metadata: {},
+    });
+    if (audit.error) ctx.log.warn("audit.failed", { code: audit.error.code });
+
+    return this.get(ctx, access.organizationId, dealId.data);
   },
 };
 

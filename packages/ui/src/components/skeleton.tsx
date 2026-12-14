@@ -5,7 +5,7 @@ export function Skeleton({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       aria-hidden="true"
-      className={cn("rounded-control bg-surface-muted animate-pulse", className)}
+      className={cn("rounded-control bg-fg/[0.07] animate-pulse", className)}
       {...props}
     />
   );

@@ -9,6 +9,7 @@ import { StageProgress } from "@/components/stage-progress";
 import { getDeal, getOrganization, getPartnerBankAccount, listPipelineStages } from "@/lib/api";
 import { ClientPaidDialog, UndoClientPaidButton } from "../client-paid-dialog";
 import { StageSelect } from "../stage-select";
+import { EditProspectDialog } from "./edit-prospect-dialog";
 
 export async function generateMetadata({
   params,
@@ -29,6 +30,7 @@ export default async function DealPage({ params }: PageProps<"/o/[orgId]/deals/[
     getFormatter(),
   ]);
   const canUpdate = organization.permissions.includes("deals.update");
+  const canEdit = canUpdate && organization.entitlements.access === "full";
   const canReadCommissions = organization.permissions.includes("commissions.read");
   const commission = deal.commission;
   const showBank =
@@ -107,7 +109,21 @@ export default async function DealPage({ params }: PageProps<"/o/[orgId]/deals/[
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
         <div className="flex flex-col gap-4">
           <Card className="flex flex-col gap-4 p-5">
-            <CardTitle>{t("information")}</CardTitle>
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle>{t("information")}</CardTitle>
+              {canEdit && (
+                <EditProspectDialog
+                  organizationId={orgId}
+                  dealId={deal.id}
+                  prospect={{
+                    name: deal.prospectName,
+                    company: deal.prospectCompany,
+                    email: deal.prospectEmail,
+                    phone: deal.prospectPhone,
+                  }}
+                />
+              )}
+            </div>
             <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
               {rows.map((row) => (
                 <div key={row.label} className="flex flex-col gap-0.5">
