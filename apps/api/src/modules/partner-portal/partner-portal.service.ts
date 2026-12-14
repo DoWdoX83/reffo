@@ -11,8 +11,10 @@ import {
   uuidSchema,
   type SubmitPartnerDealInput,
 } from "@reffo/validation";
+import { after } from "next/server";
 import { AppError } from "@/errors/app-error";
 import type { AuthedContext } from "@/lib/http/route";
+import { crmIntegrationsService } from "@/modules/crm-integrations/crm-integrations.service";
 
 type DealRow = {
   id: string;
@@ -114,6 +116,7 @@ export const partnerPortalService = {
       p_prospect_consent: input.prospectConsent,
     });
     if (error) throw error;
+    after(() => crmIntegrationsService.deliverDealSubmitted(id, ctx.log));
     return this.getDeal(ctx, id);
   },
 

@@ -2,6 +2,7 @@ import "server-only";
 import {
   createOrganizationSchema,
   createPartnerSchema,
+  crmIntegrationSchema,
   listPartnersQuerySchema,
   updateOrganizationSchema,
   updateProfileSchema,
@@ -159,6 +160,64 @@ export function buildOpenApiDocument(serverUrl: string) {
           summary: "Détail d'un partenaire",
           "x-reffo-permission": "partners.read",
           responses: { "200": { description: "OK" }, ...standardErrors },
+        },
+      },
+      "/v1/organizations/{orgId}/crm-integration": {
+        parameters: [{ $ref: "#/components/parameters/orgId" }],
+        get: {
+          summary:
+            "Configuration de l'intégration CRM (null si absente ; le jeton n'est jamais renvoyé)",
+          "x-reffo-permission": "settings.manage",
+          responses: { "200": { description: "OK" }, ...standardErrors },
+        },
+        put: {
+          summary:
+            "Enregistrer l'intégration CRM : URL appelée en POST, jeton Bearer (chiffré) et correspondance des champs",
+          description:
+            "À chaque affaire transmise par un apporteur, Reffo envoie en POST un JSON construit d'après fieldMapping (les clés pointées créent des objets imbriqués), avec les en-têtes Authorization: Bearer <jeton>, X-Reffo-Event, X-Reffo-Delivery et Idempotency-Key. `token` omis : le jeton existant est conservé.",
+          "x-reffo-permission": "settings.manage",
+          requestBody: {
+            required: true,
+            content: { "application/json": { schema: json(crmIntegrationSchema) } },
+          },
+          responses: { "200": { description: "OK" }, ...standardErrors },
+        },
+        delete: {
+          summary: "Supprimer l'intégration CRM et son journal d'envois",
+          "x-reffo-permission": "settings.manage",
+          responses: { "204": { description: "Supprimée" }, ...standardErrors },
+        },
+      },
+      "/v1/organizations/{orgId}/crm-integration/test": {
+        parameters: [{ $ref: "#/components/parameters/orgId" }],
+        post: {
+          summary: "Envoyer une affaire fictive au CRM avec la configuration enregistrée",
+          "x-reffo-permission": "settings.manage",
+          responses: { "201": { description: "Envoi effectué (voir status)" }, ...standardErrors },
+        },
+      },
+      "/v1/organizations/{orgId}/crm-integration/deliveries": {
+        parameters: [{ $ref: "#/components/parameters/orgId" }],
+        get: {
+          summary: "Les 20 derniers envois au CRM",
+          "x-reffo-permission": "settings.manage",
+          responses: { "200": { description: "OK" }, ...standardErrors },
+        },
+      },
+      "/v1/organizations/{orgId}/crm-integration/deliveries/{deliveryId}/retry": {
+        parameters: [
+          { $ref: "#/components/parameters/orgId" },
+          {
+            name: "deliveryId",
+            in: "path",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
+        ],
+        post: {
+          summary: "Renvoyer le même contenu au CRM",
+          "x-reffo-permission": "settings.manage",
+          responses: { "201": { description: "Envoi effectué (voir status)" }, ...standardErrors },
         },
       },
     },

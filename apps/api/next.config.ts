@@ -16,6 +16,7 @@ loadRootEnv({
     "STRIPE_CONNECT_WEBHOOK_SECRET",
     "RESEND_API_KEY",
     "EMAIL_FROM",
+    "INTEGRATIONS_ENCRYPTION_KEY",
   ],
 });
 

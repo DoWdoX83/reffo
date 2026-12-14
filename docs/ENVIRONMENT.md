@@ -16,6 +16,7 @@ n'est chargée que par `apps/api`. Modèle documenté : [`.env.example`](../.env
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`                       | api                       | pour la facturation et les commissions via Reffo                                      |
 | `STRIPE_CONNECT_WEBHOOK_SECRET`                                    | api                       | endpoint Connect (`account.updated` des comptes apporteurs)                           |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                     | api                       | pour les e-mails                                                                      |
+| `INTEGRATIONS_ENCRYPTION_KEY`                                      | api                       | pour les jetons des intégrations CRM (`openssl rand -base64 32`, ne pas changer)      |
 | `RATE_LIMIT_DISABLED`                                              | api                       | `false` ; ne jamais activer en production                                             |
 
 Sur Vercel, les variables sont définies par projet ; aucun fichier `.env` n'est lu.

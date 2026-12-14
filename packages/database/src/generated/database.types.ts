@@ -765,6 +765,107 @@ export type Database = {
           }
         ]
       }
+      crm_deliveries: {
+        Row: {
+          id: string
+          organization_id: string
+          deal_id: string | null
+          trigger: string
+          status: string
+          http_status: number | null
+          error: string | null
+          duration_ms: number
+          request_body: Json
+          response_excerpt: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          deal_id?: string | null
+          trigger: string
+          status: string
+          http_status?: number | null
+          error?: string | null
+          duration_ms?: number
+          request_body: Json
+          response_excerpt?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          deal_id?: string | null
+          trigger?: string
+          status?: string
+          http_status?: number | null
+          error?: string | null
+          duration_ms?: number
+          request_body?: Json
+          response_excerpt?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_deliveries_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "deals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_deliveries_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      crm_integrations: {
+        Row: {
+          organization_id: string
+          enabled: boolean
+          endpoint_url: string
+          token_ciphertext: string | null
+          token_hint: string | null
+          field_mapping: Json
+          updated_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          organization_id: string
+          enabled?: boolean
+          endpoint_url: string
+          token_ciphertext?: string | null
+          token_hint?: string | null
+          field_mapping?: Json
+          updated_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          organization_id?: string
+          enabled?: boolean
+          endpoint_url?: string
+          token_ciphertext?: string | null
+          token_hint?: string | null
+          field_mapping?: Json
+          updated_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_integrations_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       deal_comments: {
         Row: {
           id: string

@@ -24,6 +24,7 @@ import {
   Home,
   LogOut,
   Menu,
+  Plug,
   Plus,
   Receipt,
   Search,
@@ -44,11 +45,14 @@ export function AppShell({
   organizations,
   user,
   locked,
+  canManageIntegrations = false,
   banner,
   notifications,
   children,
 }: {
   organization: { id: string; name: string };
+  /** Shows the CRM integration page (settings.manage). */
+  canManageIntegrations?: boolean;
   /** No active subscription: only the home page is reachable. */
   locked: boolean;
   organizations: OrganizationSummary[];
@@ -77,6 +81,11 @@ export function AppShell({
     href: `${base}/settings`,
     label: t("nav.settings"),
     icon: Settings,
+  };
+  const integrations: NavItem = {
+    href: `${base}/integrations`,
+    label: t("nav.integrations"),
+    icon: Plug,
   };
 
   const isActive = (item: NavItem) =>
@@ -159,6 +168,7 @@ export function AppShell({
       </nav>
 
       <nav aria-label="Navigation secondaire" className="flex flex-col gap-1">
+        {canManageIntegrations && navLink(integrations)}
         {navLink(settings)}
       </nav>
     </div>

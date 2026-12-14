@@ -15,6 +15,8 @@ import type {
   CommissionStatementSummary,
   CompanyDeal,
   CompanyDealDetail,
+  CrmDelivery,
+  CrmIntegration,
   PartnerBankAccount,
   PartnerContract,
   PipelineStage,
@@ -176,5 +178,17 @@ export async function syncCommissionMandate(organizationId: string, sessionId: s
 export const getCommissionFeeSchedule = cache((organizationId: string) =>
   read<CommissionFeeSchedule>(
     `organizations/${encodeURIComponent(organizationId)}/commission-fee-schedule`,
+  ),
+);
+
+export const getCrmIntegration = cache((organizationId: string) =>
+  read<CrmIntegration | null>(
+    `organizations/${encodeURIComponent(organizationId)}/crm-integration`,
+  ),
+);
+
+export const listCrmDeliveries = cache((organizationId: string) =>
+  read<CrmDelivery[]>(
+    `organizations/${encodeURIComponent(organizationId)}/crm-integration/deliveries`,
   ),
 );

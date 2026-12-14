@@ -21,6 +21,7 @@ export default async function OrganizationLayout({ children, params }: LayoutPro
       organizations={me.organizations}
       user={{ name: me.fullName, email: me.email }}
       locked={locked}
+      canManageIntegrations={organization.permissions.includes("settings.manage")}
       notifications={<CompanyNotificationBell organizationId={orgId} initial={notifications} />}
       banner={
         organization.entitlements.access === "suspended" ? (

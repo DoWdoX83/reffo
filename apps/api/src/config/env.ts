@@ -33,6 +33,13 @@ const schema = z.object({
   // Optional: transactional e-mails (signing codes). Locally, codes are returned instead.
   RESEND_API_KEY: blankAsUndefined(z.string().startsWith("re_")),
   EMAIL_FROM: blankAsUndefined(z.string().min(3)),
+  // Optional: AES-256 key (base64, 32 bytes) encrypting CRM bearer tokens. CRM tokens can't be
+  // saved until it is set. Rotating it invalidates the stored tokens.
+  INTEGRATIONS_ENCRYPTION_KEY: blankAsUndefined(
+    z
+      .string()
+      .refine((v) => Buffer.from(v, "base64").length === 32, "32 bytes encoded in base64 expected"),
+  ),
   RATE_LIMIT_DISABLED: z
     .enum(["true", "false"])
     .default("false")
