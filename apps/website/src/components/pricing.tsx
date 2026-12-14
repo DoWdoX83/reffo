@@ -33,7 +33,9 @@ function Plan({
     <div
       className={cn(
         "rounded-card bg-surface flex flex-col gap-6 border p-6 sm:p-8",
-        highlighted ? "border-brand shadow-raised ring-brand/15 ring-4" : "border-border shadow-card",
+        highlighted
+          ? "border-brand shadow-raised ring-brand/15 ring-4"
+          : "border-border shadow-card",
       )}
     >
       <div className="flex items-center justify-between gap-3">
@@ -59,7 +61,7 @@ function Plan({
 
 export function PricingPlans() {
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_1fr_1.15fr] lg:items-start">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr_1.15fr] lg:items-start">
       <Plan
         name="Mensuel"
         price={site.price.monthly}

@@ -171,7 +171,7 @@ export function AddPartnerDialog({
                 </>
               )}
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field
                   label={t("form.firstName")}
                   optional={kind === "company"}
@@ -190,7 +190,7 @@ export function AddPartnerDialog({
               <Field label={t("form.email")} error={errors.email?.message}>
                 <Input type="email" autoComplete="email" {...form.register("email")} />
               </Field>
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field label={t("form.phone")} optional error={errors.phone?.message}>
                   <Input type="tel" autoComplete="tel" {...form.register("phone")} />
                 </Field>

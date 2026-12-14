@@ -84,7 +84,7 @@ export default async function CompaniesPage({ searchParams }: PageProps<"/compan
           />
         </Card>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {me.partnerRelationships.map((r) => (
             <Card key={r.partnerId} className="flex flex-col gap-4 p-5">
               <div className="flex items-center gap-3">

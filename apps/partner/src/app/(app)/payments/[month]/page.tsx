@@ -56,7 +56,7 @@ export default async function PaymentMonthPage({ params }: PageProps<"/payments/
                   href={`/deals/${line.dealId}`}
                   className="hover:bg-surface-muted -mx-2 flex flex-wrap items-center gap-3 rounded-md px-2 py-3"
                 >
-                  <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="flex min-w-40 flex-1 flex-col">
                     <p className="truncate text-sm font-medium">{line.title}</p>
                     <p className="text-fg-muted text-xs">
                       {line.reference} · {statement.organizationName ?? statement.company.name}

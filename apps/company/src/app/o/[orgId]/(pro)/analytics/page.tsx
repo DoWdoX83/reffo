@@ -49,7 +49,7 @@ export default async function AnalyticsPage({
       </div>
       <nav
         aria-label={t("periodLabel")}
-        className="rounded-control border-border bg-surface flex gap-0.5 border p-1"
+        className="rounded-control border-border bg-surface flex max-w-full gap-0.5 overflow-x-auto border p-1"
       >
         {ANALYTICS_PERIODS.map((value) => (
           <Link
@@ -58,7 +58,7 @@ export default async function AnalyticsPage({
             aria-current={value === period ? "page" : undefined}
             scroll={false}
             className={cn(
-              "rounded-[0.5rem] px-3 py-1.5 text-sm font-medium transition-colors",
+              "shrink-0 rounded-[0.5rem] px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
               value === period
                 ? "bg-surface-muted text-fg"
                 : "text-fg-muted hover:text-fg hover:bg-surface-muted/60",
@@ -96,7 +96,7 @@ export default async function AnalyticsPage({
     <div className="flex flex-col gap-6">
       {header}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <KpiCard
           label={t("kpi.received")}
           icon={BriefcaseBusiness}
@@ -160,12 +160,12 @@ export default async function AnalyticsPage({
         )}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <DealsByMonth monthly={data.monthly} />
         <RevenueByMonth monthly={data.monthly} currency={currency} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <TopPartners
           partners={data.partners}
           activePartners={data.activePartners}

@@ -172,7 +172,7 @@ export function PayoutModeCard({
         <p className="text-fg-muted text-sm">{t("required")}</p>
       </div>
       {devMode && <Alert tone="info">{t("devHint")}</Alert>}
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {MODES.map((option) => {
           const restricted = freeTier && option.value === "stripe_connect";
           const available = devMode || option.available;

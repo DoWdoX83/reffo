@@ -76,7 +76,7 @@ export default function PricingPage() {
             title="Payez vos apporteurs comme vous le souhaitez"
             description="Le calcul et le suivi des commissions sont toujours inclus. Pour le versement, deux options au choix."
           />
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card className="flex flex-col gap-5 p-6 sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <span className="bg-surface-muted text-fg flex size-11 items-center justify-center rounded-[0.8rem]">
@@ -86,8 +86,8 @@ export default function PricingPage() {
               </div>
               <h3 className="text-fg text-xl font-semibold">Vous payez vous-même</h3>
               <p className="text-fg-muted leading-relaxed">
-                Vous réglez vos apporteurs par virement, comme aujourd&apos;hui, puis marquez le mois
-                comme payé. Reffo génère le relevé acquitté pour chaque apporteur.
+                Vous réglez vos apporteurs par virement, comme aujourd&apos;hui, puis marquez le
+                mois comme payé. Reffo génère le relevé acquitté pour chaque apporteur.
               </p>
               <CheckList
                 items={[

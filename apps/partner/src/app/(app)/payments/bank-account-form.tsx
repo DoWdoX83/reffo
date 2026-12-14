@@ -25,7 +25,7 @@ export function BankAccountForm({ account }: { account: PartnerBankAccount | nul
     return (
       <div className="rounded-control border-border bg-surface-muted flex flex-wrap items-center gap-3 border p-4 text-sm">
         <FileText className="text-fg-muted size-5 shrink-0" aria-hidden="true" />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <div className="flex min-w-40 flex-1 flex-col gap-0.5">
           <a
             href="/payments/rib"
             target="_blank"

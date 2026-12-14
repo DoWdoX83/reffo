@@ -26,17 +26,22 @@ export function KpiCard({
   trendHint?: string;
 }) {
   return (
-    <Card className="flex flex-col gap-4 p-5">
-      <span className={cn("rounded-control flex size-10 items-center justify-center", TONES[tone])}>
-        <Icon className="size-5" aria-hidden="true" />
+    <Card className="flex min-w-0 flex-col gap-3 p-4 sm:gap-4 sm:p-5">
+      <span
+        className={cn(
+          "rounded-control flex size-9 items-center justify-center sm:size-10",
+          TONES[tone],
+        )}
+      >
+        <Icon className="size-4 sm:size-5" aria-hidden="true" />
       </span>
       <div className="flex flex-col gap-1">
-        <p className="text-fg-muted text-sm font-medium">{label}</p>
+        <p className="text-fg-muted text-xs font-medium sm:text-sm">{label}</p>
         <div
           className={cn("flex flex-wrap items-center gap-2", redacted && "blur-[7px] select-none")}
           aria-hidden={redacted || undefined}
         >
-          <p className="tabular text-fg text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+          <p className="tabular text-fg text-xl font-semibold tracking-tight break-words sm:text-2xl lg:text-[1.75rem]">
             {value}
           </p>
           {trend != null && (

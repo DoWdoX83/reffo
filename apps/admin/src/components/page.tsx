@@ -53,58 +53,94 @@ export function DataTable({
       {rows.length === 0 ? (
         <p className="text-fg-muted px-5 py-12 text-center text-sm">{empty}</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
-            <thead>
-              <tr className="text-fg-muted border-border border-b text-left text-xs">
-                {columns.map((c, i) => (
-                  <th
-                    key={c.label}
-                    className={cn(
-                      "px-3 py-2.5 font-medium",
-                      i === 0 && "pl-5",
-                      i === columns.length - 1 && "pr-5",
-                      c.align === "right" && "text-right",
-                    )}
-                  >
-                    {c.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr
-                  key={row.key}
-                  className={cn(
-                    "border-border border-b last:border-b-0",
-                    row.href && "hover:bg-surface-muted/60 relative transition-colors",
+        <>
+          <ul className="divide-border divide-y md:hidden">
+            {rows.map((row) => (
+              <li
+                key={row.key}
+                className={cn(
+                  "flex flex-col gap-2 px-5 py-4 text-sm",
+                  row.href && "hover:bg-surface-muted/60 relative transition-colors",
+                )}
+              >
+                <div className="min-w-0 font-medium">
+                  {row.href ? (
+                    <Link href={row.href} className="after:absolute after:inset-0">
+                      {row.cells[0]}
+                    </Link>
+                  ) : (
+                    row.cells[0]
                   )}
-                >
-                  {row.cells.map((cell, i) => (
-                    <td
-                      key={i}
+                </div>
+                <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5">
+                  {row.cells.slice(1).map((cell, i) => (
+                    <div key={i} className="contents">
+                      <dt className="text-fg-muted text-xs leading-5">{columns[i + 1]?.label}</dt>
+                      <dd className="tabular min-w-0 text-right break-words [&>.flex-col]:items-end">
+                        {cell}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full min-w-[680px] text-sm">
+              <thead>
+                <tr className="text-fg-muted border-border border-b text-left text-xs">
+                  {columns.map((c, i) => (
+                    <th
+                      key={c.label}
                       className={cn(
-                        "px-3 py-3",
+                        "px-3 py-2.5 font-medium",
                         i === 0 && "pl-5",
-                        i === row.cells.length - 1 && "pr-5",
-                        columns[i]?.align === "right" && "tabular text-right",
+                        i === columns.length - 1 && "pr-5",
+                        c.align === "right" && "text-right",
                       )}
                     >
-                      {i === 0 && row.href ? (
-                        <Link href={row.href} className="font-medium after:absolute after:inset-0">
-                          {cell}
-                        </Link>
-                      ) : (
-                        cell
-                      )}
-                    </td>
+                      {c.label}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr
+                    key={row.key}
+                    className={cn(
+                      "border-border border-b last:border-b-0",
+                      row.href && "hover:bg-surface-muted/60 relative transition-colors",
+                    )}
+                  >
+                    {row.cells.map((cell, i) => (
+                      <td
+                        key={i}
+                        className={cn(
+                          "px-3 py-3",
+                          i === 0 && "pl-5",
+                          i === row.cells.length - 1 && "pr-5",
+                          columns[i]?.align === "right" && "tabular text-right",
+                        )}
+                      >
+                        {i === 0 && row.href ? (
+                          <Link
+                            href={row.href}
+                            className="font-medium after:absolute after:inset-0"
+                          >
+                            {cell}
+                          </Link>
+                        ) : (
+                          cell
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </Card>
   );
@@ -135,7 +171,10 @@ export async function Pagination({
       </Link>
     );
   return (
-    <nav className="flex items-center justify-between text-sm" aria-label={t("pagination")}>
+    <nav
+      className="flex flex-wrap items-center justify-between gap-2 text-sm"
+      aria-label={t("pagination")}
+    >
       <span className="text-fg-muted">
         {t("pageOf", { page: meta.page, count: meta.pageCount, total: meta.total })}
       </span>
@@ -172,7 +211,7 @@ export function FilterTabs({
   return (
     <nav
       aria-label={label}
-      className="rounded-control border-border bg-surface flex w-fit gap-0.5 border p-1"
+      className="rounded-control border-border bg-surface flex w-fit max-w-full gap-0.5 overflow-x-auto border p-1"
     >
       {options.map((o) => (
         <Link
@@ -181,7 +220,7 @@ export function FilterTabs({
           aria-current={o.value === current ? "page" : undefined}
           scroll={false}
           className={cn(
-            "rounded-[0.5rem] px-3 py-1.5 text-sm font-medium transition-colors",
+            "shrink-0 rounded-[0.5rem] px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
             o.value === current
               ? "bg-surface-muted text-fg"
               : "text-fg-muted hover:text-fg hover:bg-surface-muted/60",
@@ -224,7 +263,7 @@ export async function CollectionBadge({ status }: { status: string }) {
 
 export function DefinitionList({ items }: { items: { label: string; value: ReactNode }[] }) {
   return (
-    <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+    <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
       {items.map((item) => (
         <div key={item.label} className="contents">
           <dt className="text-fg-muted">{item.label}</dt>

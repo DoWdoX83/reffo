@@ -150,7 +150,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
                   href={`/payments/${month.key}`}
                   className="hover:bg-surface-muted -mx-2 flex flex-wrap items-center gap-3 rounded-md px-2 py-3"
                 >
-                  <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="flex min-w-40 flex-1 flex-col">
                     <p className="text-sm font-medium">{monthLabel(format, month.periodMonth)}</p>
                     <p className="text-fg-muted text-xs">
                       {t("history.line", {

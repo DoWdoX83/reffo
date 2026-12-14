@@ -104,11 +104,11 @@ export default async function DealPage({ params }: PageProps<"/o/[orgId]/deals/[
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
         <div className="flex flex-col gap-4">
           <Card className="flex flex-col gap-4 p-5">
             <CardTitle>{t("information")}</CardTitle>
-            <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
               {rows.map((row) => (
                 <div key={row.label} className="flex flex-col gap-0.5">
                   <dt className="text-fg-muted text-xs font-medium">{row.label}</dt>

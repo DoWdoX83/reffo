@@ -58,10 +58,18 @@ async function MonthlyBars({
             ))}
           </div>
           <span className="text-fg-subtle text-[11px] capitalize">
-            {format.dateTime(new Date(`${month.month}-01T00:00:00Z`), {
-              month: "short",
-              timeZone: "UTC",
-            })}
+            <span className="sm:hidden" aria-hidden="true">
+              {format.dateTime(new Date(`${month.month}-01T00:00:00Z`), {
+                month: "narrow",
+                timeZone: "UTC",
+              })}
+            </span>
+            <span className="max-sm:sr-only">
+              {format.dateTime(new Date(`${month.month}-01T00:00:00Z`), {
+                month: "short",
+                timeZone: "UTC",
+              })}
+            </span>
           </span>
         </div>
       ))}
@@ -213,16 +221,24 @@ export async function TopPartners({
         />
       ) : (
         <div className="-mx-5 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="w-full text-sm sm:min-w-[560px]">
             <thead>
               <tr className="text-fg-muted border-border border-b text-left text-xs">
                 <th className="py-2 pr-3 pl-5 font-medium">{t("partner")}</th>
-                <th className="px-3 py-2 text-right font-medium">{t("received")}</th>
-                <th className="px-3 py-2 text-right font-medium">{t("signed")}</th>
-                <th className="px-3 py-2 text-right font-medium">{t("conversion")}</th>
-                <th className="px-3 py-2 text-right font-medium">{t("revenue")}</th>
+                <th className="px-3 py-2 text-right font-medium max-sm:hidden max-sm:px-2">
+                  {t("received")}
+                </th>
+                <th className="px-3 py-2 text-right font-medium max-sm:px-2">{t("signed")}</th>
+                <th className="px-3 py-2 text-right font-medium max-sm:hidden max-sm:px-2">
+                  {t("conversion")}
+                </th>
+                <th className="px-3 py-2 text-right font-medium max-sm:px-2 max-sm:pr-5">
+                  {t("revenue")}
+                </th>
                 {showCommission && (
-                  <th className="py-2 pr-5 pl-3 text-right font-medium">{t("commission")}</th>
+                  <th className="py-2 pr-5 pl-3 text-right font-medium max-sm:hidden">
+                    {t("commission")}
+                  </th>
                 )}
               </tr>
             </thead>
@@ -234,25 +250,27 @@ export async function TopPartners({
                 >
                   <td className="py-3 pr-3 pl-5">
                     <div className="flex items-center gap-2.5">
-                      <Avatar name={partner.name} size="sm" />
+                      <Avatar name={partner.name} size="sm" className="max-sm:hidden" />
                       <Link
                         href={`${partnersHref}/${partner.id}`}
-                        className="truncate font-medium after:absolute after:inset-0"
+                        className="block max-w-28 truncate font-medium after:absolute after:inset-0 sm:max-w-none"
                       >
                         {partner.name}
                       </Link>
                     </div>
                   </td>
-                  <td className="tabular px-3 py-3 text-right">{partner.received}</td>
-                  <td className="tabular px-3 py-3 text-right">{partner.signed}</td>
-                  <td className="tabular text-fg-muted px-3 py-3 text-right">
+                  <td className="tabular px-3 py-3 text-right max-sm:hidden max-sm:px-2">
+                    {partner.received}
+                  </td>
+                  <td className="tabular px-3 py-3 text-right max-sm:px-2">{partner.signed}</td>
+                  <td className="tabular text-fg-muted px-3 py-3 text-right max-sm:hidden max-sm:px-2">
                     {partner.received > 0 ? `${percent(partner.signed, partner.received)} %` : "—"}
                   </td>
-                  <td className="tabular px-3 py-3 text-right font-semibold">
+                  <td className="tabular px-3 py-3 text-right font-semibold max-sm:px-2 max-sm:pr-5">
                     {formatMoneyShort(partner.revenueMinor, currency)}
                   </td>
                   {showCommission && (
-                    <td className="tabular text-fg-muted py-3 pr-5 pl-3 text-right">
+                    <td className="tabular text-fg-muted py-3 pr-5 pl-3 text-right max-sm:hidden">
                       {partner.commissionMinor === null
                         ? "—"
                         : formatMoneyShort(partner.commissionMinor, currency)}

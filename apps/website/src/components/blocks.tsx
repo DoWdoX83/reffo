@@ -59,7 +59,7 @@ export function FaqSection({
 }) {
   return (
     <Section>
-      <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr]">
         <SectionHeading align="left" eyebrow="FAQ" title={title} />
         <FaqList faqs={faqs} />
       </Container>
@@ -147,7 +147,13 @@ export function PageHero({
       <HeroGlow />
       <Container className="relative flex flex-col gap-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
         <Breadcrumbs crumbs={crumbs} />
-        <SectionHeading as="h1" align="left" eyebrow={eyebrow} title={title} description={description} />
+        <SectionHeading
+          as="h1"
+          align="left"
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+        />
         {children}
       </Container>
     </div>

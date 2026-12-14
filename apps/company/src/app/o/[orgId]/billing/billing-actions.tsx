@@ -34,7 +34,11 @@ export function SubscribeForm({
   return (
     <div className="flex flex-col gap-4">
       {error && <Alert tone="danger">{error}</Alert>}
-      <div role="radiogroup" aria-label={t("chooseTitle")} className="grid gap-3 sm:grid-cols-2">
+      <div
+        role="radiogroup"
+        aria-label={t("chooseTitle")}
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+      >
         {offers.map((offer) => {
           const selected = interval === offer.interval;
           const savedMonths =

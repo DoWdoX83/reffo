@@ -75,7 +75,7 @@ export default async function OrganizationPage({
         </Card>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label={t("stats.partners")} value={d.stats.partners} icon={Handshake} />
         <StatCard
           label={t("stats.deals")}
@@ -95,7 +95,7 @@ export default async function OrganizationPage({
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="flex flex-col gap-4 p-5">
           <CardHeader className="p-0">
             <CardTitle>{t("info.title")}</CardTitle>

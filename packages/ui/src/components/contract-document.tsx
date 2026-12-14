@@ -76,7 +76,7 @@ export function ContractDocument({
 
       <section className="flex flex-col gap-4">
         <p className="text-sm font-semibold">Entre les soussignés :</p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Party
             title="L'Entreprise"
             lines={[
@@ -112,7 +112,7 @@ export function ContractDocument({
         </section>
       ))}
 
-      <section className="grid gap-3 sm:grid-cols-2">
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <SignatureBlock role="company" signature={signature("company")} />
         <SignatureBlock role="partner" signature={signature("partner")} />
       </section>

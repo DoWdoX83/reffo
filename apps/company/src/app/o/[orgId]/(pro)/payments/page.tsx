@@ -108,7 +108,7 @@ export default async function PaymentsPage({ params }: PageProps<"/o/[orgId]/pay
                 >
                   <Link
                     href={`/o/${orgId}/deals/${deal.id}`}
-                    className="flex min-w-0 flex-1 flex-col hover:underline"
+                    className="flex min-w-40 flex-1 flex-col hover:underline"
                   >
                     <span className="flex min-w-0 items-center gap-2 text-sm">
                       <span className="truncate font-medium">{deal.title}</span>
@@ -214,7 +214,7 @@ export default async function PaymentsPage({ params }: PageProps<"/o/[orgId]/pay
                     className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <Avatar name={due.partnerName} size="sm" />
-                    <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex min-w-40 flex-1 flex-col">
                       <p className="truncate text-sm font-medium">{due.partnerName}</p>
                       <p className="text-fg-muted text-xs">
                         {t("dealCount", { count: due.dealCount })}
@@ -253,7 +253,7 @@ export default async function PaymentsPage({ params }: PageProps<"/o/[orgId]/pay
                   className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0"
                 >
                   <Landmark className="text-fg-muted size-4 shrink-0" aria-hidden="true" />
-                  <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="flex min-w-40 flex-1 flex-col">
                     <p className="text-sm font-medium">{monthLabel(collection.periodMonth)}</p>
                     <p className="text-fg-muted text-xs">
                       {t("collections.line", {
@@ -312,7 +312,7 @@ export default async function PaymentsPage({ params }: PageProps<"/o/[orgId]/pay
                         className="hover:bg-surface-muted -mx-2 flex flex-wrap items-center gap-3 rounded-md px-2 py-3"
                       >
                         <Avatar name={statement.partnerName ?? ""} size="sm" />
-                        <div className="flex min-w-0 flex-1 flex-col">
+                        <div className="flex min-w-40 flex-1 flex-col">
                           <p className="truncate text-sm font-medium">{statement.partnerName}</p>
                           <p className="text-fg-muted text-xs">
                             {t("history.line", {

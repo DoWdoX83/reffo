@@ -39,8 +39,69 @@ export default async function DealsPage({ params }: PageProps<"/o/[orgId]/deals"
         ) : (
           <>
             <p className="text-fg-muted text-sm">{t("count", { count: deals.length })}</p>
-            <div className="-mx-5 -mb-5 max-h-[calc(100dvh-16rem)] overflow-auto border-t">
-              <table className="w-full min-w-[900px] text-sm">
+            <ul className="border-border divide-border -mx-5 -mb-5 divide-y border-t xl:hidden">
+              {deals.map((deal) => (
+                <li key={deal.id} className="flex flex-col gap-3 px-5 py-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/o/${orgId}/deals/${deal.id}`}
+                          className="font-semibold hover:underline"
+                        >
+                          {deal.reference}
+                        </Link>
+                        {deal.source === "partner" && (
+                          <Badge tone="accent">{t("fromPartner")}</Badge>
+                        )}
+                      </div>
+                      <p className="text-fg-muted truncate text-xs">
+                        {deal.dealType ? `${deal.dealType} · ${deal.title}` : deal.title}
+                      </p>
+                    </div>
+                    <span className="text-fg-muted shrink-0 text-xs whitespace-nowrap">
+                      {format.dateTime(new Date(deal.createdAt), { dateStyle: "medium" })}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
+                    <p className="min-w-0 truncate">
+                      {deal.prospectName}
+                      {deal.prospectCompany && (
+                        <span className="text-fg-muted"> · {deal.prospectCompany}</span>
+                      )}
+                    </p>
+                    <Link
+                      href={`/o/${orgId}/partners/${deal.partnerId}`}
+                      className="flex min-w-0 items-center gap-2 hover:underline"
+                    >
+                      <Avatar name={deal.partnerName} size="sm" />
+                      <span className="truncate">{deal.partnerName}</span>
+                    </Link>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <StageSelect
+                      organizationId={orgId}
+                      dealId={deal.id}
+                      stageId={deal.stageId}
+                      stages={stages}
+                      currency={deal.currency}
+                      amountMinor={deal.finalAmountMinor ?? deal.estimatedAmountMinor}
+                      disabled={!canUpdate}
+                    />
+                    {deal.commission && (
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium whitespace-nowrap">
+                          {formatMoney(deal.commission.amountMinor, deal.commission.currency)}
+                        </span>
+                        <CommissionStatusBadge status={deal.commission.status} />
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="-mx-5 -mb-5 hidden max-h-[calc(100dvh-16rem)] overflow-auto border-t xl:block">
+              <table className="w-full min-w-[680px] text-sm">
                 <thead className="bg-surface sticky top-0 z-10">
                   <tr className="text-fg-muted border-border border-b text-left text-xs">
                     <th className="py-2 pr-3 pl-5 font-medium">{t("columns.deal")}</th>

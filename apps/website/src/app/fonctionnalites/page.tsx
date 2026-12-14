@@ -48,7 +48,7 @@ export default function FeaturesPage() {
         <SignUpButtons secondary={{ href: "/tarifs", label: "Voir les tarifs" }} />
       </PageHero>
       <Section className="pt-0 sm:pt-0">
-        <Container className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Container className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <FeatureCard key={feature.slug} feature={feature} />
           ))}

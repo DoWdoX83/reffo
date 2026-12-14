@@ -45,7 +45,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[invitationI
           />
         </Card>
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <Card className="p-6 sm:p-10">
             <ContractDocument contract={contract} />
           </Card>

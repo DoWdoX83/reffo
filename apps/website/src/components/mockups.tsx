@@ -19,7 +19,15 @@ import type { MockupKind } from "@/content/features";
 const eur = (minor: number) => formatMoney(minor, "EUR");
 
 /** Decorative product visuals built from the real UI kit; exposed to assistive tech as one image. */
-function Visual({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
+function Visual({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
     <div role="img" aria-label={label} className={cn("select-none", className)}>
       {children}
@@ -45,11 +53,46 @@ function Window({ children, className }: { children: ReactNode; className?: stri
   );
 }
 
-const DEALS: { ref: string; prospect: string; partner: string; amount: number; stage: string; tone: BadgeTone }[] = [
-  { ref: "AFF-00128", prospect: "Boulangerie Martin", partner: "Sophie Laurent", amount: 1_250_000, stage: "Signée", tone: "success" },
-  { ref: "AFF-00127", prospect: "Garage Dupont", partner: "Karim Benali", amount: 480_000, stage: "En cours", tone: "info" },
-  { ref: "AFF-00126", prospect: "Cabinet Morel", partner: "Sophie Laurent", amount: 920_000, stage: "Nouvelle", tone: "brand" },
-  { ref: "AFF-00125", prospect: "Studio Lumen", partner: "Julie Perrin", amount: 2_100_000, stage: "Encaissée", tone: "accent" },
+const DEALS: {
+  ref: string;
+  prospect: string;
+  partner: string;
+  amount: number;
+  stage: string;
+  tone: BadgeTone;
+}[] = [
+  {
+    ref: "AFF-00128",
+    prospect: "Boulangerie Martin",
+    partner: "Sophie Laurent",
+    amount: 1_250_000,
+    stage: "Signée",
+    tone: "success",
+  },
+  {
+    ref: "AFF-00127",
+    prospect: "Garage Dupont",
+    partner: "Karim Benali",
+    amount: 480_000,
+    stage: "En cours",
+    tone: "info",
+  },
+  {
+    ref: "AFF-00126",
+    prospect: "Cabinet Morel",
+    partner: "Sophie Laurent",
+    amount: 920_000,
+    stage: "Nouvelle",
+    tone: "brand",
+  },
+  {
+    ref: "AFF-00125",
+    prospect: "Studio Lumen",
+    partner: "Julie Perrin",
+    amount: 2_100_000,
+    stage: "Encaissée",
+    tone: "accent",
+  },
 ];
 
 function DealsTable({ rows = DEALS }: { rows?: typeof DEALS }) {
@@ -104,12 +147,7 @@ function NotificationCard({ className }: { className?: string }) {
 
 function Phone({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={cn(
-        "bg-fg shadow-overlay w-60 rounded-[2.2rem] p-2.5",
-        className,
-      )}
-    >
+    <div className={cn("bg-fg shadow-overlay w-60 rounded-[2.2rem] p-2.5", className)}>
       <div className="bg-background relative overflow-hidden rounded-[1.7rem]">
         <div className="bg-fg absolute top-2 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full" />
         <div className="flex flex-col gap-3 px-3.5 pt-10 pb-4">{children}</div>
@@ -216,10 +254,25 @@ export function HeroVisual() {
                 <Avatar name="Dorian D" size="sm" />
               </div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <StatCard label="CA signé" value={eur(4_750_000)} hint="+18 % vs mois dernier" icon={TrendingUp} />
-              <StatCard label="Taux de conversion" value="42 %" hint="12 affaires signées" icon={BarChart3} />
-              <StatCard label="Commissions dues" value={eur(392_000)} hint="Versement le 5" icon={BadgeEuro} />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <StatCard
+                label="CA signé"
+                value={eur(4_750_000)}
+                hint="+18 % vs mois dernier"
+                icon={TrendingUp}
+              />
+              <StatCard
+                label="Taux de conversion"
+                value="42 %"
+                hint="12 affaires signées"
+                icon={BarChart3}
+              />
+              <StatCard
+                label="Commissions dues"
+                value={eur(392_000)}
+                hint="Versement le 5"
+                icon={BadgeEuro}
+              />
             </div>
             <DealsTable />
           </div>
@@ -235,14 +288,34 @@ export function HeroVisual() {
 
 function PipelineVisual() {
   const columns: { title: string; tone: BadgeTone; items: [string, number][] }[] = [
-    { title: "Nouvelles", tone: "brand", items: [["Cabinet Morel", 920_000], ["Pharmacie Roux", 340_000]] },
+    {
+      title: "Nouvelles",
+      tone: "brand",
+      items: [
+        ["Cabinet Morel", 920_000],
+        ["Pharmacie Roux", 340_000],
+      ],
+    },
     { title: "En cours", tone: "info", items: [["Garage Dupont", 480_000]] },
-    { title: "Signées", tone: "success", items: [["Boulangerie Martin", 1_250_000], ["Studio Lumen", 2_100_000]] },
+    {
+      title: "Signées",
+      tone: "success",
+      items: [
+        ["Boulangerie Martin", 1_250_000],
+        ["Studio Lumen", 2_100_000],
+      ],
+    },
   ];
   return (
-    <Visual label="Pipeline des affaires apportées, par étape" className="grid gap-3 sm:grid-cols-3">
+    <Visual
+      label="Pipeline des affaires apportées, par étape"
+      className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+    >
       {columns.map((column) => (
-        <div key={column.title} className="bg-surface-muted/70 rounded-card flex flex-col gap-2 p-3">
+        <div
+          key={column.title}
+          className="bg-surface-muted/70 rounded-card flex flex-col gap-2 p-3"
+        >
           <div className="flex items-center justify-between px-1">
             <Badge tone={column.tone} dot>
               {column.title}
@@ -273,7 +346,9 @@ function TiersVisual() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-fg font-semibold">Barème partenaires 2027</p>
-            <p className="text-fg-muted text-sm">Paliers selon le nombre d&apos;affaires · remise à zéro chaque année</p>
+            <p className="text-fg-muted text-sm">
+              Paliers selon le nombre d&apos;affaires · remise à zéro chaque année
+            </p>
           </div>
           <Badge tone="brand">Progressif</Badge>
         </div>
@@ -282,7 +357,12 @@ function TiersVisual() {
             <div key={tier.label} className="flex items-center gap-3">
               <span className="text-fg-muted w-36 shrink-0 text-sm">{tier.label}</span>
               <span className="bg-surface-muted h-7 flex-1 overflow-hidden rounded-full">
-                <span className={cn("bg-brand/85 flex h-full items-center justify-end rounded-full pr-3 text-xs font-semibold text-white", tier.width)}>
+                <span
+                  className={cn(
+                    "bg-brand/85 flex h-full items-center justify-end rounded-full pr-3 text-xs font-semibold text-white",
+                    tier.width,
+                  )}
+                >
                   {tier.rate}
                 </span>
               </span>
@@ -290,7 +370,9 @@ function TiersVisual() {
           ))}
         </div>
         <div className="bg-primary-soft rounded-control flex items-center justify-between px-4 py-3">
-          <span className="text-primary-fg-soft text-sm font-medium">Simulation : 12 affaires de 8 000 €</span>
+          <span className="text-primary-fg-soft text-sm font-medium">
+            Simulation : 12 affaires de 8 000 €
+          </span>
           <span className="tabular text-primary-fg-soft font-semibold">{eur(1_120_000)}</span>
         </div>
       </Card>
@@ -316,8 +398,13 @@ function ContractVisual() {
             Signé
           </Badge>
         </div>
-        <div className="border-border space-y-2 rounded-control border border-dashed p-4">
-          {["Article 1 : Objet de la mission", "Article 2 : Rémunération de l'apporteur", "Article 3 : Versement des commissions", "Article 4 : Durée et résiliation"].map((line) => (
+        <div className="border-border rounded-control space-y-2 border border-dashed p-4">
+          {[
+            "Article 1 : Objet de la mission",
+            "Article 2 : Rémunération de l'apporteur",
+            "Article 3 : Versement des commissions",
+            "Article 4 : Durée et résiliation",
+          ].map((line) => (
             <div key={line} className="flex flex-col gap-1.5">
               <span className="text-fg text-xs font-semibold">{line}</span>
               <span className="bg-surface-muted h-1.5 w-full rounded-full" />
@@ -382,7 +469,10 @@ function PaymentsVisual() {
 
 function PartnerVisual() {
   return (
-    <Visual label="Espace apporteur mobile avec notification en temps réel" className="relative flex justify-center py-6">
+    <Visual
+      label="Espace apporteur mobile avec notification en temps réel"
+      className="relative flex justify-center py-6"
+    >
       <Phone>
         <PartnerScreen />
       </Phone>
@@ -407,7 +497,10 @@ function AnalyticsVisual() {
               <span
                 key={index}
                 style={{ height: `${height}%` }}
-                className={cn("flex-1 rounded-t-[4px]", index === months.length - 1 ? "bg-brand" : "bg-brand/25")}
+                className={cn(
+                  "flex-1 rounded-t-[4px]",
+                  index === months.length - 1 ? "bg-brand" : "bg-brand/25",
+                )}
               />
             ))}
           </div>

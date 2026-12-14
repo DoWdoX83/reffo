@@ -47,12 +47,17 @@ export default async function SolutionPage({ params }: Props) {
   return (
     <>
       <JsonLd data={[breadcrumbLd(crumbs), faqLd(solution.faqs)]} />
-      <PageHero crumbs={crumbs} eyebrow={solution.name} title={solution.title} description={solution.intro}>
+      <PageHero
+        crumbs={crumbs}
+        eyebrow={solution.name}
+        title={solution.title}
+        description={solution.intro}
+      >
         <SignUpButtons secondary={{ href: "/tarifs", label: "Voir les tarifs" }} />
       </PageHero>
 
       <Section className="pt-0 sm:pt-0">
-        <Container className="grid gap-6 lg:grid-cols-3">
+        <Container className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Card className="flex flex-col gap-4 p-6">
             <span className="bg-primary-soft text-primary-fg-soft flex size-11 items-center justify-center rounded-[0.8rem]">
               <Users className="size-5" aria-hidden="true" />
@@ -85,7 +90,7 @@ export default async function SolutionPage({ params }: Props) {
       </Section>
 
       <Section className="pt-0 sm:pt-0">
-        <Container className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <Container className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-2">
           {solution.sections.map((section) => (
             <article key={section.title} className="flex flex-col gap-3">
               <h2 className="text-fg text-2xl font-bold tracking-[-0.02em] text-balance">
@@ -111,7 +116,7 @@ export default async function SolutionPage({ params }: Props) {
             eyebrow="Fonctionnalités clés"
             title={`Ce que Reffo apporte au secteur : ${solution.name.toLowerCase()}`}
           />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {keyFeatures.map((feature) => (
               <FeatureCard key={feature.slug} feature={feature} />
             ))}
@@ -123,8 +128,12 @@ export default async function SolutionPage({ params }: Props) {
 
       <Section className="pt-0 sm:pt-0">
         <Container className="flex flex-col gap-10">
-          <SectionHeading align="left" eyebrow="Autres secteurs" title="Découvrir les autres secteurs" />
-          <div className="grid gap-6 md:grid-cols-3">
+          <SectionHeading
+            align="left"
+            eyebrow="Autres secteurs"
+            title="Découvrir les autres secteurs"
+          />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {others.map((other) => (
               <SolutionCard key={other.slug} solution={other} />
             ))}

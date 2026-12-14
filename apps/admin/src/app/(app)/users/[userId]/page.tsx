@@ -38,7 +38,7 @@ export default async function UserPage({ params }: PageProps<"/users/[userId]">)
         description={u.fullName ? u.email : undefined}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="flex flex-col gap-4 p-5">
           <CardHeader className="p-0">
             <CardTitle>{t("account")}</CardTitle>

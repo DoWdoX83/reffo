@@ -298,7 +298,7 @@ function Preview({ scale, currency }: { scale: SimulatedScale; currency: Currenc
         <p className="text-sm font-semibold">{t("title")}</p>
         <p className="text-fg-muted text-xs">{t("description")}</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label={t("deals")}>
           <Input value={deals} onChange={(e) => setDeals(e.target.value)} inputMode="numeric" />
         </Field>
@@ -498,7 +498,7 @@ export function RuleDialog({
                       placeholder="10"
                     />
                   </Field>
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <Field
                       label={t("form.min")}
                       optional
@@ -602,7 +602,7 @@ export function RuleDialog({
                               </Button>
                             )}
                           </div>
-                          <div className="grid gap-3 sm:grid-cols-3">
+                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                             {index === 0 ? (
                               <div className="flex flex-col gap-1.5">
                                 <p className="text-sm font-medium">
@@ -676,7 +676,7 @@ export function RuleDialog({
                           </div>
                           {tier.kind === "percentage" &&
                             (tier.showBounds ? (
-                              <div className="grid gap-3 sm:grid-cols-2">
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 <Field
                                   label={t("form.min")}
                                   optional

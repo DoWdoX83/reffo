@@ -41,7 +41,7 @@ export async function CommissionsDonut({
   return (
     <Card className="flex flex-col gap-6 p-5">
       <CardTitle>{t("title")}</CardTitle>
-      <div className="flex flex-col items-center gap-6 sm:flex-row lg:flex-col xl:flex-row">
+      <div className="flex flex-col items-center gap-6 sm:flex-row xl:flex-col 2xl:flex-row">
         <div className="relative size-44 shrink-0">
           <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden="true">
             <circle

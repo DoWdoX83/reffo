@@ -180,12 +180,15 @@ export function AppShell({
               className="bg-fg/40 animate-fade-in absolute inset-0"
               onClick={() => setMobileOpen(false)}
             />
-            <aside
-              className="bg-surface shadow-overlay relative h-full w-72"
-              onClickCapture={(e) => {
-                if ((e.target as HTMLElement).closest("a")) setMobileOpen(false);
-              }}
-            >
+            <div className="relative h-full w-72 max-w-[calc(100vw-3.5rem)]">
+              <aside
+                className="bg-surface shadow-overlay h-full overflow-y-auto overscroll-contain"
+                onClickCapture={(e) => {
+                  if ((e.target as HTMLElement).closest("a")) setMobileOpen(false);
+                }}
+              >
+                {sidebar}
+              </aside>
               <IconButton
                 label={t("collapse")}
                 className="bg-surface absolute top-5 -right-12"
@@ -193,13 +196,12 @@ export function AppShell({
               >
                 <X />
               </IconButton>
-              {sidebar}
-            </aside>
+            </div>
           </div>
         )}
 
         <div className="flex min-w-0 flex-1 flex-col overflow-y-auto print:overflow-visible">
-          <header className="bg-background/90 sticky top-0 z-30 flex h-16 items-center gap-2 px-4 backdrop-blur lg:px-8 print:hidden">
+          <header className="bg-background/90 sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 px-4 backdrop-blur lg:px-8 print:hidden">
             <IconButton
               label={t("openMenu")}
               className="lg:hidden"
@@ -211,9 +213,13 @@ export function AppShell({
 
             <div className="ml-auto flex items-center gap-2">
               {locked ? null : searchOpen ? (
-                <form role="search" action={`${base}/partners`} className="relative">
+                <form
+                  role="search"
+                  action={`${base}/partners`}
+                  className="max-sm:bg-background relative z-10 max-sm:absolute max-sm:inset-0 max-sm:flex max-sm:items-center max-sm:px-4"
+                >
                   <Search
-                    className="text-fg-subtle pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                    className="text-fg-subtle pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 max-sm:left-7"
                     aria-hidden="true"
                   />
                   <Input
@@ -222,7 +228,7 @@ export function AppShell({
                     autoFocus
                     placeholder={t("searchPlaceholder")}
                     aria-label={t("searchPlaceholder")}
-                    className="w-56 pl-9 sm:w-72"
+                    className="w-full pl-9 sm:w-72"
                     onBlur={(e) => {
                       if (!e.currentTarget.value) setSearchOpen(false);
                     }}

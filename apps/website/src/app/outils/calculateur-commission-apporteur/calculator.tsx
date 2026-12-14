@@ -57,7 +57,17 @@ function rateFor(n: number, tiers: { from: number; rate: number }[]) {
   return rate;
 }
 
-function Result({ label, value, detail, highlight }: { label: string; value: string; detail?: string; highlight?: boolean }) {
+function Result({
+  label,
+  value,
+  detail,
+  highlight,
+}: {
+  label: string;
+  value: string;
+  detail?: string;
+  highlight?: boolean;
+}) {
   return (
     <div
       className={cn(
@@ -70,7 +80,9 @@ function Result({ label, value, detail, highlight }: { label: string; value: str
         {value}
       </span>
       {detail && (
-        <span className={cn("text-xs", highlight ? "text-white/80" : "text-fg-muted")}>{detail}</span>
+        <span className={cn("text-xs", highlight ? "text-white/80" : "text-fg-muted")}>
+          {detail}
+        </span>
       )}
     </div>
   );
@@ -124,7 +136,11 @@ export function CommissionCalculator() {
 
   return (
     <Card className="flex flex-col gap-6 p-5 sm:p-8">
-      <div role="radiogroup" aria-label="Type de commission" className="bg-surface-muted rounded-control grid grid-cols-3 gap-1 p-1">
+      <div
+        role="radiogroup"
+        aria-label="Type de commission"
+        className="bg-surface-muted rounded-control grid grid-cols-3 gap-1 p-1"
+      >
         {MODES.map((option) => (
           <button
             key={option.value}
@@ -134,7 +150,9 @@ export function CommissionCalculator() {
             onClick={() => setMode(option.value)}
             className={cn(
               "rounded-[0.6rem] px-3 py-2 text-sm font-medium transition-colors",
-              mode === option.value ? "bg-surface text-fg shadow-card" : "text-fg-muted hover:text-fg",
+              mode === option.value
+                ? "bg-surface text-fg shadow-card"
+                : "text-fg-muted hover:text-fg",
             )}
           >
             {option.label}
@@ -143,8 +161,8 @@ export function CommissionCalculator() {
       </div>
 
       {mode === "percentage" && (
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Montant de l'affaire (HT)">
               <NumberInput value={amount} onChange={setAmount} suffix="€" />
             </Field>
@@ -180,8 +198,8 @@ export function CommissionCalculator() {
       )}
 
       {mode === "fixed" && (
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Montant par affaire signée">
               <NumberInput value={fixed} onChange={setFixed} suffix="€" />
             </Field>
@@ -197,9 +215,9 @@ export function CommissionCalculator() {
       )}
 
       {mode === "tiers" && (
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
           <div className="flex flex-col gap-5">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Affaires signées sur la période">
                 <NumberInput value={deals} onChange={setDeals} suffix="aff." />
               </Field>
@@ -208,14 +226,24 @@ export function CommissionCalculator() {
               </Field>
             </div>
             <fieldset className="flex flex-col gap-3">
-              <legend className="text-fg mb-3 text-sm font-medium">Paliers (selon le numéro de l&apos;affaire)</legend>
+              <legend className="text-fg mb-3 text-sm font-medium">
+                Paliers (selon le numéro de l&apos;affaire)
+              </legend>
               {tiers.map((tier, index) => (
                 <div key={index} className="flex items-end gap-3">
                   <Field label={`À partir de l'affaire n°`} className="flex-1">
-                    <NumberInput value={tier.from} onChange={(from) => updateTier(index, { from })} suffix="" />
+                    <NumberInput
+                      value={tier.from}
+                      onChange={(from) => updateTier(index, { from })}
+                      suffix=""
+                    />
                   </Field>
                   <Field label="Taux" className="flex-1">
-                    <NumberInput value={tier.rate} onChange={(value) => updateTier(index, { rate: value })} suffix="%" />
+                    <NumberInput
+                      value={tier.rate}
+                      onChange={(value) => updateTier(index, { rate: value })}
+                      suffix="%"
+                    />
                   </Field>
                   <Button
                     type="button"

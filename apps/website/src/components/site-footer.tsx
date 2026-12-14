@@ -42,7 +42,7 @@ const COLUMNS: Column[] = [
 export function SiteFooter() {
   return (
     <footer className="border-border bg-surface border-t">
-      <Container className="grid gap-10 py-14 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+      <Container className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
         <div className="flex flex-col gap-4">
           <Logo />
           <p className="text-fg-muted max-w-xs text-sm leading-relaxed">

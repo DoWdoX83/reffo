@@ -87,7 +87,7 @@ export default async function GuidePage({ params }: Props) {
         </Container>
       </div>
 
-      <Container className="grid gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <Container className="grid grid-cols-1 gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <article className="prose-reffo mx-auto w-full max-w-3xl lg:mx-0">
           <Body />
 
@@ -144,7 +144,7 @@ export default async function GuidePage({ params }: Props) {
       <Section className="bg-surface border-border border-y">
         <Container className="flex flex-col gap-10">
           <SectionHeading align="left" eyebrow="Pour aller plus loin" title="À lire aussi" />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {relatedGuides.map((g) => (
               <GuideCard key={g.slug} guide={g} />
             ))}

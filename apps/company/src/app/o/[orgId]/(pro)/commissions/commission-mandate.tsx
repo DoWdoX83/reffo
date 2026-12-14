@@ -50,7 +50,7 @@ export function CommissionMandateSection({
   return (
     <div className="rounded-control border-border flex flex-wrap items-center gap-3 border p-4 text-sm">
       <Landmark className="text-fg-muted size-4 shrink-0" aria-hidden="true" />
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <span className="flex min-w-40 flex-1 flex-col gap-0.5">
         <span className="font-medium">{t("account", { last4: mandate.bankLast4 ?? "····" })}</span>
         <span className="text-fg-muted text-xs">
           {t("signedOn", {

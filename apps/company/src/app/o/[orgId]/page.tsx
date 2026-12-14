@@ -103,7 +103,7 @@ export default async function OrganizationHome({ params }: PageProps<"/o/[orgId]
         />
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <KpiCard
           label={t("kpi.dealsInProgress")}
           icon={BriefcaseBusiness}
@@ -133,7 +133,7 @@ export default async function OrganizationHome({ params }: PageProps<"/o/[orgId]
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         {deals ? (
           <RecentDeals
             deals={deals.recent}

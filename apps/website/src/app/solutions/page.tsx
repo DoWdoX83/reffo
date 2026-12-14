@@ -45,10 +45,12 @@ export default function SolutionsPage() {
         title="Un réseau d'apporteurs adapté à votre métier"
         description="Chaque secteur a ses prescripteurs, ses montants et ses contraintes réglementaires. Découvrez comment Reffo s'adapte à l'apport d'affaires dans votre secteur."
       >
-        <SignUpButtons secondary={{ href: "/fonctionnalites", label: "Voir les fonctionnalités" }} />
+        <SignUpButtons
+          secondary={{ href: "/fonctionnalites", label: "Voir les fonctionnalités" }}
+        />
       </PageHero>
       <Section className="pt-0 sm:pt-0">
-        <Container className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Container className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {solutions.map((solution) => (
             <SolutionCard key={solution.slug} solution={solution} />
           ))}

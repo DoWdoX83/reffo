@@ -142,12 +142,15 @@ export function AppShell({
               className="bg-fg/40 animate-fade-in absolute inset-0"
               onClick={() => setMobileOpen(false)}
             />
-            <aside
-              className="bg-surface shadow-overlay relative h-full w-72"
-              onClickCapture={(e) => {
-                if ((e.target as HTMLElement).closest("a")) setMobileOpen(false);
-              }}
-            >
+            <div className="relative h-full w-72 max-w-[calc(100vw-3.5rem)]">
+              <aside
+                className="bg-surface shadow-overlay h-full overflow-y-auto overscroll-contain"
+                onClickCapture={(e) => {
+                  if ((e.target as HTMLElement).closest("a")) setMobileOpen(false);
+                }}
+              >
+                {sidebar}
+              </aside>
               <IconButton
                 label={t("collapse")}
                 className="bg-surface absolute top-5 -right-12"
@@ -155,13 +158,12 @@ export function AppShell({
               >
                 <X />
               </IconButton>
-              {sidebar}
-            </aside>
+            </div>
           </div>
         )}
 
         <div className="flex min-w-0 flex-1 flex-col overflow-y-auto print:overflow-visible">
-          <header className="bg-background/90 sticky top-0 z-30 flex h-16 items-center gap-2 px-4 backdrop-blur lg:px-8 print:hidden">
+          <header className="bg-background/90 sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 px-4 backdrop-blur lg:px-8 print:hidden">
             <IconButton
               label={
                 pendingInvitations > 0

@@ -43,7 +43,12 @@ export default async function FeaturePage({ params }: Props) {
   return (
     <>
       <JsonLd data={[breadcrumbLd(crumbs), faqLd(feature.faqs), softwareLd]} />
-      <PageHero crumbs={crumbs} eyebrow={feature.name} title={feature.title} description={feature.intro}>
+      <PageHero
+        crumbs={crumbs}
+        eyebrow={feature.name}
+        title={feature.title}
+        description={feature.intro}
+      >
         <SignUpButtons secondary={{ href: "/tarifs", label: "Voir les tarifs" }} />
       </PageHero>
 
@@ -58,7 +63,7 @@ export default async function FeaturePage({ params }: Props) {
       </Section>
 
       <Section className="pt-0 sm:pt-0">
-        <Container className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
+        <Container className="grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-2">
           {feature.sections.map((section) => (
             <article key={section.title} className="flex flex-col gap-4">
               <h2 className="text-fg text-2xl font-bold tracking-[-0.02em] text-balance">
@@ -71,13 +76,16 @@ export default async function FeaturePage({ params }: Props) {
         </Container>
       </Section>
 
-      <FaqSection faqs={feature.faqs} title={`Questions fréquentes : ${feature.name.toLowerCase()}`} />
+      <FaqSection
+        faqs={feature.faqs}
+        title={`Questions fréquentes : ${feature.name.toLowerCase()}`}
+      />
 
       {relatedGuides.length > 0 && (
         <Section className="pt-0 sm:pt-0">
           <Container className="flex flex-col gap-10">
             <SectionHeading align="left" eyebrow="Pour aller plus loin" title="Guides associés" />
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {relatedGuides.map((guide) => (
                 <GuideCard key={guide.slug} guide={guide} />
               ))}
@@ -88,8 +96,12 @@ export default async function FeaturePage({ params }: Props) {
 
       <Section className="pt-0 sm:pt-0">
         <Container className="flex flex-col gap-10">
-          <SectionHeading align="left" eyebrow="Découvrir aussi" title="Les autres fonctionnalités" />
-          <div className="grid gap-6 md:grid-cols-3">
+          <SectionHeading
+            align="left"
+            eyebrow="Découvrir aussi"
+            title="Les autres fonctionnalités"
+          />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {others.map((other) => (
               <FeatureCard key={other.slug} feature={other} />
             ))}

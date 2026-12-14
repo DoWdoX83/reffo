@@ -48,7 +48,7 @@ export default function GuidesPage() {
         description="Définition, contrat, commission, fiscalité, animation du réseau : des guides concrets pour les entreprises qui travaillent avec des apporteurs d'affaires."
       />
       <Section className="pt-0 sm:pt-0">
-        <Container className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Container className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {guides.map((guide) => (
             <GuideCard key={guide.slug} guide={guide} />
           ))}

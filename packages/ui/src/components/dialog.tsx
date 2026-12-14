@@ -43,7 +43,13 @@ export function DialogContent({
 
 export function DialogHeader({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div className={cn("flex shrink-0 flex-col gap-1.5 p-6 pr-12 pb-2", className)} {...props} />
+    <div
+      className={cn(
+        "flex shrink-0 flex-col gap-1.5 p-5 pr-12 pb-2 sm:p-6 sm:pr-12 sm:pb-2",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -67,14 +73,16 @@ export function DialogDescription({
 
 export function DialogBody({ className, ...props }: ComponentProps<"div">) {
   // Only the body scrolls: header and footer (actions) stay visible.
-  return <div className={cn("min-h-0 flex-1 overflow-y-auto px-6 py-3", className)} {...props} />;
+  return (
+    <div className={cn("min-h-0 flex-1 overflow-y-auto px-5 py-3 sm:px-6", className)} {...props} />
+  );
 }
 
 export function DialogFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "border-border flex shrink-0 flex-col-reverse gap-2 border-t px-6 py-4 sm:flex-row sm:justify-end",
+        "border-border flex shrink-0 flex-col-reverse gap-2 border-t px-5 py-4 sm:flex-row sm:justify-end sm:px-6",
         className,
       )}
       {...props}

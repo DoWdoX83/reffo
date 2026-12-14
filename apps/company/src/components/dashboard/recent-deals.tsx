@@ -29,12 +29,12 @@ export async function RecentDeals({
 
   return (
     <Card className="flex flex-col gap-4 p-5">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <CardTitle>{t("title")}</CardTitle>
         {!redacted && (
           <Link
             href={seeAllHref}
-            className="text-primary-fg-soft inline-flex items-center gap-1 text-sm font-medium hover:underline"
+            className="text-primary-fg-soft inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap hover:underline"
           >
             {t("seeAll")}
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -51,12 +51,12 @@ export async function RecentDeals({
         />
       ) : (
         <div className="-mx-5 max-h-96 min-h-0 flex-1 overflow-auto">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="w-full text-sm sm:min-w-[560px]">
             <thead className="bg-surface sticky top-0 z-10">
               <tr className="text-fg-muted border-border border-b text-left text-xs">
                 <th className="py-2 pr-3 pl-5 font-medium">{t("deal")}</th>
-                <th className="px-3 py-2 font-medium">{t("partner")}</th>
-                <th className="px-3 py-2 font-medium">{t("status")}</th>
+                <th className="px-3 py-2 font-medium max-sm:hidden max-sm:px-2">{t("partner")}</th>
+                <th className="px-3 py-2 font-medium max-sm:px-2">{t("status")}</th>
                 <th className="py-2 pr-5 pl-3 text-right font-medium">{t("commission")}</th>
               </tr>
             </thead>
@@ -74,10 +74,10 @@ export async function RecentDeals({
                 >
                   <td className="py-3 pr-3 pl-5">
                     <div className="flex items-center gap-3">
-                      <span className="rounded-control bg-surface-muted text-fg-muted flex size-8 shrink-0 items-center justify-center">
+                      <span className="rounded-control bg-surface-muted text-fg-muted flex size-8 shrink-0 items-center justify-center max-sm:hidden">
                         <BriefcaseBusiness className="size-4" aria-hidden="true" />
                       </span>
-                      <div className="min-w-0">
+                      <div className="max-w-28 min-w-0 sm:max-w-none">
                         {redacted ? (
                           <p className="truncate font-semibold">{deal.reference}</p>
                         ) : (
@@ -94,13 +94,13 @@ export async function RecentDeals({
                       </div>
                     </div>
                   </td>
-                  <td className="px-3 py-3">
+                  <td className="px-3 py-3 max-sm:hidden max-sm:px-2">
                     <div className="flex items-center gap-2">
                       <Avatar name={deal.partnerName} size="sm" />
                       <span className="truncate">{deal.partnerName}</span>
                     </div>
                   </td>
-                  <td className="px-3 py-3">
+                  <td className="px-3 py-3 max-sm:px-2">
                     <Badge tone={STAGE_TONES[deal.stageCategory]}>{deal.stageName}</Badge>
                   </td>
                   <td className="tabular py-3 pr-5 pl-3 text-right font-semibold">
