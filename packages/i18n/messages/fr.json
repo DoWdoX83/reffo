@@ -136,7 +136,7 @@
       "deals": "Affaires",
       "partners": "Partenaires",
       "messages": "Messages",
-      "commissions": "Commissions",
+      "commissions": "Règles commissions",
       "payments": "Paiements",
       "analytics": "Statistiques",
       "billing": "Abonnement",
@@ -790,7 +790,7 @@
     "joined": "Contrat signé. Bienvenue !"
   },
   "commissions": {
-    "title": "Commissions",
+    "title": "Règles commissions",
     "subtitle": "Vos barèmes de commission : choisissez-en un pour chaque apporteur lors de son invitation.",
     "add": "Nouvelle règle",
     "created": "Règle créée.",

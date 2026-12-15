@@ -15,7 +15,7 @@ import { ArchiveRuleButton } from "./archive-rule-button";
 import { PayoutModeCard } from "./payout-mode-card";
 import { EditRuleButton, RuleDialog } from "./rule-dialog";
 
-export const metadata: Metadata = { title: "Commissions" };
+export const metadata: Metadata = { title: "Règles commissions" };
 
 export default async function CommissionsPage({
   params,
