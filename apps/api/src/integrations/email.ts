@@ -1,44 +1,46 @@
 import "server-only";
+import nodemailer, { type Transporter } from "nodemailer";
 import { env } from "@/config/env";
+import { type EmailContent, renderEmailHtml, renderEmailText } from "@/emails/layout";
 import type { Logger } from "@/lib/logger";
+export type Email = { to: string; subject: string; content: EmailContent };
 
-export type Email = { to: string; subject: string; text: string; html: string };
+let transporter: Transporter | undefined;
 
-/** Sends a transactional e-mail through Resend. Returns false when it could not be sent. */
+function transport(): Transporter | undefined {
+  const { SMTP_HOST: host, SMTP_PORT: port, SMTP_USER: user, SMTP_PASSWORD: pass } = env();
+  if (!host || !user || !pass) return undefined;
+  return (transporter ??= nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  }));
+}
+
+/** Sends a transactional e-mail over SMTP. Returns false when it could not be sent. */
 export async function sendEmail(email: Email, log: Logger): Promise<boolean> {
-  const { RESEND_API_KEY: key, EMAIL_FROM: from } = env();
-  if (!key || !from) {
+  const smtp = transport();
+  const from = env().EMAIL_FROM;
+  if (!smtp || !from) {
     log.warn("email.not_configured");
     return false;
   }
+  const links = { website: env().NEXT_PUBLIC_WEBSITE_URL };
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [email.to],
-        subject: email.subject,
-        text: email.text,
-        html: email.html,
-      }),
-      signal: AbortSignal.timeout(10_000),
+    await smtp.sendMail({
+      from,
+      to: email.to,
+      subject: email.subject,
+      text: renderEmailText(email.content, links),
+      html: renderEmailHtml(email.content, links),
     });
-    if (!response.ok) {
-      log.warn("email.failed", { status: response.status });
-      return false;
-    }
     return true;
   } catch (error) {
     log.warn("email.failed", { cause: String((error as Error)?.message ?? error) });
     return false;
   }
-}
-
-export function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }

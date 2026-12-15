@@ -9,7 +9,9 @@ export const legal = {
   siren: "105 563 639",
   rcs: "105 563 639 R.C.S. Thonon-les-Bains",
   vat: "FR91105563639",
+  /** Full address: legal notice only (required by law), everywhere else the city. */
   address: "130 rue du 14 juin 1944, 01200 Éloise, France",
+  city: "Éloise (Ain, France)",
   email: "contact@reffo.fr",
   version: LEGAL_VERSION,
   updatedAt: new Date(`${LEGAL_VERSION}T12:00:00Z`).toLocaleDateString("fr-FR", {

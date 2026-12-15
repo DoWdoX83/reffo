@@ -22,7 +22,7 @@ export default function CompanyTermsPage() {
         Les présentes conditions générales de vente et d&apos;utilisation (les « CGV ») régissent
         l&apos;accès au logiciel Reffo par les entreprises. Reffo est une marque exploitée par{" "}
         {legal.company}, {legal.form} au capital de {legal.capital}, {legal.rcs}, dont le siège
-        social est situé {legal.address} (l&apos;« Éditeur »).
+        social est situé à {legal.city} (l&apos;« Éditeur »).
       </p>
 
       <h2>1. Champ d&apos;application et acceptation</h2>

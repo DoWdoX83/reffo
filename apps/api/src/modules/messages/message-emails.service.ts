@@ -1,7 +1,7 @@
 import "server-only";
 import { createServiceClient, type DbClient } from "@reffo/database";
 import { databaseConfig, env } from "@/config/env";
-import { type Email, escapeHtml, sendEmail } from "@/integrations/email";
+import { type Email, sendEmail } from "@/integrations/email";
 import type { Logger } from "@/lib/logger";
 
 /**
@@ -47,28 +47,23 @@ function digestEmail(digest: Digest): Email {
     : `${plural(total, "nouveau message", "nouveaux messages")} de vos apporteurs sur Reffo`;
   const intro = `Vous avez ${plural(total, "message non lu", "messages non lus")} dans l'espace ${digest.organizationName}.`;
 
-  const text = [
-    greeting,
-    "",
-    intro,
-    "",
-    ...digest.conversations.map(
-      (c) =>
-        `• ${c.partnerName} (${plural(c.unread, "message", "messages")}) — ${c.lastAuthor} : « ${excerpt(c.lastBody)} »`,
-    ),
-    "",
-    `Répondre : ${link}`,
-  ].join("\n");
-
-  const items = digest.conversations
-    .map(
-      (c) =>
-        `<tr><td style="padding:12px 0;border-top:1px solid #eee"><strong>${escapeHtml(c.partnerName)}</strong> <span style="color:#6b7280">· ${plural(c.unread, "message", "messages")}</span><br><span style="color:#374151">${escapeHtml(c.lastAuthor)} : « ${escapeHtml(excerpt(c.lastBody))} »</span></td></tr>`,
-    )
-    .join("");
-  const html = `<p>${escapeHtml(greeting)}</p><p>${escapeHtml(intro)}</p><table role="presentation" style="width:100%;border-collapse:collapse;margin:8px 0 20px">${items}</table><p><a href="${escapeHtml(link)}" style="display:inline-block;background:#FF3F5E;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">${single ? "Répondre" : "Voir mes messages"}</a></p><p style="color:#6b7280;font-size:13px">Vous recevez cet e-mail car vous êtes propriétaire de l'espace ${escapeHtml(digest.organizationName)}. Aucun autre rappel ne sera envoyé pour ces conversations tant que vous ne les aurez pas lues.</p>`;
-
-  return { to: digest.email, subject, text, html };
+  return {
+    to: digest.email,
+    subject,
+    content: {
+      preheader: single ? `${single.lastAuthor} : ${excerpt(single.lastBody)}` : intro,
+      title: single ? `${single.partnerName} vous a écrit` : "Vos apporteurs vous ont écrit",
+      paragraphs: [greeting, intro],
+      items: digest.conversations.map((c) => ({
+        title: c.partnerName,
+        meta: plural(c.unread, "message", "messages"),
+        body: `${c.lastAuthor} : « ${excerpt(c.lastBody)} »`,
+      })),
+      action: { label: single ? "Répondre" : "Voir mes messages", url: link },
+      note: "Aucun autre rappel ne sera envoyé pour ces conversations tant que vous ne les aurez pas lues.",
+      reason: `Vous recevez cet e-mail car vous êtes propriétaire de l'espace ${digest.organizationName} sur Reffo.`,
+    },
+  };
 }
 
 export const messageEmailsService = {

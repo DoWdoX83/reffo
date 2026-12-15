@@ -25,7 +25,7 @@ export default function PartnerTermsPage() {
         Les présentes conditions générales d&apos;utilisation (les « CGU ») régissent
         l&apos;utilisation de l&apos;espace apporteur de Reffo. Reffo est une marque exploitée par{" "}
         {legal.company}, {legal.form} au capital de {legal.capital}, {legal.rcs}, dont le siège
-        social est situé {legal.address} (l&apos;« Éditeur »).
+        social est situé à {legal.city} (l&apos;« Éditeur »).
       </p>
 
       <h2>1. Acceptation</h2>

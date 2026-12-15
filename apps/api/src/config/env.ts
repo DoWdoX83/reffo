@@ -30,8 +30,11 @@ const schema = z.object({
   STRIPE_WEBHOOK_SECRET: blankAsUndefined(z.string().startsWith("whsec_")),
   // Optional: Connect endpoint (events of partners' connected accounts).
   STRIPE_CONNECT_WEBHOOK_SECRET: blankAsUndefined(z.string().startsWith("whsec_")),
-  // Optional: transactional e-mails (signing codes). Locally, codes are returned instead.
-  RESEND_API_KEY: blankAsUndefined(z.string().startsWith("re_")),
+  // Optional: transactional e-mails over SMTP (OVH mailbox). Locally, codes are returned instead.
+  SMTP_HOST: blankAsUndefined(z.string().min(3)),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  SMTP_USER: blankAsUndefined(z.string().min(3)),
+  SMTP_PASSWORD: blankAsUndefined(z.string().min(1)),
   EMAIL_FROM: blankAsUndefined(z.string().min(3)),
   // Optional: AES-256 key (base64, 32 bytes) encrypting CRM bearer tokens. CRM tokens can't be
   // saved until it is set. Rotating it invalidates the stored tokens.

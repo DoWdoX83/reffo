@@ -5,7 +5,7 @@ import { createServiceClient, type DbClient } from "@reffo/database";
 import type { SignatureChallenge, SignerRole } from "@reffo/types";
 import { databaseConfig, env } from "@/config/env";
 import { AppError } from "@/errors/app-error";
-import { escapeHtml, sendEmail } from "@/integrations/email";
+import { sendEmail } from "@/integrations/email";
 import type { AuthedContext } from "@/lib/http/route";
 
 const CODE_TTL_MS = 10 * 60_000;
@@ -60,8 +60,15 @@ export async function issueChallenge(
     {
       to: email,
       subject: `Votre code de signature — ${contract.reference}`,
-      text: `Votre code pour signer le contrat ${contract.reference} sur Reffo : ${code}\n\nIl est valable 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.`,
-      html: `<p>Votre code pour signer le contrat <strong>${escapeHtml(contract.reference)}</strong> sur Reffo :</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>Il est valable 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>`,
+      content: {
+        preheader: `Code valable 10 minutes pour signer le contrat ${contract.reference}.`,
+        title: "Votre code de signature",
+        paragraphs: [`Saisissez ce code sur Reffo pour signer le contrat ${contract.reference}.`],
+        code,
+        note: "Ce code est valable 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : personne ne pourra signer sans ce code.",
+        reason:
+          "Vous recevez cet e-mail car une signature de contrat a été demandée depuis votre compte Reffo.",
+      },
     },
     ctx.log,
   );

@@ -23,3 +23,6 @@ Les domaines ne sont jamais écrits dans le code : ils viennent uniquement des v
 - Rappels de messages non lus : dans l'éditeur SQL Supabase, créer les deux secrets lus par la tâche `pg_cron` `reffo-message-emails` (sans eux, elle ne fait rien) :
   `select vault.create_secret('https://<domaine de l’API>', 'reffo_api_url');`
   `select vault.create_secret('<valeur de CRON_SECRET>', 'reffo_cron_secret');`
+- E-mails d'authentification Supabase (Authentication → Emails) :
+  - SMTP Settings : hôte `ssl0.ovh.net`, port `465`, utilisateur `contact@reffo.fr`, mot de passe de la boîte, expéditeur `contact@reffo.fr` nommé `Reffo`.
+  - Templates : coller chaque fichier de `supabase/templates` avec son objet (affiché par `node apps/api/scripts/build-auth-emails.ts`, qui régénère les fichiers après une modification de `apps/api/src/emails/layout.ts`).

@@ -25,7 +25,7 @@ export default function PrivacyPage() {
 
       <h2>Responsable du traitement</h2>
       <p>
-        {legal.company}, {legal.form}, {legal.rcs}, dont le siège social est situé {legal.address}.
+        {legal.company}, {legal.form}, {legal.rcs}, dont le siège social est situé à {legal.city}.
         Pour toute question relative à vos données : {mail}.
       </p>
       <p>Deux situations sont à distinguer :</p>

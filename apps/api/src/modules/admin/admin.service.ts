@@ -20,7 +20,7 @@ import type {
 import { uuidSchema } from "@reffo/validation";
 import { databaseConfig, env } from "@/config/env";
 import { AppError } from "@/errors/app-error";
-import { escapeHtml, sendEmail } from "@/integrations/email";
+import { type Email, sendEmail } from "@/integrations/email";
 import type { AuthedContext } from "@/lib/http/route";
 
 /**
@@ -87,13 +87,23 @@ async function passwordLink(email: string) {
   return { userId: result.data.user.id, created, link: url.toString() };
 }
 
-function invitationEmail(to: string, link: string) {
-  const href = escapeHtml(link);
+function invitationEmail(to: string, link: string): Email {
   return {
     to,
     subject: "Votre accès à Reffo",
-    text: `Bonjour,\n\nL'équipe Reffo vous a ouvert un accès pour gérer vos apporteurs d'affaires. Choisissez votre mot de passe pour commencer :\n\n${link}\n\nCe lien est à usage unique et expire rapidement. S'il ne fonctionne plus, cliquez sur « Mot de passe oublié » sur la page de connexion.`,
-    html: `<p>Bonjour,</p><p>L'équipe Reffo vous a ouvert un accès pour gérer vos apporteurs d'affaires. Choisissez votre mot de passe pour commencer :</p><p><a href="${href}" style="display:inline-block;background:#FF3F5E;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">Choisir mon mot de passe</a></p><p style="color:#6b7280;font-size:13px">Ce lien est à usage unique et expire rapidement. S'il ne fonctionne plus, cliquez sur « Mot de passe oublié » sur la page de connexion.</p>`,
+    content: {
+      preheader: "Choisissez votre mot de passe pour accéder à votre espace Reffo.",
+      title: "Bienvenue sur Reffo",
+      paragraphs: [
+        "Bonjour,",
+        "L'équipe Reffo vous a ouvert un accès pour gérer vos apporteurs d'affaires : suivi des affaires transmises, commissions et paiements, au même endroit.",
+        "Choisissez votre mot de passe pour commencer.",
+      ],
+      action: { label: "Choisir mon mot de passe", url: link },
+      note: "Ce lien est à usage unique et expire rapidement. S'il ne fonctionne plus, cliquez sur « Mot de passe oublié » sur la page de connexion.",
+      reason:
+        "Vous recevez cet e-mail car l'équipe Reffo vous a invité à créer un espace entreprise.",
+    },
   };
 }
 
