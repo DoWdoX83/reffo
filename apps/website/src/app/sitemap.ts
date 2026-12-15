@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { features } from "@/content/features";
 import { guides } from "@/content/guides";
 import { solutions } from "@/content/solutions";
+import { LEGAL_PATHS, legal } from "@/lib/legal";
 import { absoluteUrl, CONTENT_UPDATED_AT } from "@/lib/site";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -24,7 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/guides", 0.8, "weekly"),
     ...guides.map((g) => entry(`/guides/${g.slug}`, 0.7, "monthly", g.updatedAt)),
     entry("/outils/calculateur-commission-apporteur", 0.8),
-    entry("/mentions-legales", 0.2, "yearly"),
-    entry("/confidentialite", 0.2, "yearly"),
+    ...Object.values(LEGAL_PATHS).map((path) => entry(path, 0.2, "yearly", legal.version)),
   ];
 }

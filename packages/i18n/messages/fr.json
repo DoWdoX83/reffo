@@ -56,7 +56,7 @@
       "email": "Adresse e-mail professionnelle",
       "password": "Mot de passe",
       "passwordHint": "10 caractères minimum, avec une majuscule, une minuscule et un chiffre.",
-      "acceptTerms": "J'accepte les <terms>conditions d'utilisation</terms> et la <privacy>politique de confidentialité</privacy>.",
+      "acceptTerms": "J'accepte les <terms>conditions générales</terms> et la <privacy>politique de confidentialité</privacy>.",
       "submit": "Créer mon compte",
       "hasAccount": "Déjà un compte ?",
       "signIn": "Se connecter"

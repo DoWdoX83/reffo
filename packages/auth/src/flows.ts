@@ -1,4 +1,5 @@
 import "server-only";
+import { LEGAL_PATHS, LEGAL_VERSION } from "@reffo/utils";
 import type { AuthError } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { appOrigin, type AuthApp } from "./config";
@@ -52,7 +53,7 @@ export async function signInWithPassword(
 
 /**
  * Creates an account. `full_name` is display data only; no privilege is ever derived
- * from user metadata. The response never reveals whether the e-mail already exists
+ * from user metadata. The accepted terms (document, version, date) are kept as consent evidence. The response never reveals whether the e-mail already exists
  * when confirmation is enabled (Supabase returns an obfuscated user).
  */
 export async function signUp(
@@ -64,7 +65,12 @@ export async function signUp(
     email: input.email,
     password: input.password,
     options: {
-      data: { full_name: input.fullName },
+      data: {
+        full_name: input.fullName,
+        terms_document: app === "partner" ? LEGAL_PATHS.partnerTerms : LEGAL_PATHS.companyTerms,
+        terms_version: LEGAL_VERSION,
+        terms_accepted_at: new Date().toISOString(),
+      },
       emailRedirectTo: callbackUrl(app, input.next ?? "/"),
     },
   });

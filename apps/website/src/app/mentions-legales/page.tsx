@@ -1,58 +1,72 @@
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/blocks";
-import { JsonLd } from "@/components/json-ld";
-import { Container } from "@/components/layout";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { LegalPage } from "@/components/legal-page";
+import { LEGAL_PATHS, legal } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const PATH = "/mentions-legales";
-const crumbs = [{ name: "Mentions légales", path: PATH }];
+const PATH = LEGAL_PATHS.legalNotice;
 
 export const metadata = pageMetadata({
   title: "Mentions légales",
-  description: "Mentions légales du site Reffo : éditeur, directeur de la publication, hébergement.",
+  description:
+    "Mentions légales du site Reffo : éditeur, directeur de la publication, hébergement.",
   path: PATH,
 });
 
 export default function LegalNoticePage() {
   return (
-    <Container className="flex max-w-3xl flex-col gap-8 py-12 sm:py-16">
-      <JsonLd data={breadcrumbLd(crumbs)} />
-      <Breadcrumbs crumbs={crumbs} />
-      <article className="prose-reffo">
-        <h1 className="text-4xl font-bold tracking-[-0.03em]">Mentions légales</h1>
+    <LegalPage path={PATH} title="Mentions légales">
+      <h2>Éditeur du site</h2>
+      <p>
+        Le site {site.url.replace(/^https?:\/\//, "")} et les applications Reffo sont édités par{" "}
+        <strong>{legal.company}</strong>, {legal.form} au capital de {legal.capital}, immatriculée
+        sous le numéro {legal.rcs}, dont le siège social est situé {legal.address}.
+      </p>
+      <p>
+        Numéro de TVA intracommunautaire : {legal.vat}
+        <br />
+        Contact : <a href={`mailto:${legal.email}`}>{legal.email}</a>
+      </p>
+      <p>Reffo est une marque exploitée par {legal.company}.</p>
 
-        <h2>Éditeur du site</h2>
-        <p>
-          Le site {site.url.replace(/^https?:\/\//, "")} est édité par [à compléter : dénomination
-          sociale], [forme juridique] au capital de [montant] €, immatriculée au RCS de [ville] sous
-          le numéro [SIREN], dont le siège social est situé [adresse].
-        </p>
-        <p>
-          Numéro de TVA intracommunautaire : [à compléter].
-          <br />
-          Contact : [adresse e-mail de contact].
-        </p>
+      <h2>Directeur de la publication</h2>
+      <p>Le président de {legal.company}.</p>
 
-        <h2>Directeur de la publication</h2>
-        <p>[à compléter : nom du directeur de la publication].</p>
+      <h2>Hébergement</h2>
+      <p>
+        Le site et les applications sont hébergés par {legal.host.name}, {legal.host.address} (
+        <a href={legal.host.url} rel="noreferrer">
+          {legal.host.url.replace(/^https?:\/\//, "")}
+        </a>
+        ).
+      </p>
+      <p>
+        Les données de la plateforme sont stockées dans l&apos;Union européenne (Irlande) par
+        Supabase Inc.
+      </p>
 
-        <h2>Hébergement</h2>
-        <p>[à compléter : nom, adresse et téléphone de l&apos;hébergeur du site].</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        L&apos;ensemble des contenus de ce site (textes, visuels, logo, marque Reffo, logiciel) est
+        protégé par le droit de la propriété intellectuelle et appartient à {legal.company}. Toute
+        reproduction ou représentation, totale ou partielle, sans autorisation préalable écrite est
+        interdite.
+      </p>
 
-        <h2>Propriété intellectuelle</h2>
-        <p>
-          L&apos;ensemble des contenus de ce site (textes, visuels, logo, marque Reffo) est protégé
-          par le droit de la propriété intellectuelle. Toute reproduction sans autorisation préalable
-          est interdite.
-        </p>
+      <h2>Conditions d&apos;utilisation</h2>
+      <p>
+        L&apos;utilisation de la plateforme est régie par les{" "}
+        <Link href={LEGAL_PATHS.companyTerms}>conditions générales de vente</Link> pour les
+        entreprises et par les{" "}
+        <Link href={LEGAL_PATHS.partnerTerms}>conditions générales d&apos;utilisation</Link> pour
+        les apporteurs d&apos;affaires.
+      </p>
 
-        <h2>Données personnelles</h2>
-        <p>
-          Pour en savoir plus sur le traitement de vos données, consultez notre{" "}
-          <Link href="/confidentialite">politique de confidentialité</Link>.
-        </p>
-      </article>
-    </Container>
+      <h2>Données personnelles</h2>
+      <p>
+        Pour en savoir plus sur le traitement de vos données et sur les cookies, consultez notre{" "}
+        <Link href={LEGAL_PATHS.privacy}>politique de confidentialité</Link>.
+      </p>
+    </LegalPage>
   );
 }

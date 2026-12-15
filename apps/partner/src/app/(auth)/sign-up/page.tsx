@@ -1,5 +1,6 @@
 import { AuthHeading, AuthShell, SignUpForm } from "@reffo/auth/ui";
 import { safeNextPath } from "@reffo/auth/redirect";
+import { LEGAL_PATHS } from "@reffo/utils";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { signUpAction } from "../actions";
@@ -18,8 +19,8 @@ export default async function SignUpPage({ searchParams }: PageProps<"/sign-up">
         action={signUpAction.bind(null, next)}
         signInHref={`/sign-in?next=${encodeURIComponent(next)}`}
         signedInHref={next}
-        termsHref={`${website}/legal/terms`}
-        privacyHref={`${website}/legal/privacy`}
+        termsHref={`${website}${LEGAL_PATHS.partnerTerms}`}
+        privacyHref={`${website}${LEGAL_PATHS.privacy}`}
       />
     </AuthShell>
   );

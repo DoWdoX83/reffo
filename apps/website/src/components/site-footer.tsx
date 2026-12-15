@@ -3,6 +3,7 @@ import Link from "next/link";
 import { features } from "@/content/features";
 import { guides } from "@/content/guides";
 import { solutions } from "@/content/solutions";
+import { LEGAL_PATHS, legal } from "@/lib/legal";
 import { links, site } from "@/lib/site";
 import { Container } from "./layout";
 
@@ -33,10 +34,16 @@ const COLUMNS: Column[] = [
       { href: links.signIn, label: "Espace entreprise", external: true },
       { href: links.partnerSignIn, label: "Espace apporteur", external: true },
       { href: links.signUp, label: "Créer un compte", external: true },
-      { href: "/mentions-legales", label: "Mentions légales" },
-      { href: "/confidentialite", label: "Confidentialité" },
     ],
   },
+];
+
+const LEGAL_LINKS = [
+  { href: LEGAL_PATHS.legalNotice, label: "Mentions légales" },
+  { href: LEGAL_PATHS.companyTerms, label: "CGV" },
+  { href: LEGAL_PATHS.partnerTerms, label: "CGU apporteurs" },
+  { href: LEGAL_PATHS.privacy, label: "Confidentialité et cookies" },
+  { href: LEGAL_PATHS.dataProcessing, label: "Accord de traitement des données" },
 ];
 
 export function SiteFooter() {
@@ -70,9 +77,21 @@ export function SiteFooter() {
           </nav>
         ))}
       </Container>
-      <Container className="border-border text-fg-muted flex flex-col gap-2 border-t py-6 text-xs sm:flex-row sm:justify-between">
-        <p>© {new Date().getFullYear()} Reffo. Tous droits réservés.</p>
-        <p>Logiciel français de gestion des apporteurs d&apos;affaires.</p>
+      <Container className="border-border text-fg-muted flex flex-col gap-3 border-t py-6 text-xs lg:flex-row lg:items-center lg:justify-between">
+        <p>
+          © {new Date().getFullYear()} Reffo, une marque de {legal.company}. Tous droits réservés.
+        </p>
+        <nav aria-label="Informations légales">
+          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+            {LEGAL_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-fg">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
     </footer>
   );
