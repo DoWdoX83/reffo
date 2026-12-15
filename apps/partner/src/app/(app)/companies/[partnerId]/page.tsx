@@ -1,5 +1,5 @@
 import { Avatar, Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@reffo/ui";
-import { ArrowLeft, FileText, Send } from "lucide-react";
+import { ArrowLeft, FileText, MessagesSquare, Send } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -47,6 +47,12 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[par
           </h1>
           <p className="text-fg-muted text-sm">{t("deals", { count: dealCount })}</p>
         </div>
+        <Button variant="secondary" asChild>
+          <Link href={`/messages/${partnerId}`}>
+            <MessagesSquare aria-hidden="true" />
+            {t("message")}
+          </Link>
+        </Button>
         <Button asChild>
           <Link href={`/deals/new?company=${partnerId}`}>
             <Send aria-hidden="true" />

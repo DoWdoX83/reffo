@@ -1,5 +1,6 @@
 "use client";
 
+import { UnreadMessagesBadge } from "@reffo/auth/messages";
 import {
   Avatar,
   DropdownMenu,
@@ -12,7 +13,17 @@ import {
   Logo,
   cn,
 } from "@reffo/ui";
-import { BriefcaseBusiness, Building2, Home, LogOut, Menu, Send, Wallet, X } from "lucide-react";
+import {
+  BriefcaseBusiness,
+  Building2,
+  Home,
+  LogOut,
+  Menu,
+  MessagesSquare,
+  Send,
+  Wallet,
+  X,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,6 +38,7 @@ type NavItem = {
   exact?: boolean;
   /** Accessible label of the red notification dot, when shown. */
   alert?: string;
+  badge?: ReactNode;
 };
 
 function AlertDot({ className }: { className?: string }) {
@@ -68,6 +80,12 @@ export function AppShell({
       alert:
         pendingInvitations > 0 ? t("pendingInvitations", { count: pendingInvitations }) : undefined,
     },
+    {
+      href: "/messages",
+      label: t("nav.messages"),
+      icon: MessagesSquare,
+      badge: <UnreadMessagesBadge />,
+    },
     { href: "/payments", label: t("nav.payments"), icon: Wallet },
   ];
 
@@ -93,6 +111,7 @@ export function AppShell({
           aria-hidden="true"
         />
         {item.label}
+        {item.badge}
         {item.alert && (
           <>
             <AlertDot className="ml-auto" />

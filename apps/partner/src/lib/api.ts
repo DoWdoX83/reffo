@@ -9,6 +9,8 @@ import type {
   DealCommission,
   InvitationPreview,
   Me,
+  MessagesPage,
+  PartnerConversation,
   PartnerDeal,
   PartnerDealDetail,
   PartnerContract,
@@ -98,3 +100,13 @@ export const getCommissionStatement = cache((statementId: string) =>
 );
 
 export const getBankAccount = cache(() => read<PartnerBankAccount | null>("partner/bank-account"));
+
+export const listConversations = cache(() => read<PartnerConversation[]>("partner/conversations"));
+
+/** Relationship ids with unread messages, to seed the navigation badge. */
+export const listUnreadConversations = cache(() => read<string[]>("partner/conversations/unread"));
+
+/** Latest page of a conversation; also marks it as read. */
+export const getMessages = cache((partnerId: string) =>
+  read<MessagesPage>(`partner/relationships/${encodeURIComponent(partnerId)}/messages`),
+);

@@ -2,9 +2,10 @@ import { fetchNotifications } from "@reffo/auth/notifications/server";
 import { AppShell } from "@/components/app-shell";
 import { EntitlementBanner } from "@/components/entitlement-banner";
 import { FreeTierBanner } from "@/components/free-tier-banner";
+import { CompanyMessagesProvider } from "@/components/messages-provider";
 import { CompanyNotificationBell } from "@/components/notifications";
 import { UpgradeBanner } from "@/components/upgrade-banner";
-import { getMe, getOrganization, hasFullAccess } from "@/lib/api";
+import { getMe, getOrganization, hasFullAccess, listUnreadConversations } from "@/lib/api";
 
 export default async function OrganizationLayout({ children, params }: LayoutProps<"/o/[orgId]">) {
   const { orgId } = await params;
@@ -14,17 +15,22 @@ export default async function OrganizationLayout({ children, params }: LayoutPro
     fetchNotifications("company").catch(() => null),
   ]);
   const locked = !hasFullAccess(organization);
+  const access = organization.entitlements.access;
+  const canMessage = organization.permissions.includes("messages.access") && access !== "suspended";
+  const unread = canMessage ? await listUnreadConversations(orgId).catch(() => []) : [];
 
-  return (
+  const shell = (
     <AppShell
       organization={{ id: organization.id, name: organization.name }}
       organizations={me.organizations}
       user={{ name: me.fullName, email: me.email }}
       locked={locked}
+      settleOpen={access === "read_only"}
+      canMessage={canMessage}
       canManageIntegrations={organization.permissions.includes("settings.manage")}
       notifications={<CompanyNotificationBell organizationId={orgId} initial={notifications} />}
       banner={
-        organization.entitlements.access === "suspended" ? (
+        access === "suspended" ? (
           <EntitlementBanner entitlements={organization.entitlements} />
         ) : locked ? (
           <UpgradeBanner organizationId={orgId} />
@@ -39,5 +45,13 @@ export default async function OrganizationLayout({ children, params }: LayoutPro
     >
       {children}
     </AppShell>
+  );
+
+  return canMessage ? (
+    <CompanyMessagesProvider organizationId={orgId} userId={me.id} initialUnread={unread}>
+      {shell}
+    </CompanyMessagesProvider>
+  ) : (
+    shell
   );
 }

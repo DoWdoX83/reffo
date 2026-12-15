@@ -16,11 +16,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  NOTIFICATION_CLICKED_EVENT,
-  NotificationItem,
-  notificationHref,
-} from "./item";
+import { NOTIFICATION_CLICKED_EVENT, NotificationItem, notificationHref } from "./item";
 import type { NotificationActions, NotificationsApp, NotificationsPage } from "./types";
 
 const MENU_SIZE = 5;
@@ -76,7 +72,9 @@ export function NotificationBell({
     setItems((current) => {
       const target = current.find((n) => n.id === id);
       if (target && target.clickedAt === null) {
-        return current.map((n) => (n.id === id ? { ...n, clickedAt: new Date().toISOString() } : n));
+        return current.map((n) =>
+          n.id === id ? { ...n, clickedAt: new Date().toISOString() } : n,
+        );
       }
       return current;
     });
@@ -145,6 +143,8 @@ export function NotificationBell({
               ),
             );
             setUnclicked((count) => count + 1);
+            // Messages have their own live toast (MessagesProvider).
+            if (notification.type.endsWith(".message_received")) return;
             const href = notificationHref(app, notification);
             const { t, router } = uiRef.current;
             toast(t(`types.${notification.type.replace(".", "_")}.title`), {
@@ -171,7 +171,11 @@ export function NotificationBell({
           },
           () => void refresh(),
         )
-        .subscribe();
+        // Catches up on changes made while the page was rendering (e.g. a conversation
+        // marked read by the server before this channel existed).
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") void refresh();
+        });
 
       cleanup = () => {
         void supabase.removeChannel(channel);

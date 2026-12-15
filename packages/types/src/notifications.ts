@@ -6,9 +6,11 @@ export const NOTIFICATION_TYPES = [
   "company.deal_submitted",
   "company.collection_succeeded",
   "company.collection_failed",
+  "company.message_received",
   "partner.deal_signed",
   "partner.commission_payable",
   "partner.payment_received",
+  "partner.message_received",
 ] as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
@@ -28,6 +30,10 @@ export type NotificationData = {
   periodMonth?: string;
   number?: string;
   method?: string;
+  partnerId?: string;
+  messageId?: string;
+  authorName?: string;
+  preview?: string;
 };
 
 export type AppNotification = {

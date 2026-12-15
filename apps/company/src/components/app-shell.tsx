@@ -1,5 +1,6 @@
 "use client";
 
+import { UnreadMessagesBadge } from "@reffo/auth/messages";
 import type { OrganizationSummary } from "@reffo/types";
 import {
   Avatar,
@@ -24,6 +25,7 @@ import {
   Home,
   LogOut,
   Menu,
+  MessagesSquare,
   Plug,
   Plus,
   Receipt,
@@ -38,13 +40,23 @@ import { usePathname } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { signOutAction } from "@/app/(auth)/actions";
 
-type NavItem = { href: string; label: string; icon: typeof Home; exact?: boolean };
+type NavItem = {
+  href: string;
+  label: string;
+  icon: typeof Home;
+  exact?: boolean;
+  /** Still reachable in read-only, to settle pending commissions and talk to partners. */
+  settle?: boolean;
+  badge?: ReactNode;
+};
 
 export function AppShell({
   organization,
   organizations,
   user,
   locked,
+  settleOpen = false,
+  canMessage = false,
   canManageIntegrations = false,
   banner,
   notifications,
@@ -55,6 +67,10 @@ export function AppShell({
   canManageIntegrations?: boolean;
   /** No active subscription: only the home page is reachable. */
   locked: boolean;
+  /** Read-only organization: payments and messages stay reachable. */
+  settleOpen?: boolean;
+  /** Shows the messaging page (messages.access). */
+  canMessage?: boolean;
   organizations: OrganizationSummary[];
   user: { name: string | null; email: string };
   banner?: ReactNode;
@@ -73,8 +89,19 @@ export function AppShell({
     { href: base, label: t("nav.home"), icon: Home, exact: true },
     { href: `${base}/deals`, label: t("nav.deals"), icon: BriefcaseBusiness },
     { href: `${base}/partners`, label: t("nav.partners"), icon: Users },
+    ...(canMessage
+      ? [
+          {
+            href: `${base}/messages`,
+            label: t("nav.messages"),
+            icon: MessagesSquare,
+            settle: true,
+            badge: <UnreadMessagesBadge />,
+          },
+        ]
+      : []),
     { href: `${base}/commissions`, label: t("nav.commissions"), icon: Coins },
-    { href: `${base}/payments`, label: t("nav.payments"), icon: CreditCard },
+    { href: `${base}/payments`, label: t("nav.payments"), icon: CreditCard, settle: true },
     { href: `${base}/analytics`, label: t("nav.analytics"), icon: ChartColumn },
   ];
   const settings: NavItem = {
@@ -94,7 +121,7 @@ export function AppShell({
       : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
   const navLink = (item: NavItem) => {
-    if (locked && !item.exact) {
+    if (locked && !item.exact && !(settleOpen && item.settle)) {
       return (
         <span
           key={item.href}
@@ -126,6 +153,7 @@ export function AppShell({
           aria-hidden="true"
         />
         {item.label}
+        {item.badge}
       </Link>
     );
   };

@@ -7,3 +7,4 @@ export * from "./commissions";
 export * from "./admin";
 export * from "./notifications";
 export * from "./integrations";
+export * from "./messages";

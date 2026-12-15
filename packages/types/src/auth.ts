@@ -41,7 +41,8 @@ export type Permission =
   | "payments.reverse"
   | "analytics.read"
   | "exports.read"
-  | "audit.read";
+  | "audit.read"
+  | "messages.access";
 
 export const MEMBER_ROLES = ["owner", "admin", "manager", "finance"] as const;
 export type MemberRole = (typeof MEMBER_ROLES)[number];

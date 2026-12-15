@@ -13,6 +13,7 @@ import type {
   CommissionRule,
   CommissionStatement,
   CommissionStatementSummary,
+  CompanyConversation,
   CompanyDeal,
   CompanyDealDetail,
   CrmDelivery,
@@ -21,6 +22,7 @@ import type {
   PartnerContract,
   PipelineStage,
   Me,
+  MessagesPage,
   OrganizationAnalytics,
   OrganizationDashboard,
   OrganizationDetail,
@@ -61,6 +63,16 @@ export const getOrganization = cache((organizationId: string) =>
 /** False when the organization has no active subscription: the app shows a locked preview. */
 export function hasFullAccess(organization: OrganizationDetail) {
   return organization.entitlements.access === "full";
+}
+
+/**
+ * Pages needed to wind down a relationship (pending commissions, messages) stay reachable
+ * in read-only; only suspended organizations are sent back home.
+ */
+export async function requireSettleAccess(organizationId: string) {
+  const organization = await getOrganization(organizationId);
+  if (organization.entitlements.access === "suspended") redirect(`/o/${organizationId}`);
+  return organization;
 }
 
 /** Sends organizations without an active subscription back to the locked home page. */
@@ -178,6 +190,20 @@ export async function syncCommissionMandate(organizationId: string, sessionId: s
 export const getCommissionFeeSchedule = cache((organizationId: string) =>
   read<CommissionFeeSchedule>(
     `organizations/${encodeURIComponent(organizationId)}/commission-fee-schedule`,
+  ),
+);
+
+export const listConversations = cache((organizationId: string) =>
+  read<CompanyConversation[]>(`organizations/${encodeURIComponent(organizationId)}/conversations`),
+);
+
+export const listUnreadConversations = cache((organizationId: string) =>
+  read<string[]>(`organizations/${encodeURIComponent(organizationId)}/conversations/unread`),
+);
+
+export const getMessages = cache((organizationId: string, partnerId: string) =>
+  read<MessagesPage>(
+    `organizations/${encodeURIComponent(organizationId)}/partners/${encodeURIComponent(partnerId)}/messages`,
   ),
 );
 

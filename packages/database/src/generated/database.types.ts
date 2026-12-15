@@ -1841,6 +1841,76 @@ export type Database = {
           }
         ]
       }
+      partner_message_reads: {
+        Row: {
+          partner_id: string
+          user_id: string
+          side: Database["public"]["Enums"]["message_side"]
+          last_read_at: string
+        }
+        Insert: {
+          partner_id: string
+          user_id: string
+          side: Database["public"]["Enums"]["message_side"]
+          last_read_at?: string
+        }
+        Update: {
+          partner_id?: string
+          user_id?: string
+          side?: Database["public"]["Enums"]["message_side"]
+          last_read_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_message_reads_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      partner_messages: {
+        Row: {
+          id: string
+          organization_id: string
+          partner_id: string
+          author_id: string | null
+          author_side: Database["public"]["Enums"]["message_side"]
+          author_name: string
+          body: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          organization_id: string
+          partner_id: string
+          author_id?: string | null
+          author_side: Database["public"]["Enums"]["message_side"]
+          author_name: string
+          body: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          partner_id?: string
+          author_id?: string | null
+          author_side?: Database["public"]["Enums"]["message_side"]
+          author_name?: string
+          body?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_messages_organization_id_partner_id_fkey"
+            columns: ["organization_id", "partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["organization_id", "id"]
+          }
+        ]
+      }
       partner_notes: {
         Row: {
           id: string
@@ -2823,6 +2893,22 @@ export type Database = {
           currency: string
         }[]
       }
+      company_conversations: {
+        Args: {
+          p_organization_id: string
+        }
+        Returns: {
+          partner_id: string
+          partner_name: string
+          partner_status: Database["public"]["Enums"]["partner_status"]
+          reachable: boolean
+          last_body: string
+          last_side: Database["public"]["Enums"]["message_side"]
+          last_author: string
+          last_at: string
+          unread: number
+        }[]
+      }
       create_commission_collection: {
         Args: {
           p_organization_id: string
@@ -2948,6 +3034,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      mark_partner_messages_read: {
+        Args: {
+          p_partner_id: string
+          p_side: Database["public"]["Enums"]["message_side"]
+        }
+        Returns: undefined
+      }
       my_partner_deal: {
         Args: {
           p_deal_id: string
@@ -3028,6 +3121,19 @@ export type Database = {
         Args: never
         Returns: Json
       }
+      partner_conversations: {
+        Args: never
+        Returns: {
+          partner_id: string
+          organization_id: string
+          organization_name: string
+          last_body: string
+          last_side: Database["public"]["Enums"]["message_side"]
+          last_author: string
+          last_at: string
+          unread: number
+        }[]
+      }
       partner_deal_commission: {
         Args: {
           p_deal_id: string
@@ -3053,6 +3159,21 @@ export type Database = {
           p_reference: string
         }
         Returns: string
+      }
+      pending_message_emails: {
+        Args: never
+        Returns: {
+          user_id: string
+          email: string
+          full_name: string
+          organization_id: string
+          organization_name: string
+          partner_id: string
+          partner_name: string
+          unread: number
+          last_author: string
+          last_body: string
+        }[]
       }
       rate_limit_consume: {
         Args: {
@@ -3089,6 +3210,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_message_emails: {
+        Args: {
+          p_user_id: string
+          p_partner_ids: string[]
+        }
+        Returns: undefined
+      }
       remove_member: {
         Args: {
           p_member_id: string
@@ -3107,6 +3235,14 @@ export type Database = {
           p_token_hash: string
         }
         Returns: undefined
+      }
+      send_partner_message: {
+        Args: {
+          p_partner_id: string
+          p_side: Database["public"]["Enums"]["message_side"]
+          p_body: string
+        }
+        Returns: string
       }
       set_commission_collection_day: {
         Args: {
@@ -3159,6 +3295,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      unread_conversation_ids: {
+        Args: {
+          p_side: Database["public"]["Enums"]["message_side"]
+          p_organization_id?: string
+        }
+        Returns: string[]
+      }
       update_commission_rule: {
         Args: {
           p_rule_id: string
@@ -3201,6 +3344,7 @@ export type Database = {
       invitation_kind: "member" | "partner"
       invitation_status: "pending" | "accepted" | "revoked" | "expired"
       member_status: "active" | "suspended"
+      message_side: "company" | "partner"
       organization_status: "active" | "suspended" | "closed"
       outbox_status: "pending" | "processing" | "sent" | "failed" | "dead"
       override_kind: "trial_extension" | "complimentary_license" | "limit_override"

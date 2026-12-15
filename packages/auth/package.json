@@ -11,6 +11,7 @@
     "./redirect": "./src/redirect.ts",
     "./ui": "./src/ui/index.ts",
     "./notifications": "./src/notifications/index.ts",
+    "./messages": "./src/messages/index.ts",
     "./notifications/server": "./src/notifications/server.ts"
   },
   "scripts": {

@@ -3,7 +3,15 @@
 import type { AppNotification, CurrencyCode } from "@reffo/types";
 import { cn } from "@reffo/ui";
 import { formatMoney } from "@reffo/utils/money";
-import { BadgeEuro, CircleAlert, FileSignature, Landmark, UserPlus, Wallet } from "lucide-react";
+import {
+  BadgeEuro,
+  CircleAlert,
+  FileSignature,
+  Landmark,
+  MessageSquare,
+  UserPlus,
+  Wallet,
+} from "lucide-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useEffect, useRef, type ComponentType, type ReactElement, type SVGProps } from "react";
@@ -13,13 +21,22 @@ const ICONS: Record<AppNotification["type"], ComponentType<SVGProps<SVGSVGElemen
   "company.deal_submitted": UserPlus,
   "company.collection_succeeded": Landmark,
   "company.collection_failed": CircleAlert,
+  "company.message_received": MessageSquare,
   "partner.deal_signed": FileSignature,
   "partner.commission_payable": BadgeEuro,
   "partner.payment_received": Wallet,
+  "partner.message_received": MessageSquare,
 };
 
 /** Notifications that open a page; the others are informational. */
 export function notificationHref(app: NotificationsApp, n: AppNotification): string | null {
+  const partnerId = n.data.partnerId;
+  if (n.type === "company.message_received" && app === "company" && partnerId) {
+    return n.organizationId ? `/o/${n.organizationId}/messages/${partnerId}` : null;
+  }
+  if (n.type === "partner.message_received" && app === "partner" && partnerId) {
+    return `/messages/${partnerId}`;
+  }
   const dealId = n.data.dealId;
   if (!dealId) return null;
   switch (n.type) {
@@ -61,6 +78,8 @@ export function useNotificationText(n: AppNotification) {
     company: data.organizationName ?? "",
     amount,
     month,
+    author: data.authorName ?? "",
+    preview: data.preview ?? "",
   };
   return {
     title: t(`types.${key}.title`, values),
@@ -90,9 +109,12 @@ export function NotificationItem({
   const unread = notification.clickedAt === null;
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (hoverTimer.current) clearTimeout(hoverTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    },
+    [],
+  );
 
   const seen = () => {
     if (href || !unread || hoverTimer.current) return;

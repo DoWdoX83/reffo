@@ -135,6 +135,7 @@
       "home": "Accueil",
       "deals": "Affaires",
       "partners": "Partenaires",
+      "messages": "Messages",
       "commissions": "Commissions",
       "payments": "Paiements",
       "analytics": "Statistiques",
@@ -353,7 +354,8 @@
       "city": "Ville",
       "since": "Partenaire depuis le",
       "account": "Espace partenaire",
-      "notProvided": "Non renseigné"
+      "notProvided": "Non renseigné",
+      "message": "Envoyer un message"
     },
     "invite": {
       "button": "Inviter sur son espace",
@@ -455,6 +457,7 @@
       "home": "Accueil",
       "deals": "Mes affaires",
       "companies": "Entreprises",
+      "messages": "Messages",
       "payments": "Paiements"
     },
     "space": "Espace apporteur",
@@ -662,6 +665,7 @@
     "back": "Entreprises",
     "deals": "{count, plural, =0 {Aucune affaire transmise} =1 {# affaire transmise} other {# affaires transmises}}",
     "submit": "Transmettre une affaire",
+    "message": "Envoyer un message",
     "contractTitle": "Contrat d’apporteur d’affaires",
     "signedOn": "Signé le {date}",
     "print": "Imprimer / PDF",
@@ -1096,7 +1100,7 @@
     "unclicked": "{count, plural, one {# nouvelle} other {# nouvelles}}",
     "unread": "Non lue",
     "empty": "Aucune notification pour le moment",
-    "emptyHint": "Vous serez prévenu ici des nouveaux prospects, signatures, commissions et paiements.",
+    "emptyHint": "Vous serez prévenu ici des nouveaux prospects, messages, signatures, commissions et paiements.",
     "seeAll": "Voir plus",
     "open": "Ouvrir",
     "pagination": "Pagination des notifications",
@@ -1127,6 +1131,14 @@
       "partner_payment_received": {
         "title": "Paiement effectué",
         "body": "{company} vous a versé {amount}."
+      },
+      "company_message_received": {
+        "title": "Nouveau message de {partner}",
+        "body": "{author} : {preview}"
+      },
+      "partner_message_received": {
+        "title": "Nouveau message de {company}",
+        "body": "{author} : {preview}"
       }
     }
   },
@@ -1484,5 +1496,49 @@
       "freeDaysOption": "{days, plural, =0 {Aucune (abonnement requis dès le départ)} =365 {1 an} other {# jours}}",
       "freeDaysToast": "{days} jours gratuits à la création de son organisation."
     }
+  },
+  "messages": {
+    "title": "Messages",
+    "searchPlaceholder": "Rechercher une conversation",
+    "empty": "Aucune conversation",
+    "emptyText": {
+      "company": "Vos échanges avec vos apporteurs apparaîtront ici. Ouvrez la fiche d’un apporteur pour lui écrire.",
+      "partner": "Vos échanges avec les entreprises partenaires apparaîtront ici."
+    },
+    "noMatch": "Aucune conversation ne correspond à votre recherche.",
+    "noMessages": "Aucun message pour le moment",
+    "noMessagesShort": "Pas encore de message",
+    "start": {
+      "company": "Démarrez la conversation avec {name} : questions sur un prospect, suivi d’une affaire, documents à fournir…",
+      "partner": "Démarrez la conversation avec {name} : questions sur un prospect, une commission ou un paiement…"
+    },
+    "you": "Vous",
+    "placeholder": "Écrire un message…",
+    "send": "Envoyer",
+    "hint": "Entrée pour envoyer, Maj + Entrée pour aller à la ligne",
+    "older": "Afficher les messages précédents",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "select": {
+      "title": "Sélectionnez une conversation",
+      "company": "Choisissez un apporteur dans la liste pour lire et répondre à ses messages.",
+      "partner": "Choisissez une entreprise dans la liste pour lire et répondre à ses messages."
+    },
+    "readOnly": {
+      "archived": "Cet apporteur est archivé : la conversation est consultable mais n’accepte plus de messages."
+    },
+    "notice": {
+      "noAccount": "Cet apporteur n’a pas encore activé son compte : il lira vos messages une fois inscrit."
+    },
+    "toast": {
+      "title": "Nouveau message de {author}",
+      "open": "Ouvrir"
+    },
+    "back": "Retour aux conversations",
+    "viewPartner": "Voir la fiche de l’apporteur",
+    "viewCompany": "Voir l’entreprise",
+    "unreadBadge": "{count, plural, one {# conversation non lue} other {# conversations non lues}}",
+    "unreadMessages": "{count, plural, one {# message non lu} other {# messages non lus}}",
+    "sendError": "Le message n’a pas pu être envoyé. Réessayez."
   }
 }

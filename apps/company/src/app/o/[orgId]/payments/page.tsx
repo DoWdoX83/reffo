@@ -20,7 +20,7 @@ import {
   listCommissionStatements,
   listDeals,
 } from "@/lib/api";
-import { ClientPaidDialog } from "../deals/client-paid-dialog";
+import { ClientPaidDialog } from "../(pro)/deals/client-paid-dialog";
 import { PayMonthDialog } from "./pay-month-dialog";
 
 export const metadata: Metadata = { title: "Paiements" };
@@ -61,7 +61,8 @@ export default async function PaymentsPage({ params }: PageProps<"/o/[orgId]/pay
       ])
     : [[] as CommissionCollection[], null, null];
   const awaiting = deals.filter((deal) => deal.commission?.status === "pending");
-  const canApprove = can("commissions.approve") && organization.entitlements.access === "full";
+  const canApprove =
+    can("commissions.approve") && organization.entitlements.access !== "suspended";
   const mode = organization.commissionPayoutMode;
   const canPay = can("payments.create") && organization.entitlements.access === "full";
 

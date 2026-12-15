@@ -201,3 +201,57 @@ export function FilterTabsSkeleton({ count = 4 }: { count?: number }) {
     </div>
   );
 }
+
+/** Inbox column of the messaging pages. */
+export function InboxSkeleton({ rows = 6 }: { rows?: number }) {
+  return (
+    <div className="flex h-full flex-col" role="status" aria-busy="true">
+      <span className="sr-only">Chargement…</span>
+      <div className="border-border border-b px-4 py-4">
+        <Skeleton className="h-6 w-28" />
+      </div>
+      <div className="flex flex-col gap-1 p-2">
+        {Array.from({ length: rows }, (_, i) => (
+          <div key={i} className="flex items-center gap-3 px-2.5 py-2.5">
+            <Skeleton className="size-9 rounded-full" />
+            <div className="flex flex-1 flex-col gap-2">
+              <Skeleton className={cn("h-3.5", CELL_WIDTHS[i % CELL_WIDTHS.length])} />
+              <Skeleton className={cn("h-3", LINE_WIDTHS[(i + 2) % LINE_WIDTHS.length])} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Conversation pane of the messaging pages. */
+export function ThreadSkeleton() {
+  const bubbles = [
+    { side: "start", width: "w-56" },
+    { side: "start", width: "w-40" },
+    { side: "end", width: "w-64" },
+    { side: "start", width: "w-48" },
+    { side: "end", width: "w-36" },
+  ] as const;
+  return (
+    <div className="flex h-full flex-col" role="status" aria-busy="true">
+      <span className="sr-only">Chargement…</span>
+      <div className="border-border flex h-16 items-center gap-3 border-b px-5">
+        <Skeleton className="size-9 rounded-full" />
+        <Skeleton className="h-4 w-40" />
+      </div>
+      <div className="flex flex-1 flex-col justify-end gap-3 px-6 py-4">
+        {bubbles.map((b, i) => (
+          <Skeleton
+            key={i}
+            className={cn("h-10 max-w-[85%] rounded-2xl", b.width, b.side === "end" && "self-end")}
+          />
+        ))}
+      </div>
+      <div className="border-border border-t px-6 py-3">
+        <Skeleton className="h-10 w-full" />
+      </div>
+    </div>
+  );
+}

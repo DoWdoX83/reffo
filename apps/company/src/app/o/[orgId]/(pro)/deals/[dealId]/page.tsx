@@ -44,7 +44,7 @@ export default async function DealPage({ params }: PageProps<"/o/[orgId]/deals/[
   ]);
   const canApprove =
     organization.permissions.includes("commissions.approve") &&
-    organization.entitlements.access === "full";
+    organization.entitlements.access !== "suspended";
   const day = (value: string) =>
     format.dateTime(new Date(`${value.slice(0, 10)}T00:00:00Z`), {
       dateStyle: "long",

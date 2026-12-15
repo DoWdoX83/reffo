@@ -1,5 +1,5 @@
 import { Alert, Avatar, Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@reffo/ui";
-import { ArrowLeft, Building2, FileText, User } from "lucide-react";
+import { ArrowLeft, Building2, FileText, MessagesSquare, User } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -55,6 +55,7 @@ export default async function PartnerPage({
     organization.commissionPayoutMode === "stripe_connect" &&
     organization.permissions.includes("payments.read") &&
     !(await getCommissionMandate(orgId));
+  const canMessage = organization.permissions.includes("messages.access");
   const canDelete =
     partner.dealCount === 0 &&
     contract?.status !== "signed" &&
@@ -93,6 +94,14 @@ export default async function PartnerPage({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {canMessage && (
+            <Button variant="secondary" asChild>
+              <Link href={`/o/${orgId}/messages/${partner.id}`}>
+                <MessagesSquare aria-hidden="true" />
+                {t("detail.message")}
+              </Link>
+            </Button>
+          )}
           {canDelete && (
             <DeletePartnerButton
               organizationId={orgId}

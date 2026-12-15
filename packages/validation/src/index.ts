@@ -9,3 +9,4 @@ export * from "./payouts";
 export * from "./admin";
 export * from "./notifications";
 export * from "./integrations";
+export * from "./messages";

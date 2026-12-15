@@ -39,6 +39,7 @@ const DOMAIN_CODES: Record<string, ApiErrorCode> = {
   PAYOUT_ACCOUNT_REQUIRED: "INVALID_STATE",
   MANDATE_REQUIRED: "INVALID_STATE",
   TERMS_NOT_ACCEPTED: "INVALID_STATE",
+  PARTNER_ARCHIVED: "INVALID_STATE",
 };
 
 const DOMAIN_MESSAGES: Partial<Record<string, string>> = {
@@ -66,6 +67,7 @@ const DOMAIN_MESSAGES: Partial<Record<string, string>> = {
     "Signez d'abord le mandat de prélèvement SEPA (page Commissions) pour inviter des apporteurs.",
   TERMS_NOT_ACCEPTED:
     "Les modalités du paiement via Reffo ont changé : relisez-les et acceptez-les à nouveau.",
+  PARTNER_ARCHIVED: "Cet apporteur est archivé : la conversation n'accepte plus de messages.",
   LAST_OWNER: "Une organisation doit conserver au moins un propriétaire.",
   ORGANIZATION_LIMIT_REACHED: "Vous avez atteint le nombre maximal d'organisations.",
 };
