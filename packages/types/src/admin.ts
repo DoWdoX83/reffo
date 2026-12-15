@@ -50,7 +50,8 @@ export type AdminOverride = {
   kind: "trial_extension" | "complimentary_license" | "limit_override";
   planId: string | null;
   startsAt: string;
-  endsAt: string;
+  /** Null for a lifetime license. */
+  endsAt: string | null;
   reason: string | null;
   revokedAt: string | null;
   createdByEmail: string | null;

@@ -1,5 +1,6 @@
 import { fetchNotifications } from "@reffo/auth/notifications/server";
 import { AppShell } from "@/components/app-shell";
+import { CommissionSetupBanner } from "@/components/commission-setup-banner";
 import { EntitlementBanner } from "@/components/entitlement-banner";
 import { FreeTierBanner } from "@/components/free-tier-banner";
 import { CompanyMessagesProvider } from "@/components/messages-provider";
@@ -35,6 +36,9 @@ export default async function OrganizationLayout({ children, params }: LayoutPro
           <EntitlementBanner entitlements={organization.entitlements} />
         ) : locked ? (
           <UpgradeBanner organizationId={orgId} />
+        ) : organization.commissionPayoutMode === null &&
+          organization.permissions.includes("commission_rules.manage") ? (
+          <CommissionSetupBanner organizationId={orgId} />
         ) : organization.entitlements.freeTier ? (
           <FreeTierBanner
             organizationId={orgId}

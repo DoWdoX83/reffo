@@ -43,6 +43,9 @@ function camelize<T>(value: unknown): T {
   return value as T;
 }
 
+/** Lifetime licenses end at Postgres `infinity`, exposed as null. */
+const finiteDate = (value: string | null) => (value === "infinity" ? null : value);
+
 function id(raw: string) {
   const parsed = uuidSchema.safeParse(raw);
   if (!parsed.success) throw new AppError("NOT_FOUND");
@@ -128,8 +131,14 @@ export const adminService = {
     );
   },
 
-  organization(ctx: AuthedContext, rawId: string): Promise<AdminOrganizationDetail> {
-    return detail(ctx, "admin_organization", { p_organization_id: id(rawId) });
+  async organization(ctx: AuthedContext, rawId: string): Promise<AdminOrganizationDetail> {
+    const org = await detail<AdminOrganizationDetail>(ctx, "admin_organization", {
+      p_organization_id: id(rawId),
+    });
+    return {
+      ...org,
+      overrides: org.overrides.map((o) => ({ ...o, endsAt: finiteDate(o.endsAt) })),
+    };
   },
 
   async users(ctx: AuthedContext, query: ListQuery): Promise<Page<AdminUserSummary>> {
@@ -181,7 +190,7 @@ export const adminService = {
     const organizationId = id(rawId);
     const overrideId = await rpc<string>(ctx, "admin_grant_license", {
       p_organization_id: organizationId,
-      p_ends_at: `${input.endsOn}T23:59:59Z`,
+      p_ends_at: input.lifetime ? "infinity" : `${input.endsOn}T23:59:59Z`,
       p_reason: input.reason,
     });
     ctx.log.info("admin.license_granted", { organizationId, overrideId });

@@ -183,7 +183,8 @@ export default async function OrganizationPage({
               <h3 className="text-sm font-semibold">{t("overrides.title")}</h3>
               <ul className="divide-border border-border rounded-control flex flex-col divide-y border">
                 {d.overrides.map((o) => {
-                  const active = !o.revokedAt && new Date(o.endsAt).getTime() > now;
+                  const active =
+                    !o.revokedAt && (o.endsAt === null || new Date(o.endsAt).getTime() > now);
                   return (
                     <li
                       key={o.id}
@@ -192,7 +193,9 @@ export default async function OrganizationPage({
                       <div className="flex min-w-0 flex-col">
                         <span className="font-medium">
                           {t(`overrides.kinds.${o.kind}`)} ·{" "}
-                          {t("overrides.until", { date: date(o.endsAt) })}
+                          {o.endsAt
+                            ? t("overrides.until", { date: date(o.endsAt) })
+                            : t("overrides.lifetime")}
                         </span>
                         <span className="text-fg-muted truncate text-xs">
                           {o.reason ?? "—"}

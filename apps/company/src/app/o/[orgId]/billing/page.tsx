@@ -73,6 +73,14 @@ export default async function BillingPage({
   const connected = billing.interval !== null;
   const subscribed = connected && !ENDED.has(billing.status);
   const plan = billing;
+  const { license, freeTier, trialEndsAt } = organization.entitlements;
+  const granted = license
+    ? license.endsAt
+      ? { kind: "license" as const, endsAt: license.endsAt }
+      : { kind: "lifetimeLicense" as const, endsAt: null }
+    : freeTier && trialEndsAt
+      ? { kind: "freeTier" as const, endsAt: trialEndsAt }
+      : null;
 
   // Invoices stay available after a subscription ended.
   let history: BillingHistory | null = null;
@@ -91,7 +99,17 @@ export default async function BillingPage({
         <p className="text-fg-muted">{t("subtitle")}</p>
       </div>
 
-      {!connected && canManage && checkout !== "canceled" && (
+      {granted && (
+        <Alert
+          tone="success"
+          title={t(`granted.${granted.kind}.title`, {
+            date: granted.endsAt ? date(granted.endsAt) : "",
+          })}
+        >
+          {t(`granted.${granted.kind}.description`)}
+        </Alert>
+      )}
+      {!granted && !connected && canManage && checkout !== "canceled" && (
         <Alert tone="info" title={t("welcome.title")}>
           {t("welcome.description")}
         </Alert>

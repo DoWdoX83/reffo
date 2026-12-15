@@ -2,6 +2,7 @@
 
 import {
   Button,
+  Checkbox,
   ConfirmDialog,
   Dialog,
   DialogBody,
@@ -128,6 +129,7 @@ export function GrantLicenseButton({ organizationId }: { organizationId: string 
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [lifetime, setLifetime] = useState(false);
   const [pending, start] = useTransition();
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -135,7 +137,8 @@ export function GrantLicenseButton({ organizationId }: { organizationId: string 
     const form = new FormData(e.currentTarget);
     start(async () => {
       const result = await grantLicenseAction(organizationId, {
-        endsOn: form.get("endsOn"),
+        lifetime,
+        endsOn: lifetime ? undefined : form.get("endsOn"),
         reason: form.get("reason"),
       });
       if (!result.ok) {
@@ -150,7 +153,10 @@ export function GrantLicenseButton({ organizationId }: { organizationId: string 
   };
 
   return (
-    <Dialog open={open} onOpenChange={(o) => !pending && (setOpen(o), setErrors({}))}>
+    <Dialog
+      open={open}
+      onOpenChange={(o) => !pending && (setOpen(o), setErrors({}), setLifetime(false))}
+    >
       <DialogTrigger asChild>
         <Button variant="secondary">
           <Gift aria-hidden="true" />
@@ -164,9 +170,21 @@ export function GrantLicenseButton({ organizationId }: { organizationId: string 
             <DialogDescription>{t("description")}</DialogDescription>
           </DialogHeader>
           <DialogBody className="flex flex-col gap-4">
-            <Field label={t("endsOn")} error={errors.endsOn}>
-              <Input type="date" name="endsOn" required min={inDays(1)} defaultValue={inDays(30)} />
-            </Field>
+            <label className="flex items-center gap-3 text-sm">
+              <Checkbox checked={lifetime} onCheckedChange={(v) => setLifetime(v === true)} />
+              <span className="font-medium">{t("lifetime")}</span>
+            </label>
+            {!lifetime && (
+              <Field label={t("endsOn")} error={errors.endsOn}>
+                <Input
+                  type="date"
+                  name="endsOn"
+                  required
+                  min={inDays(1)}
+                  defaultValue={inDays(30)}
+                />
+              </Field>
+            )}
             <Field label={t("reason")} error={errors.reason}>
               <Textarea name="reason" required minLength={3} maxLength={500} rows={3} />
             </Field>

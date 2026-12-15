@@ -25,10 +25,14 @@ export const adminOrganizationStatusSchema = z
   });
 export type AdminOrganizationStatusInput = z.infer<typeof adminOrganizationStatusSchema>;
 
-export const adminGrantLicenseSchema = z.object({
-  endsOn: z.iso.date({ message: "Date invalide." }),
-  reason: reasonSchema,
-});
+export const adminGrantLicenseSchema = z
+  .object({
+    /** No end date: the license lasts until revoked. */
+    lifetime: z.boolean().default(false),
+    endsOn: z.iso.date({ message: "Date invalide." }).optional(),
+    reason: reasonSchema,
+  })
+  .refine((v) => v.lifetime || v.endsOn, { path: ["endsOn"], message: "Date invalide." });
 export type AdminGrantLicenseInput = z.infer<typeof adminGrantLicenseSchema>;
 
 export const adminFeeScheduleSchema = z.object({

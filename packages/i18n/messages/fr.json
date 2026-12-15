@@ -162,6 +162,20 @@
     "noAccess": "Votre rôle ne permet pas de consulter l'abonnement de cette organisation.",
     "plan": "Offre Reffo",
     "planDescription": "Partenaires illimités, membres internes illimités.",
+    "granted": {
+      "license": {
+        "title": "Licence offerte valable jusqu'au {date}",
+        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro sans abonnement. Abonnez-vous avant cette date pour continuer sans interruption."
+      },
+      "lifetimeLicense": {
+        "title": "Licence offerte à vie",
+        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro, sans abonnement et sans limite de durée."
+      },
+      "freeTier": {
+        "title": "Période d'essai gratuite valable jusqu'au {date}",
+        "description": "Toutes les fonctionnalités sont disponibles, sauf le paiement des commissions via Reffo. Si vous vous abonnez dès maintenant, le premier prélèvement n'a lieu qu'à la fin de la période gratuite."
+      }
+    },
     "status": {
       "none": "Non abonné",
       "trialing": "Période d'essai",
@@ -242,6 +256,10 @@
       "title": "Débloquez Reffo Pro",
       "description": "Les chiffres ci-dessous sont un exemple. Abonnez-vous pour suivre vos partenaires, vos affaires et vos commissions.",
       "seePlan": "Voir l'offre"
+    },
+    "commissionSetup": {
+      "title": "Configurez vos commissions pour profiter de Reffo Pro dans sa totalité",
+      "cta": "Configurer mes commissions"
     },
     "kpi": {
       "dealsInProgress": "Affaires en cours",
@@ -1388,6 +1406,7 @@
           "limit_override": "Limites relevées"
         },
         "until": "jusqu'au {date}",
+        "lifetime": "à vie",
         "active": "Active",
         "revoked": "Révoquée",
         "expired": "Expirée",
@@ -1399,7 +1418,8 @@
       "license": {
         "grant": "Offrir une licence",
         "title": "Offrir une licence",
-        "description": "L'organisation bénéficie d'un accès complet sans abonnement jusqu'à la date choisie. L'action est tracée dans le journal.",
+        "description": "L'organisation bénéficie d'un accès complet sans abonnement, jusqu'à la date choisie ou à vie. La licence reste révocable à tout moment et l'action est tracée dans le journal.",
+        "lifetime": "À vie (sans date de fin)",
         "endsOn": "Jusqu'au",
         "reason": "Motif",
         "cancel": "Annuler",

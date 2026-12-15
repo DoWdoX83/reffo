@@ -16,6 +16,8 @@ export type Entitlements = {
   trialEndsAt: string | null;
   /** Free period granted by reffo, before any Stripe subscription. */
   freeTier: boolean;
+  /** Complimentary license granted by reffo, while one is in force; `endsAt` is null for life. */
+  license: { endsAt: string | null } | null;
 };
 
 export type OrganizationSummary = {
