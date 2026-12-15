@@ -21,7 +21,12 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
   return (
     <AuthShell>
       <AuthHeading title={t("title")} subtitle={t("subtitle")} />
-      <SignInForm action={signInAction} next={next} signUpHref="/sign-up" notice={notice} />
+      <SignInForm
+        action={signInAction}
+        next={next}
+        signUpHref={next === "/" ? "/sign-up" : `/sign-up?next=${encodeURIComponent(next)}`}
+        notice={notice}
+      />
     </AuthShell>
   );
 }

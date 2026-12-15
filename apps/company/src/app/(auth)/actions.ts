@@ -9,6 +9,7 @@ import {
   updatePassword,
   type FlowResult,
 } from "@reffo/auth/flows";
+import { safeNextPath } from "@reffo/auth/redirect";
 import {
   emailSchema,
   forgotPasswordSchema,
@@ -27,10 +28,11 @@ export async function signInAction(input: unknown): Promise<FlowResult> {
   return signInWithPassword(APP, parsed.data.email, parsed.data.password);
 }
 
-export async function signUpAction(input: unknown): Promise<FlowResult> {
+/** `next` is bound by the page: the invitation the person came from, otherwise onboarding. */
+export async function signUpAction(next: string, input: unknown): Promise<FlowResult> {
   const parsed = signUpSchema.safeParse(input);
   if (!parsed.success) return invalid;
-  return signUp(APP, { ...parsed.data, next: "/onboarding" });
+  return signUp(APP, { ...parsed.data, next: safeNextPath(next, "/onboarding") });
 }
 
 export async function resendConfirmationAction(input: unknown): Promise<FlowResult> {
@@ -54,4 +56,11 @@ export async function resetPasswordAction(input: unknown): Promise<FlowResult> {
 export async function signOutAction() {
   await signOut(APP);
   redirect("/sign-in");
+}
+
+/** Signs out then comes back to the invitation, to use the invited address. */
+export async function switchAccountAction(token: string) {
+  await signOut(APP);
+  const next = /^[A-Za-z0-9_-]{32,128}$/.test(token) ? `/invitations/${token}` : "/";
+  redirect(`/sign-in?next=${encodeURIComponent(next)}`);
 }

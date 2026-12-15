@@ -28,6 +28,7 @@ export default async function OrganizationLayout({ children, params }: LayoutPro
       settleOpen={access === "read_only"}
       canMessage={canMessage}
       canManageIntegrations={organization.permissions.includes("settings.manage")}
+      canViewTeam={organization.permissions.includes("members.read")}
       notifications={<CompanyNotificationBell organizationId={orgId} initial={notifications} />}
       banner={
         access === "suspended" ? (

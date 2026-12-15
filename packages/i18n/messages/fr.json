@@ -141,7 +141,8 @@
       "analytics": "Statistiques",
       "billing": "Abonnement",
       "integrations": "Intégrations",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "team": "Équipe"
     },
     "organization": "Organisation",
     "switchOrganization": "Changer d'organisation",
@@ -604,6 +605,76 @@
     },
     "contractNotice": "Vous allez relire et signer électroniquement votre contrat d’apporteur d’affaires avant de rejoindre l’entreprise.",
     "review": "Voir et signer le contrat"
+  },
+  "memberInvitation": {
+    "title": "Rejoignez {organization} sur Reffo.",
+    "subtitle": "Vous êtes invité à rejoindre l’espace de {organization}, avec les mêmes droits que la personne qui vous invite.",
+    "emailHint": "Invitation envoyée à {email}. Utilisez cette adresse pour créer votre compte ou vous connecter.",
+    "signUp": "Créer mon compte",
+    "signIn": "J’ai déjà un compte",
+    "join": "Rejoindre {organization}",
+    "emailMismatch": "Cette invitation est destinée à {invited}, mais vous êtes connecté avec {current}. Connectez-vous ou créez un compte avec l’adresse invitée.",
+    "switchAccount": "Changer de compte",
+    "goHome": "Aller à mon espace",
+    "invalidTitle": "Lien invalide",
+    "invalidDescription": "Ce lien d’invitation n’existe pas ou n’est plus valide. Demandez une nouvelle invitation.",
+    "unavailableTitle": "Invitation indisponible",
+    "status": {
+      "pending": "Cette invitation est en attente.",
+      "accepted": "Cette invitation à rejoindre {organization} a déjà été acceptée.",
+      "revoked": "Cette invitation à rejoindre {organization} a été annulée. Demandez-en une nouvelle.",
+      "expired": "Cette invitation à rejoindre {organization} a expiré. Demandez-en une nouvelle."
+    }
+  },
+  "team": {
+    "title": "Équipe",
+    "subtitle": "Les personnes qui ont accès à l’espace de votre organisation.",
+    "you": "Vous",
+    "roles": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "manager": "Manager",
+      "finance": "Finance"
+    },
+    "members": {
+      "title": "{count, plural, one {# membre} other {# membres}}",
+      "description": "Les propriétaires ont accès à tout l’espace : apporteurs, affaires, commissions, paiements et abonnement.",
+      "since": "Membre depuis le {date}"
+    },
+    "invite": {
+      "button": "Inviter un membre",
+      "title": "Inviter un membre",
+      "description": "La personne reçoit un e-mail pour créer son compte et rejoindre votre organisation.",
+      "email": "Adresse e-mail",
+      "rights": "Elle aura les mêmes droits que vous : accès à tout l’espace, y compris l’abonnement et l’équipe.",
+      "submit": "Envoyer l’invitation",
+      "sent": "Invitation envoyée à {email}.",
+      "devTitle": "Lien d’invitation créé",
+      "devDescription": "En production, ce lien est envoyé par e-mail à {email}.",
+      "devNotice": "Les e-mails ne partent qu’en production : copiez le lien pour tester.",
+      "linkLabel": "Lien d’invitation",
+      "copy": "Copier",
+      "copied": "Lien copié."
+    },
+    "invitations": {
+      "title": "Invitations en attente",
+      "description": "Une invitation est valable 7 jours.",
+      "expires": "Valable jusqu’au {date}",
+      "resend": "Renvoyer",
+      "resent": "Invitation renvoyée à {email}.",
+      "resentDev": "Nouveau lien créé pour {email} (e-mails envoyés uniquement en production).",
+      "revoke": "Annuler",
+      "revokeTitle": "Annuler l’invitation de {email} ?",
+      "revokeDescription": "Le lien reçu par e-mail ne fonctionnera plus.",
+      "revoked": "Invitation de {email} annulée."
+    },
+    "remove": {
+      "button": "Retirer",
+      "title": "Retirer {name} de l’organisation ?",
+      "description": "Cette personne n’aura plus accès à l’espace. Les affaires et l’historique qu’elle a créés sont conservés.",
+      "confirm": "Retirer",
+      "done": "{name} a été retiré de l’organisation."
+    }
   },
   "partnerPayments": {
     "title": "Paiements",

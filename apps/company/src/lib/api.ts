@@ -18,6 +18,8 @@ import type {
   CompanyDealDetail,
   CrmDelivery,
   CrmIntegration,
+  InvitationPreview,
+  OrganizationTeam,
   PartnerBankAccount,
   PartnerContract,
   PipelineStage,
@@ -206,6 +208,23 @@ export const getMessages = cache((organizationId: string, partnerId: string) =>
     `organizations/${encodeURIComponent(organizationId)}/partners/${encodeURIComponent(partnerId)}/messages`,
   ),
 );
+
+export const getTeam = cache((organizationId: string) =>
+  read<OrganizationTeam>(`organizations/${encodeURIComponent(organizationId)}/members`),
+);
+
+/** Public preview; null when the token is unknown or malformed. */
+export async function getInvitationPreview(token: string): Promise<InvitationPreview | null> {
+  const api = await serverApi("company");
+  try {
+    return (
+      await api.get<ApiSuccess<InvitationPreview>>(`invitations/${encodeURIComponent(token)}`)
+    ).data;
+  } catch (error) {
+    if (isApiError(error) && error.status < 500) return null;
+    throw error;
+  }
+}
 
 export const getCrmIntegration = cache((organizationId: string) =>
   read<CrmIntegration | null>(

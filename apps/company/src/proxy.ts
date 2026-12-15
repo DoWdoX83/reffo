@@ -4,7 +4,14 @@ import type { NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   return authProxy(request, {
     app: "company",
-    publicPaths: ["/sign-in", "/sign-up", "/check-email", "/forgot-password", "/auth/callback"],
+    publicPaths: [
+      "/sign-in",
+      "/sign-up",
+      "/check-email",
+      "/forgot-password",
+      "/auth/callback",
+      "/invitations",
+    ],
     guestOnlyPaths: ["/sign-in", "/sign-up"],
   });
 }

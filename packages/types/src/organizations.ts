@@ -132,6 +132,37 @@ export type OrganizationStats = {
   activePartners: number;
 };
 
+export type OrganizationMember = {
+  id: string;
+  fullName: string | null;
+  email: string;
+  role: MemberRole;
+  joinedAt: string;
+  isCurrentUser: boolean;
+};
+
+export type MemberInvitation = {
+  id: string;
+  email: string;
+  role: MemberRole;
+  expiresAt: string;
+  createdAt: string;
+};
+
+export type OrganizationTeam = {
+  members: OrganizationMember[];
+  /** Pending, unexpired invitations; empty without invitations.manage. */
+  invitations: MemberInvitation[];
+};
+
+/** `devUrl`: the invitation link, when the e-mail was not sent (outside production). */
+export type MemberInvitationSent = {
+  email: string;
+  expiresAt: string;
+  emailed: boolean;
+  devUrl?: string;
+};
+
 export type PartnerKind = "individual" | "company";
 export type PartnerStatus = "draft" | "invited" | "active" | "archived";
 

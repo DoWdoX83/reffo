@@ -32,6 +32,7 @@ import {
   Search,
   Settings,
   Users,
+  UsersRound,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -58,6 +59,7 @@ export function AppShell({
   settleOpen = false,
   canMessage = false,
   canManageIntegrations = false,
+  canViewTeam = false,
   banner,
   notifications,
   children,
@@ -65,6 +67,8 @@ export function AppShell({
   organization: { id: string; name: string };
   /** Shows the CRM integration page (settings.manage). */
   canManageIntegrations?: boolean;
+  /** Shows the team page (members.read). */
+  canViewTeam?: boolean;
   /** No active subscription: only the home page is reachable. */
   locked: boolean;
   /** Read-only organization: payments and messages stay reachable. */
@@ -113,6 +117,11 @@ export function AppShell({
     href: `${base}/integrations`,
     label: t("nav.integrations"),
     icon: Plug,
+  };
+  const team: NavItem = {
+    href: `${base}/team`,
+    label: t("nav.team"),
+    icon: UsersRound,
   };
 
   const isActive = (item: NavItem) =>
@@ -196,6 +205,7 @@ export function AppShell({
       </nav>
 
       <nav aria-label="Navigation secondaire" className="flex flex-col gap-1">
+        {canViewTeam && navLink(team)}
         {canManageIntegrations && navLink(integrations)}
         {navLink(settings)}
       </nav>
