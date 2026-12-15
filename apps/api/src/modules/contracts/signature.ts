@@ -72,7 +72,7 @@ export async function issueChallenge(
     },
     ctx.log,
   );
-  if (!sent && env().REFFO_ENV !== "local") {
+  if (!sent && env().REFFO_ENV === "production") {
     throw new AppError("SERVICE_UNAVAILABLE", "Le code de signature n'a pas pu être envoyé.");
   }
   ctx.log.info("contract.challenge_issued", { role, emailed: sent });

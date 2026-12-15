@@ -226,7 +226,7 @@ export const adminService = {
       p_free_days: input.freeDays,
     });
     const emailed = await sendEmail(invitationEmail(input.email, link), ctx.log);
-    if (!emailed && env().REFFO_ENV !== "local") {
+    if (!emailed && env().REFFO_ENV === "production") {
       throw new AppError("SERVICE_UNAVAILABLE", "L'e-mail d'invitation n'a pas pu être envoyé.");
     }
     ctx.log.info("admin.company_invited", { userId, created, emailed, freeDays: input.freeDays });

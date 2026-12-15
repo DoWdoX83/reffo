@@ -69,6 +69,7 @@ function digestEmail(digest: Digest): Email {
 export const messageEmailsService = {
   async run(log: Logger) {
     const summary = { sent: 0, failed: 0 };
+    if (env().REFFO_ENV !== "production") return { ...summary, skipped: true };
     const { data, error } = await service().rpc("pending_message_emails");
     if (error) throw error;
 

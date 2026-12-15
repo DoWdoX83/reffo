@@ -21,8 +21,15 @@ function transport(): Transporter | undefined {
   }));
 }
 
-/** Sends a transactional e-mail over SMTP. Returns false when it could not be sent. */
+/**
+ * Sends a transactional e-mail over SMTP, in production only. Returns false when it was
+ * not sent (other environments, missing configuration, SMTP error).
+ */
 export async function sendEmail(email: Email, log: Logger): Promise<boolean> {
+  if (env().REFFO_ENV !== "production") {
+    log.info("email.skipped", { env: env().REFFO_ENV, subject: email.subject });
+    return false;
+  }
   const smtp = transport();
   const from = env().EMAIL_FROM;
   if (!smtp || !from) {
