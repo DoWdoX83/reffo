@@ -5,7 +5,7 @@ import type {
   ApiSuccess,
   PartnerContract,
   PartnerDetail,
-  PartnerInvitationLink,
+  PartnerInvitationSent,
   SignatureChallenge,
 } from "@reffo/types";
 import {
@@ -39,17 +39,17 @@ export async function createPartnerAction(
   }
 }
 
-export async function createPartnerInvitationAction(
+export async function sendPartnerInvitationAction(
   organizationId: string,
   partnerId: string,
-): Promise<ActionResult<PartnerInvitationLink>> {
+): Promise<ActionResult<PartnerInvitationSent>> {
   const orgId = uuidSchema.safeParse(organizationId);
   const id = uuidSchema.safeParse(partnerId);
   if (!orgId.success || !id.success)
     return { ok: false, message: "Certaines informations sont invalides." };
   try {
     const api = await serverApi("company");
-    const { data } = await api.post<ApiSuccess<PartnerInvitationLink>>(
+    const { data } = await api.post<ApiSuccess<PartnerInvitationSent>>(
       `organizations/${orgId.data}/partners/${id.data}/invitation`,
     );
     revalidatePath(`/o/${orgId.data}/partners/${id.data}`);

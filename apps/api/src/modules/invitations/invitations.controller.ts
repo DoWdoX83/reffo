@@ -6,7 +6,7 @@ import { invitationsService } from "./invitations.service";
 export const createPartnerInvitation = authed(
   async (ctx) =>
     created(
-      await invitationsService.createPartnerLink(
+      await invitationsService.sendPartnerInvitation(
         ctx,
         ctx.params.orgId ?? "",
         ctx.params.partnerId ?? "",

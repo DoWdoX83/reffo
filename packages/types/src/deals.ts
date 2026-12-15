@@ -59,7 +59,13 @@ export type InvitationPreview = {
 };
 
 /** A partner invitation link created by the company, to share with the partner. */
-export type PartnerInvitationLink = { url: string; email: string; expiresAt: string };
+export type PartnerInvitationSent = {
+  email: string;
+  expiresAt: string;
+  emailed: boolean;
+  /** Invitation link, returned outside production only (no e-mail is sent there). */
+  devUrl?: string;
+};
 
 export type PipelineStage = {
   id: string;

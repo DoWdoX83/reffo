@@ -1,6 +1,6 @@
 "use client";
 
-import type { CommissionRule, PartnerContract, PartnerInvitationLink } from "@reffo/types";
+import type { CommissionRule, PartnerContract, PartnerInvitationSent } from "@reffo/types";
 import {
   Alert,
   Button,
@@ -18,7 +18,7 @@ import {
   cn,
   toast,
 } from "@reffo/ui";
-import { ArrowLeft, Copy, FileSignature, Send } from "lucide-react";
+import { ArrowLeft, Copy, FileSignature, RotateCw, Send } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -27,15 +27,15 @@ import { CommissionRuleSummary } from "@/components/commission-rule-summary";
 import {
   contractChallengeAction,
   createContractAction,
-  createPartnerInvitationAction,
+  sendPartnerInvitationAction,
   signContractAction,
 } from "../actions";
 
-type Step = "rule" | "sign" | "link";
+type Step = "rule" | "sign" | "invite";
 
 function stepFor(contract: PartnerContract | null): Step {
   if (contract?.status === "awaiting_company") return "sign";
-  if (contract?.status === "awaiting_partner") return "link";
+  if (contract?.status === "awaiting_partner") return "invite";
   return "rule";
 }
 
@@ -60,19 +60,20 @@ export function InvitePartnerDialog({
   const [step, setStep] = useState<Step>(stepFor(initialContract));
   const [contract, setContract] = useState(initialContract);
   const [ruleId, setRuleId] = useState<string | null>(rules.length === 1 ? rules[0]!.id : null);
-  const [link, setLink] = useState<PartnerInvitationLink | null>(null);
+  const [sent, setSent] = useState<PartnerInvitationSent | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const generateLink = () => {
+  const sendInvitation = () => {
     setError(null);
     startTransition(async () => {
-      const result = await createPartnerInvitationAction(organizationId, partnerId);
+      const result = await sendPartnerInvitationAction(organizationId, partnerId);
       if (!result.ok) {
         setError(result.message);
         return;
       }
-      setLink(result.data);
+      setSent(result.data);
+      if (result.data.emailed) toast.success(t("sentToast", { email: result.data.email }));
     });
   };
 
@@ -80,9 +81,7 @@ export function InvitePartnerDialog({
     setOpen(next);
     setError(null);
     if (next) {
-      const initial = stepFor(contract);
-      setStep(initial);
-      if (initial === "link" && !link) generateLink();
+      setStep(stepFor(contract));
     } else {
       router.refresh();
     }
@@ -104,13 +103,13 @@ export function InvitePartnerDialog({
 
   const onSigned = () => {
     toast.success(t("signed"));
-    setStep("link");
-    generateLink();
+    setStep("invite");
+    sendInvitation();
   };
 
-  const copy = async () => {
-    if (!link) return;
-    await navigator.clipboard.writeText(link.url);
+  const copyDevUrl = async () => {
+    if (!sent?.devUrl) return;
+    await navigator.clipboard.writeText(sent.devUrl);
     toast.success(t("copied"));
   };
 
@@ -224,51 +223,65 @@ export function InvitePartnerDialog({
             </>
           )}
 
-          {step === "link" && (
+          {step === "invite" && (
             <>
               <DialogHeader>
-                <DialogTitle>{t("title")}</DialogTitle>
+                <DialogTitle>
+                  {sent ? t(sent.devUrl ? "devTitle" : "sentTitle") : t("pendingTitle")}
+                </DialogTitle>
                 <DialogDescription>
-                  {t("description", { email: link?.email ?? email ?? "" })}
+                  {sent
+                    ? t(sent.devUrl ? "devDescription" : "sentDescription", { email: sent.email })
+                    : t("pendingDescription", { email: email ?? "" })}
                 </DialogDescription>
               </DialogHeader>
               <DialogBody className="flex flex-col gap-4">
                 {error && <Alert tone="danger">{error}</Alert>}
-                {!link ? (
-                  pending && (
-                    <div className="flex justify-center py-6">
-                      <Spinner />
-                    </div>
-                  )
-                ) : (
+                {pending && !sent && (
+                  <div className="text-fg-muted flex items-center justify-center gap-2 py-6 text-sm">
+                    <Spinner />
+                    {t("sending")}
+                  </div>
+                )}
+                {sent && (
                   <>
-                    <div className="flex gap-2">
-                      <Input
-                        readOnly
-                        value={link.url}
-                        aria-label={t("linkLabel")}
-                        onFocus={(e) => e.currentTarget.select()}
-                      />
-                      <Button type="button" onClick={copy} className="shrink-0">
-                        <Copy aria-hidden="true" />
-                        {t("copy")}
-                      </Button>
-                    </div>
+                    {sent.devUrl ? (
+                      <Alert tone="warning" title={t("devNotice")}>
+                        <div className="mt-2 flex gap-2">
+                          <Input
+                            readOnly
+                            value={sent.devUrl}
+                            aria-label={t("linkLabel")}
+                            onFocus={(e) => e.currentTarget.select()}
+                          />
+                          <Button type="button" onClick={copyDevUrl} className="shrink-0">
+                            <Copy aria-hidden="true" />
+                            {t("copy")}
+                          </Button>
+                        </div>
+                      </Alert>
+                    ) : (
+                      <Alert tone="success">{t("sentAlert", { email: sent.email })}</Alert>
+                    )}
                     <Alert tone="info">
                       {t("expires", {
-                        date: format.dateTime(new Date(link.expiresAt), { dateStyle: "long" }),
+                        date: format.dateTime(new Date(sent.expiresAt), { dateStyle: "long" }),
                       })}
                     </Alert>
-                    <p className="text-fg-muted text-sm">{t("partnerWillSign")}</p>
                   </>
                 )}
+                <p className="text-fg-muted text-sm">{t("partnerWillSign")}</p>
               </DialogBody>
               <DialogFooter>
-                {error && (
-                  <Button variant="secondary" onClick={generateLink} loading={pending}>
-                    {t("retry")}
-                  </Button>
-                )}
+                <Button
+                  variant="secondary"
+                  onClick={sendInvitation}
+                  loading={pending}
+                  disabled={pending}
+                >
+                  <RotateCw aria-hidden="true" />
+                  {t("resend")}
+                </Button>
                 <Button variant="ghost" onClick={() => onOpenChange(false)}>
                   {tCommon("close")}
                 </Button>

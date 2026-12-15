@@ -1,10 +1,11 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { createServiceClient, type DbClient } from "@reffo/database";
-import type { InvitationPreview, PartnerInvitationLink } from "@reffo/types";
+import type { InvitationPreview, PartnerInvitationSent } from "@reffo/types";
 import { uuidSchema } from "@reffo/validation";
 import { databaseConfig, env } from "@/config/env";
 import { AppError } from "@/errors/app-error";
+import { type Email, sendEmail } from "@/integrations/email";
 import type { AuthedContext } from "@/lib/http/route";
 import type { AuthUser } from "@/security/authenticate";
 import { requireWrite } from "@/modules/organizations/organizations.policy";
@@ -19,23 +20,55 @@ function parseToken(raw: string) {
   return raw;
 }
 
+function partnerInvitationEmail(input: {
+  to: string;
+  firstName: string | null;
+  organizationName: string;
+  url: string;
+  expiresAt: string;
+}): Email {
+  const org = input.organizationName;
+  const until = new Date(input.expiresAt).toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Paris",
+  });
+  return {
+    to: input.to,
+    subject: `${org} vous invite à devenir apporteur d'affaires`,
+    content: {
+      preheader: `Acceptez l'invitation de ${org} pour créer votre espace apporteur sur Reffo.`,
+      title: `${org} vous invite à devenir apporteur d'affaires`,
+      paragraphs: [
+        input.firstName ? `Bonjour ${input.firstName},` : "Bonjour,",
+        `${org} utilise Reffo pour suivre les affaires que lui recommandent ses apporteurs et leur verser leurs commissions.`,
+        "Acceptez l'invitation pour créer votre espace : vous y relirez et signerez votre contrat d'apporteur, puis vous pourrez transmettre vos recommandations et suivre vos commissions.",
+      ],
+      action: { label: "Accepter l'invitation", url: input.url },
+      note: `Cette invitation est valable jusqu'au ${until}. Si vous ne connaissez pas ${org}, ignorez cet e-mail.`,
+      reason: `Vous recevez cet e-mail car ${org} vous a ajouté comme apporteur d'affaires sur Reffo.`,
+    },
+  };
+}
+
 export const invitationsService = {
   /**
-   * Creates (or replaces) the partner's pending invitation and returns a shareable link.
-   * Only the hash is stored: the plain token exists in this response only.
+   * Creates (or replaces) the partner's pending invitation and e-mails the link to the
+   * partner. Only the hash is stored: the plain token exists in that e-mail only.
    */
-  async createPartnerLink(
+  async sendPartnerInvitation(
     ctx: AuthedContext,
     organizationId: string,
     rawPartnerId: string,
-  ): Promise<PartnerInvitationLink> {
+  ): Promise<PartnerInvitationSent> {
     const access = await requireWrite(ctx, organizationId, "invitations.manage");
     const partnerId = uuidSchema.safeParse(rawPartnerId);
     if (!partnerId.success) throw new AppError("NOT_FOUND");
 
     const { data: partner, error } = await ctx.db
       .from("partners")
-      .select("id, email, status, partner_members(revoked_at)")
+      .select("id, email, status, first_name, partner_members(revoked_at)")
       .eq("organization_id", access.organizationId)
       .eq("id", partnerId.data)
       .maybeSingle();
@@ -81,17 +114,35 @@ export const invitationsService = {
     });
     if (rotateError) throw rotateError;
 
-    const { data: invitation, error: readError } = await ctx.db
-      .from("invitations")
-      .select("expires_at")
-      .eq("id", invitationId)
-      .single();
+    const [{ data: invitation, error: readError }, { data: organization, error: orgError }] =
+      await Promise.all([
+        ctx.db.from("invitations").select("expires_at").eq("id", invitationId).single(),
+        ctx.db.from("organizations").select("name").eq("id", access.organizationId).single(),
+      ]);
     if (readError) throw readError;
+    if (orgError) throw orgError;
+
+    const url = new URL(`/invitations/${token}`, env().NEXT_PUBLIC_PARTNER_APP_URL).toString();
+    const emailed = await sendEmail(
+      partnerInvitationEmail({
+        to: partner.email,
+        firstName: partner.first_name,
+        organizationName: organization.name,
+        url,
+        expiresAt: invitation.expires_at,
+      }),
+      ctx.log,
+    );
+    if (!emailed && env().REFFO_ENV === "production") {
+      throw new AppError("SERVICE_UNAVAILABLE", "L'e-mail d'invitation n'a pas pu être envoyé.");
+    }
+    ctx.log.info("invitation.partner_sent", { partnerId: partner.id, emailed });
 
     return {
-      url: new URL(`/invitations/${token}`, env().NEXT_PUBLIC_PARTNER_APP_URL).toString(),
       email: partner.email,
       expiresAt: invitation.expires_at,
+      emailed,
+      ...(emailed ? {} : { devUrl: url }),
     };
   },
 
