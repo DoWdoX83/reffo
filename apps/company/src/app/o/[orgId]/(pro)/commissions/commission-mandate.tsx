@@ -40,9 +40,8 @@ export function CommissionMandateSection({
 
   if (!mandate) {
     return (
-      <Alert tone="warning" className="flex flex-col gap-3">
-        <span>{t("missing")}</span>
-        {button && <span>{button}</span>}
+      <Alert tone="warning" action={button || undefined}>
+        {t("missing")}
       </Alert>
     );
   }

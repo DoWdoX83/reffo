@@ -140,6 +140,10 @@ export default async function BillingPage({
               <Badge tone={STATUS_TONES[plan.status] ?? "neutral"} dot>
                 {t.has(`status.${plan.status}`) ? t(`status.${plan.status}`) : plan.status}
               </Badge>
+            ) : granted ? (
+              <Badge tone={granted.kind === "freeTier" ? "info" : "success"} dot>
+                {t(`granted.${granted.kind}.badge`)}
+              </Badge>
             ) : (
               <Badge tone="neutral" dot>
                 {t("status.none")}
@@ -169,12 +173,14 @@ export default async function BillingPage({
               {plan.cancelAtPeriodEnd && <p className="text-fg-muted">{t("cancelScheduled")}</p>}
             </>
           ) : (
-            <p className="text-fg-muted">{t("notSubscribed")}</p>
+            <p className="text-fg-muted">
+              {granted ? t(`granted.${granted.kind}.plan`) : t("notSubscribed")}
+            </p>
           )}
         </CardContent>
       </Card>
 
-      {!subscribed && (
+      {!subscribed && granted?.kind !== "lifetimeLicense" && (
         <Card>
           <CardHeader>
             <CardTitle>{t("chooseTitle")}</CardTitle>

@@ -160,20 +160,26 @@
     "title": "Abonnement",
     "subtitle": "Un abonnement par organisation, partenaires et membres illimités.",
     "noAccess": "Votre rôle ne permet pas de consulter l'abonnement de cette organisation.",
-    "plan": "Offre Reffo",
+    "plan": "Reffo Pro",
     "planDescription": "Partenaires illimités, membres internes illimités.",
     "granted": {
       "license": {
+        "badge": "Licence offerte",
         "title": "Licence offerte valable jusqu'au {date}",
-        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro sans abonnement. Abonnez-vous avant cette date pour continuer sans interruption."
+        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro sans abonnement. Abonnez-vous avant cette date pour continuer sans interruption.",
+        "plan": "Accès offert par Reffo : aucun prélèvement n'est prévu pendant la licence."
       },
       "lifetimeLicense": {
+        "badge": "Licence à vie",
         "title": "Licence offerte à vie",
-        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro, sans abonnement et sans limite de durée."
+        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro, sans abonnement et sans limite de durée.",
+        "plan": "Accès offert par Reffo, sans limite de durée : aucun prélèvement."
       },
       "freeTier": {
+        "badge": "Période gratuite",
         "title": "Période d'essai gratuite valable jusqu'au {date}",
-        "description": "Toutes les fonctionnalités sont disponibles, sauf le paiement des commissions via Reffo. Si vous vous abonnez dès maintenant, le premier prélèvement n'a lieu qu'à la fin de la période gratuite."
+        "description": "Toutes les fonctionnalités sont disponibles, sauf le paiement des commissions via Reffo. Si vous vous abonnez dès maintenant, le premier prélèvement n'a lieu qu'à la fin de la période gratuite.",
+        "plan": "Aucun prélèvement pendant la période gratuite. Souscrivez ci-dessous pour continuer ensuite."
       }
     },
     "status": {
