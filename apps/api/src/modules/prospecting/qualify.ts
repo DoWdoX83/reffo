@@ -3,14 +3,19 @@ import type { ProspectSector } from "@reffo/types";
 import { SECTOR_LABEL, SECTOR_NAF, SIGNAL_PATTERNS, SMALL_COMPANY_BRACKETS, type SignalKey, fold } from "./config";
 import type { Evidence } from "./enrich";
 
+/**
+ * Any small broker of the targeted sector with a verified professional address reaches 80:
+ * they all work with referrers, whether or not their website says so. Partner signals are a bonus.
+ */
 export const POINTS = {
-  partnerProgram: 30,
-  paidReferrals: 20,
-  recruitingPartners: 15,
-  sectorMatch: 15,
+  sectorMatch: 45,
+  verifiedEmail: 25,
   companySize: 10,
-  verifiedEmail: 10,
+  partnerProgram: 10,
+  paidReferrals: 5,
+  recruitingPartners: 5,
 } as const;
+const FREE_MAIL_POINTS = 10;
 export type Criterion = keyof typeof POINTS;
 
 export const BUILT_IN_QUALIFICATION_PROMPT = `Tu es analyste pour Reffo, un logiciel qui aide les entreprises à gérer leurs apporteurs d'affaires (recommandations, suivi des affaires, commissions).
@@ -134,14 +139,18 @@ export function scoreProspect(input: QualificationInput, ai: QualificationOutput
     const key = SIGNAL_FOR[criterion](input.sector);
     const proven = claim?.present ? provenEvidence(claim.evidence, input.evidence, key) : [];
     if (criterion === "sectorMatch") {
-      // The registry NAF code is a proof for insurance; 66.19B is broad, so credit also needs the website.
+      // The registry NAF code proves insurance brokerage; 66.19B is broad, so credit also needs
+      // a website excerpt or the model's reading of the site. A model calling it off-sector vetoes.
       const nafOk = SECTOR_NAF[input.sector].includes(input.nafCode ?? "");
-      const aiAgrees = ai ? ai.sector === input.sector : false;
-      const ok = nafOk && aiAgrees && (input.sector === "insurance" || proven.length > 0);
+      const keywords = input.evidence.filter((e) => e.signal === key && SIGNAL_PATTERNS[key].test(fold(e.excerpt))).map((e) => e.id);
+      const site = [...new Set([...proven, ...keywords])];
+      const aiAgrees = ai?.sector === input.sector;
+      const ok = nafOk && ai?.sector !== "other" && (input.sector === "insurance" || site.length > 0 || aiAgrees);
       if (ok) {
         breakdown.sectorMatch = POINTS.sectorMatch;
-        proofs.sectorMatch = [`NAF ${input.nafCode}`, ...proven];
-        justification.push(`Secteur ciblé (${SECTOR_LABEL[input.sector]}) : NAF ${input.nafCode}${proven.length ? `, ${proven.join(", ")}` : ""}.`);
+        const extra = site.length ? site : aiAgrees && input.sector === "credit" ? ["analyse du site"] : [];
+        proofs.sectorMatch = [`NAF ${input.nafCode}`, ...extra];
+        justification.push(`Secteur ciblé (${SECTOR_LABEL[input.sector]}) : NAF ${input.nafCode}${extra.length ? `, ${extra.join(", ")}` : ""}.`);
       } else if (claim?.present) {
         unproven.push(criterion);
       }
@@ -163,16 +172,19 @@ export function scoreProspect(input: QualificationInput, ai: QualificationOutput
     unproven.push("paidReferrals");
   }
 
-  const bracket = input.sizeBracket ?? "NN";
-  if (bracket === "00" || SMALL_COMPANY_BRACKETS.has(bracket)) {
+  if (smallCompany(input.sizeBracket)) {
     breakdown.companySize = POINTS.companySize;
     proofs.companySize = [`registre : ${input.sizeLabel}`];
-    justification.push(`Taille adaptée : ${input.sizeLabel} (registre).`);
+    justification.push(`Taille adaptée : ${input.sizeLabel} (PME au registre).`);
   }
-  if (input.email?.domainMatch && input.email.mxVerified) {
+  if (input.email?.mxVerified && input.email.domainMatch) {
     breakdown.verifiedEmail = POINTS.verifiedEmail;
     proofs.verifiedEmail = ["adresse publiée sur le site, domaine de l'entreprise, MX valide"];
     justification.push("Adresse professionnelle vérifiée (publiée sur le site, MX valide).");
+  } else if (input.email?.mxVerified) {
+    breakdown.verifiedEmail = FREE_MAIL_POINTS;
+    proofs.verifiedEmail = ["adresse publiée sur le site, messagerie gratuite, MX valide"];
+    justification.push("Adresse publiée sur le site, sur une messagerie gratuite (MX valide).");
   }
 
   const score = Object.values(breakdown).reduce((a, b) => a + b, 0);
@@ -188,6 +200,12 @@ const LABELS: Record<Criterion, string> = {
   verifiedEmail: "Adresse vérifiée",
 };
 
+/** Discovery keeps SMEs of at most 49 people, so an unreported headcount still means a small firm. */
+function smallCompany(bracket: string | null) {
+  const b = bracket ?? "NN";
+  return b === "NN" || b === "00" || SMALL_COMPANY_BRACKETS.has(b);
+}
+
 /** Highest score reachable from what was collected, before spending an AI request. */
 export function maxReachableScore(input: QualificationInput) {
   const has = (key: SignalKey) => input.evidence.some((e) => e.signal === key);
@@ -195,12 +213,9 @@ export function maxReachableScore(input: QualificationInput) {
   if (has("partnerProgram")) max += POINTS.partnerProgram;
   if (has("paidReferrals")) max += POINTS.paidReferrals;
   if (has("recruitingPartners")) max += POINTS.recruitingPartners;
-  if (SECTOR_NAF[input.sector].includes(input.nafCode ?? "") && (input.sector === "insurance" || has(input.sector))) {
-    max += POINTS.sectorMatch;
-  }
-  const bracket = input.sizeBracket ?? "NN";
-  if (bracket === "00" || SMALL_COMPANY_BRACKETS.has(bracket)) max += POINTS.companySize;
-  if (input.email?.domainMatch && input.email.mxVerified) max += POINTS.verifiedEmail;
+  if (SECTOR_NAF[input.sector].includes(input.nafCode ?? "")) max += POINTS.sectorMatch;
+  if (smallCompany(input.sizeBracket)) max += POINTS.companySize;
+  if (input.email?.mxVerified) max += input.email.domainMatch ? POINTS.verifiedEmail : FREE_MAIL_POINTS;
   return max;
 }
 
@@ -229,8 +244,9 @@ export function decide(input: QualificationInput, ai: QualificationOutput | null
     }
     return { decision: "qualified", reasons: [`score ${score.score}/100`] };
   }
-  if (score.score >= minScore - MANUAL_REVIEW_BAND && (ai.uncertain || score.unproven.length > 0)) {
+  if (score.score >= minScore - MANUAL_REVIEW_BAND) {
     reasons.push(`score ${score.score}/100 proche du seuil`);
+    if (ai.uncertain) reasons.push(`incertitude : ${ai.uncertaintyReason ?? "non précisée"}`);
     if (score.unproven.length) reasons.push(`signaux sans preuve : ${score.unproven.join(", ")}`);
     return { decision: "manual_review", reasons };
   }

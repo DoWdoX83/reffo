@@ -19,27 +19,34 @@ const STATUSES: ProspectStatus[] = [
   "no_website",
   "excluded",
 ];
+const SORTS = ["score", "status"] as const;
+type Sort = (typeof SORTS)[number];
 
 export default async function ProspectsPage({ searchParams }: PageProps<"/prospecting/prospects">) {
   const params = await searchParams;
   const page = pageParam(params.page);
   const status = STATUSES.find((s) => s === params.status);
   const search = stringParam(params.search);
+  const sort = SORTS.find((s) => s === params.sort);
   const [{ data, meta }, t, tp] = await Promise.all([
-    listProspects(page, status, search),
+    listProspects(page, status, search, undefined, sort),
     getTranslations("admin.prospecting.prospects"),
     getTranslations("admin.prospecting"),
   ]);
 
-  const href = (next: { page?: number; status?: string }) => {
+  const href = (next: { page?: number; status?: string; sort?: Sort }) => {
     const q = new URLSearchParams();
     const s = "status" in next ? next.status : status;
+    const o = "sort" in next ? next.sort : sort;
     if (s) q.set("status", s);
     if (search) q.set("search", search);
+    if (o) q.set("sort", o);
     if (next.page && next.page > 1) q.set("page", String(next.page));
     const str = q.toString();
     return `/prospecting/prospects${str ? `?${str}` : ""}`;
   };
+  // Clicking the active column again restores the default order (latest activity first).
+  const sortBy = (column: Sort) => ({ href: href({ sort: sort === column ? undefined : column }), active: sort === column });
 
   return (
     <div className="flex flex-col gap-6">
@@ -49,7 +56,7 @@ export default async function ProspectsPage({ searchParams }: PageProps<"/prospe
           action="/prospecting/prospects"
           defaultValue={search}
           placeholder={t("search")}
-          keep={{ status }}
+          keep={{ status, sort }}
         />
         <FilterTabs
           label={t("filter")}
@@ -66,8 +73,8 @@ export default async function ProspectsPage({ searchParams }: PageProps<"/prospe
         columns={[
           { label: t("columns.company") },
           { label: t("columns.sector") },
-          { label: t("columns.score"), align: "right" },
-          { label: t("columns.status") },
+          { label: t("columns.score"), align: "right", sort: sortBy("score") },
+          { label: t("columns.status"), sort: sortBy("status") },
           { label: t("columns.lastAction") },
           { label: t("columns.date") },
         ]}

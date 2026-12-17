@@ -450,14 +450,18 @@ export const prospectingService = {
 
   // ---- Prospects ----------------------------------------------------------
 
-  async companies(ctx: AuthedContext, query: { page: number; pageSize: number; status?: string; sector?: string; search?: string }): Promise<Page<ProspectSummary>> {
+  async companies(
+    ctx: AuthedContext,
+    query: { page: number; pageSize: number; status?: string; sector?: string; search?: string; sort?: "score" | "status" },
+  ): Promise<Page<ProspectSummary>> {
     await guard(ctx);
     const from = (query.page - 1) * query.pageSize;
     let q = db()
       .from("prospecting_companies")
-      .select("id, name, sector, siren, website_url, city, score, status, status_reason, discovered_at, last_action, last_action_at", { count: "exact" })
-      .order("last_action_at", { ascending: false })
-      .range(from, from + query.pageSize - 1);
+      .select("id, name, sector, siren, website_url, city, score, status, status_reason, discovered_at, last_action, last_action_at", { count: "exact" });
+    if (query.sort === "score") q = q.order("score", { ascending: false, nullsFirst: false });
+    if (query.sort === "status") q = q.order("status_rank").order("score", { ascending: false, nullsFirst: false });
+    q = q.order("last_action_at", { ascending: false }).order("id").range(from, from + query.pageSize - 1);
     if (query.status) q = q.eq("status", query.status);
     if (query.sector) q = q.eq("sector", query.sector);
     if (query.search) {

@@ -90,13 +90,14 @@ export const getProspectingOverview = cache(() =>
 );
 
 export const listProspects = cache(
-  (page: number, status?: string, search?: string, sector?: string) =>
+  (page: number, status?: string, search?: string, sector?: string, sort?: string) =>
     request<Paginated<ProspectSummary>>("admin/prospecting/companies", {
       page,
       pageSize: 25,
       status: status || undefined,
       search: search || undefined,
       sector: sector || undefined,
+      sort: sort || undefined,
     }),
 );
 

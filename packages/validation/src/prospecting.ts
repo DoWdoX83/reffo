@@ -127,6 +127,7 @@ export const prospectsQuerySchema = paginationQuerySchema.extend({
     .enum(["discovered", "no_website", "enriched", "qualified", "manual_review", "rejected", "contacted", "excluded"])
     .optional(),
   sector: prospectSectorSchema.optional(),
+  sort: z.enum(["score", "status"]).optional(),
 });
 
 export const outreachEmailsQuerySchema = paginationQuerySchema.extend({

@@ -25,7 +25,10 @@ exécution prend un verrou (`prospecting_job_runs`), dispose de 45 secondes et e
    tous les envois, aucun pixel ni lien propre au destinataire en dehors de la désinscription.
 5. **Qualification** (Groq, `openai/gpt-oss-20b`) : l'IA ne fait qu'extraire des signaux en citant des extraits
    (E1, E2…) ; le score /100 et la décision sont calculés en TypeScript, un signal sans extrait correspondant ne
-   compte pas. Cas incertains : revue manuelle.
+   compte pas. Barème : secteur confirmé 45 (NAF, plus site ou analyse IA pour le crédit), e-mail publié avec MX
+   25 (10 sur messagerie gratuite), PME 10, puis bonus programme d'apporteurs 10, rémunération 5, recrutement 5.
+   Un petit courtier du secteur avec une adresse vérifiée atteint donc 80. Entre seuil − 15 et seuil, ou en cas
+   d'incertitude ou d'accroche invérifiable : revue manuelle.
 6. **Enrichissement** : domaines déduits des données du registre (noms, enseignes, sigle, nom + métier ou ville,
    nom des dirigeants + métier ; `.fr`, `.com`, `.net`, `.eu`), filtrés par DNS, puis Brave si autorisé. Un site
    est accepté seulement s'il affiche le SIREN (accueil ou mentions légales) ou, à défaut, le code postal du siège

@@ -1,6 +1,6 @@
 import { Badge, Card, cn, type BadgeTone } from "@reffo/ui";
 import type { AdminAccess, PaginationMeta } from "@reffo/types";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -44,7 +44,8 @@ export function DataTable({
   rows,
   empty,
 }: {
-  columns: { label: string; align?: "right" }[];
+  /** `sort.href` toggles the column's ordering, `sort.active` marks the current one. */
+  columns: { label: string; align?: "right"; sort?: { href: string; active: boolean } }[];
   rows: { key: string; href?: string; cells: ReactNode[] }[];
   empty: string;
 }) {
@@ -98,8 +99,27 @@ export function DataTable({
                         i === columns.length - 1 && "pr-5",
                         c.align === "right" && "text-right",
                       )}
+                      aria-sort={c.sort?.active ? "descending" : undefined}
                     >
-                      {c.label}
+                      {c.sort ? (
+                        <Link
+                          href={c.sort.href}
+                          scroll={false}
+                          className={cn(
+                            "hover:text-fg inline-flex items-center gap-1 transition-colors",
+                            c.sort.active && "text-fg",
+                          )}
+                        >
+                          {c.label}
+                          {c.sort.active ? (
+                            <ArrowDown className="size-3.5" aria-hidden="true" />
+                          ) : (
+                            <ArrowUpDown className="size-3.5 opacity-50" aria-hidden="true" />
+                          )}
+                        </Link>
+                      ) : (
+                        c.label
+                      )}
                     </th>
                   ))}
                 </tr>

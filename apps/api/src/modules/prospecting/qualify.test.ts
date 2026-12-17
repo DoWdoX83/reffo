@@ -54,13 +54,29 @@ describe("scoreProspect", () => {
     const score = scoreProspect(input(), ai());
     expect(score.score).toBe(100);
     expect(score.breakdown).toEqual({
-      partnerProgram: 30,
-      paidReferrals: 20,
-      recruitingPartners: 15,
-      sectorMatch: 15,
+      partnerProgram: 10,
+      paidReferrals: 5,
+      recruitingPartners: 5,
+      sectorMatch: 45,
       companySize: 10,
-      verifiedEmail: 10,
+      verifiedEmail: 25,
     });
+  });
+
+  it("qualifies a small broker of the sector with a verified address, partner signals or not", () => {
+    const plain = input({ evidence: [EVIDENCE[3]!] });
+    const a = ai({
+      signals: {
+        partnerProgram: { present: false, evidence: [] },
+        paidReferrals: { present: false, evidence: [] },
+        recruitingPartners: { present: false, evidence: [] },
+        sectorMatch: { present: true, evidence: ["E4"] },
+      },
+      personalizationHook: { text: "Cabinet de courtage en assurance depuis 2004.", evidence: "E4" },
+    });
+    const score = scoreProspect(plain, a);
+    expect(score.score).toBe(80);
+    expect(decide(plain, a, score, 80).decision).toBe("qualified");
   });
 
   it("ignores claims citing evidence that does not support them", () => {
@@ -94,30 +110,30 @@ describe("scoreProspect", () => {
     expect(score.breakdown.paidReferrals).toBe(0);
   });
 
-  it("requires website evidence for credit brokers (NAF 66.19B is broad)", () => {
+  it("confirms credit brokers (NAF 66.19B is broad) with the website or the model's reading", () => {
     const credit = input({ sector: "credit", nafCode: "66.19B" });
-    expect(scoreProspect(credit, ai({ sector: "credit" })).breakdown.sectorMatch).toBe(0);
+    expect(scoreProspect(credit, null).breakdown.sectorMatch).toBe(0);
+    expect(scoreProspect(credit, ai({ sector: "credit" })).breakdown.sectorMatch).toBe(45);
     const withProof = input({
       sector: "credit",
       nafCode: "66.19B",
       evidence: [...EVIDENCE, { id: "E5", url: "https://x.fr", signal: "credit", excerpt: "Courtier en crédit immobilier à Lyon." }],
     });
-    const result = scoreProspect(
-      withProof,
-      ai({ sector: "credit", signals: { ...ai().signals, sectorMatch: { present: true, evidence: ["E5"] } } }),
-    );
-    expect(result.breakdown.sectorMatch).toBe(15);
+    expect(scoreProspect(withProof, null).breakdown.sectorMatch).toBe(45);
+    expect(scoreProspect(withProof, ai({ sector: "other" })).breakdown.sectorMatch).toBe(0);
   });
 
   it("scores size from the registry and the e-mail only when verified", () => {
     expect(scoreProspect(input({ sizeBracket: "21" }), ai()).breakdown.companySize).toBe(0);
+    expect(scoreProspect(input({ sizeBracket: null }), ai()).breakdown.companySize).toBe(10);
     expect(scoreProspect(input({ email: { domainMatch: true, mxVerified: false } }), ai()).breakdown.verifiedEmail).toBe(0);
-    expect(scoreProspect(input({ email: { domainMatch: false, mxVerified: true } }), ai()).breakdown.verifiedEmail).toBe(0);
+    expect(scoreProspect(input({ email: { domainMatch: false, mxVerified: true } }), ai()).breakdown.verifiedEmail).toBe(10);
   });
 
   it("estimates the reachable score before any AI call", () => {
     expect(maxReachableScore(input())).toBe(100);
-    expect(maxReachableScore(input({ evidence: [] }))).toBe(35);
+    expect(maxReachableScore(input({ evidence: [] }))).toBe(80);
+    expect(maxReachableScore(input({ evidence: [], email: null }))).toBe(55);
   });
 });
 
@@ -143,7 +159,7 @@ describe("decide (deterministic rules)", () => {
   });
 
   it("rejects low scores and off-sector activities", () => {
-    const weak = input({ evidence: [] });
+    const weak = input({ evidence: [], sizeBracket: "21", email: { domainMatch: true, mxVerified: false } });
     const a = ai({ signals: { partnerProgram: { present: false, evidence: [] }, paidReferrals: { present: false, evidence: [] }, recruitingPartners: { present: false, evidence: [] }, sectorMatch: { present: true, evidence: [] } } });
     expect(decide(weak, a, scoreProspect(weak, a), 80).decision).toBe("rejected");
     const other = input({ nafCode: "70.22Z" });
@@ -152,8 +168,8 @@ describe("decide (deterministic rules)", () => {
 
   it("respects a configurable threshold", () => {
     const s = scoreProspect(input(), ai());
-    expect(decide(input(), ai(), { ...s, score: 85 }, 90).decision).toBe("rejected");
-    expect(decide(input(), ai({ uncertain: true }), { ...s, score: 85 }, 90).decision).toBe("manual_review");
+    expect(decide(input(), ai(), { ...s, score: 70 }, 90).decision).toBe("rejected");
+    expect(decide(input(), ai(), { ...s, score: 85 }, 90).decision).toBe("manual_review");
     expect(decide(input(), ai(), { ...s, score: 85 }, 80).decision).toBe("qualified");
   });
 });

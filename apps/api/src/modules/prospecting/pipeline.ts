@@ -665,6 +665,10 @@ export async function buildQualificationInput(company: CompanyRow): Promise<{ in
   const evidence: Evidence[] = (sources.data ?? [])
     .filter((s) => s.excerpt && s.signal)
     .map((s, i) => ({ id: `E${i + 1}`, url: s.url, signal: s.signal as Evidence["signal"], excerpt: s.excerpt! }));
+  const description = (company.signals as { description?: string } | null)?.description?.trim();
+  if (description && description.length >= 15 && company.website_url && !evidence.some((e) => e.excerpt === description)) {
+    evidence.push({ id: `E${evidence.length + 1}`, url: company.website_url, signal: company.sector as ProspectSector, excerpt: description });
+  }
   const best = pickEmail((contacts.data ?? []).map((c) => ({ email: c.email, kind: c.kind as "role" | "named", sourceUrl: c.source_url, domainMatch: c.domain_match })));
   const bestRow = (contacts.data ?? []).find((c) => c.email === best?.email);
   return {

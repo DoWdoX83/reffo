@@ -2706,6 +2706,7 @@ export type Database = {
           last_action: string | null
           last_action_at: string
           updated_at: string
+          status_rank: number | null
         }
         Insert: {
           id?: string
@@ -2737,6 +2738,7 @@ export type Database = {
           last_action?: string | null
           last_action_at?: string
           updated_at?: string
+          status_rank?: never
         }
         Update: {
           id?: string
@@ -2768,6 +2770,7 @@ export type Database = {
           last_action?: string | null
           last_action_at?: string
           updated_at?: string
+          status_rank?: never
         }
         Relationships: [
 
