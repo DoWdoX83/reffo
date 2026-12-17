@@ -95,7 +95,7 @@ export function CampaignFormDialog({ campaign }: { campaign?: ProspectingCampaig
         )}
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
-        <form onSubmit={submit}>
+        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
           <DialogHeader>
             <DialogTitle>{campaign ? campaign.name : t("new")}</DialogTitle>
           </DialogHeader>

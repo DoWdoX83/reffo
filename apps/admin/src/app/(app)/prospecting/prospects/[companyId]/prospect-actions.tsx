@@ -49,7 +49,7 @@ function ReviewDialog({ companyId, decision }: { companyId: string; decision: "q
         </Button>
       </DialogTrigger>
       <DialogContent>
-        <form onSubmit={submit}>
+        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
           <DialogHeader>
             <DialogTitle>{t("reviewTitle")}</DialogTitle>
             <DialogDescription>{t("reviewDescription")}</DialogDescription>
