@@ -76,6 +76,22 @@ export const billingRepository = {
       .select("organization_id");
   },
 
+  /**
+   * A paid subscription replaces the complimentary licenses granted before it started
+   * (a license granted later by an admin, on top of the subscription, is kept).
+   */
+  revokeComplimentaryLicenses(organizationId: string, subscribedAt: Date) {
+    return service()
+      .from("subscription_overrides")
+      .update({ revoked_at: new Date().toISOString() })
+      .eq("organization_id", organizationId)
+      .eq("kind", "complimentary_license")
+      .is("revoked_at", null)
+      .gt("ends_at", new Date().toISOString())
+      .lt("created_at", subscribedAt.toISOString())
+      .select("id");
+  },
+
   recordEvent(eventId: string, type: string, payload: Json) {
     return service()
       .from("webhook_events")

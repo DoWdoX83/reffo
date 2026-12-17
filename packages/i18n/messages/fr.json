@@ -166,7 +166,7 @@
       "license": {
         "badge": "Licence offerte",
         "title": "Licence offerte valable jusqu'au {date}",
-        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro sans abonnement. Abonnez-vous avant cette date pour continuer sans interruption.",
+        "description": "Votre organisation a accès à toutes les fonctionnalités de Reffo Pro sans abonnement. Abonnez-vous avant cette date pour continuer sans interruption : l'abonnement prend effet immédiatement et remplace la licence offerte.",
         "plan": "Accès offert par Reffo : aucun prélèvement n'est prévu pendant la licence."
       },
       "lifetimeLicense": {
@@ -178,8 +178,8 @@
       "freeTier": {
         "badge": "Période gratuite",
         "title": "Période d'essai gratuite valable jusqu'au {date}",
-        "description": "Toutes les fonctionnalités sont disponibles, sauf le paiement des commissions via Reffo. Si vous vous abonnez dès maintenant, le premier prélèvement n'a lieu qu'à la fin de la période gratuite.",
-        "plan": "Aucun prélèvement pendant la période gratuite. Souscrivez ci-dessous pour continuer ensuite."
+        "description": "Toutes les fonctionnalités sont disponibles, sauf le paiement des commissions via Reffo. En vous abonnant, vous passez immédiatement à Reffo Pro complet, paiement via Reffo inclus.",
+        "plan": "Aucun prélèvement pendant la période gratuite. Abonnez-vous ci-dessous pour débloquer tout Reffo Pro dès maintenant."
       }
     },
     "status": {
@@ -249,7 +249,7 @@
     "suspended": "Cette organisation est suspendue. Contactez le support Reffo.",
     "choosePlan": "Choisir une offre",
     "freeTier": "Période gratuite : {days, plural, =0 {dernier jour} one {# jour restant} other {# jours restants}}",
-    "freeTierHint": "Abonnez-vous pour continuer après cette date (le paiement ne commence qu'à la fin de la période gratuite).",
+    "freeTierHint": "Abonnez-vous pour continuer après cette date et débloquer le paiement des commissions via Reffo.",
     "subscribe": "S'abonner"
   },
   "dashboard": {
@@ -944,9 +944,22 @@
       "devChange": "Changer de mode (dev)",
       "devHint": "Mode développement : vous pouvez changer de mode à tout moment, y compris vers le paiement via Reffo. En production, ce choix est définitif.",
       "current": "Actuel",
-      "subscribersOnly": "Réservé aux abonnés",
+      "subscribersOnly": "Avec l'abonnement",
+      "subscribe": {
+        "title": "Payez vos apporteurs via Reffo",
+        "description": "Le paiement des commissions via Reffo est inclus dans l'abonnement Reffo Pro.",
+        "points": {
+          "debit": "Un seul prélèvement SEPA par mois, au jour que vous choisissez.",
+          "payouts": "Chaque apporteur reçoit automatiquement sa commission par virement, via Stripe.",
+          "fees": "Des frais de service s'appliquent aux commissions versées : vous les validez avant d'activer le paiement."
+        },
+        "replaces": "En vous abonnant, votre période gratuite prend fin et l'abonnement démarre aujourd'hui. Vous revenez ensuite sur cette page pour activer le paiement via Reffo.",
+        "ownerOnly": "Seul un administrateur de l'organisation peut souscrire l'abonnement.",
+        "button": "Découvrir le paiement via Reffo",
+        "success": "Abonnement activé : vous pouvez maintenant choisir le paiement via Reffo."
+      },
       "upgrade": {
-        "freeTier": "Le paiement via Reffo (prélèvement unique, virements automatiques aux apporteurs) est disponible une fois abonné.",
+        "freeTier": "Inclus dans l'abonnement : un seul prélèvement par mois, vos apporteurs sont payés automatiquement.",
         "hint": "Envie d'automatiser ? Passez au paiement via Reffo : un seul prélèvement par mois, les apporteurs sont payés automatiquement.",
         "button": "Passer au paiement via Reffo"
       }

@@ -1,4 +1,5 @@
-import { Badge, Card, EmptyState } from "@reffo/ui";
+import { serverApi } from "@reffo/auth/server";
+import { Alert, Badge, Card, EmptyState } from "@reffo/ui";
 import { Coins } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -21,10 +22,19 @@ export default async function CommissionsPage({
   params,
   searchParams,
 }: PageProps<"/o/[orgId]/commissions">) {
-  const [{ orgId }, { mandate: mandateReturn, session_id: sessionId }] = await Promise.all([
-    params,
-    searchParams,
-  ]);
+  const [{ orgId }, { mandate: mandateReturn, session_id: sessionId, checkout }] =
+    await Promise.all([params, searchParams]);
+
+  // Back from Stripe Checkout (subscribed from the free tier): pull the new state now.
+  if (checkout === "success") {
+    try {
+      const api = await serverApi("company");
+      await api.post(`organizations/${encodeURIComponent(orgId)}/billing/sync`);
+    } catch {
+      // The webhook will catch up; the page shows the last known state.
+    }
+  }
+
   const [organization, rules, schedule, t] = await Promise.all([
     getOrganization(orgId),
     listCommissionRules(orgId),
@@ -56,11 +66,24 @@ export default async function CommissionsPage({
         {canManage && rules.length > 0 && <RuleDialog organizationId={orgId} currency={currency} />}
       </div>
 
+      {checkout === "success" && !organization.entitlements.freeTier && (
+        <Alert tone="success">{t("payoutMode.subscribe.success")}</Alert>
+      )}
+
       <PayoutModeCard
         organizationId={orgId}
         mode={organization.commissionPayoutMode}
         canManage={canManage}
         freeTier={organization.entitlements.freeTier}
+        subscription={
+          organization.billing
+            ? {
+                offers: organization.billing.offers,
+                currency: organization.billing.currency,
+                canSubscribe: organization.permissions.includes("billing.manage"),
+              }
+            : undefined
+        }
         devMode={process.env.NODE_ENV === "development"}
         schedule={schedule}
         collectionDay={organization.commissionCollectionDay}

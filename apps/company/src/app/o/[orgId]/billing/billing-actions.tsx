@@ -11,10 +11,13 @@ export function SubscribeForm({
   organizationId,
   offers,
   currency,
+  returnTo,
 }: {
   organizationId: string;
   offers: BillingOffer[];
   currency: CurrencyCode;
+  /** Page to come back to after Stripe Checkout (billing page by default). */
+  returnTo?: "billing" | "commissions";
 }) {
   const t = useTranslations("billing");
   const [interval, setInterval] = useState<BillingInterval>("month");
@@ -25,7 +28,7 @@ export function SubscribeForm({
   function subscribe() {
     setError(null);
     startTransition(async () => {
-      const result = await startCheckoutAction(organizationId, { interval });
+      const result = await startCheckoutAction(organizationId, { interval, returnTo });
       if (result.ok) window.location.assign(result.data.url);
       else setError(result.message);
     });

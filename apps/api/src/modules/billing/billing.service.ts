@@ -16,6 +16,8 @@ import { billingRepository as repo } from "./billing.repository";
 const PRICE_ID = /^price_[A-Za-z0-9]+$/;
 /** A subscription in one of these states must be managed from the portal, not re-bought. */
 const LIVE = new Set(["trialing", "active", "past_due", "unpaid", "paused", "incomplete"]);
+/** A subscription in one of these states takes over from a complimentary license. */
+const PAID = new Set(["trialing", "active", "past_due"]);
 
 const HANDLED_EVENTS = new Set([
   "checkout.session.completed",
@@ -88,6 +90,21 @@ async function syncCustomer(customerId: string, observedAt: Date, log: Logger) {
   if (!planId) log.warn("billing.unknown_price", { organizationId });
 
   const columns = toSubscriptionColumns(subscription);
+  // An unpaid checkout (3-D Secure pending, abandoned or declined) must not end the free
+  // tier: it only takes over once Stripe reports a paid state.
+  if (!PAID.has(columns.status)) {
+    const current = await repo.subscription(organizationId);
+    if (current.error) throw current.error;
+    const freeTier =
+      current.data?.status === "trialing" &&
+      !current.data.stripe_subscription_id &&
+      !!current.data.trial_ends_at &&
+      new Date(current.data.trial_ends_at) > new Date();
+    if (freeTier) {
+      log.info("billing.free_tier_kept", { organizationId, status: columns.status });
+      return "processed" as const;
+    }
+  }
   const { data, error } = await repo.applySubscription(
     organizationId,
     planId ? { ...columns, plan_id: planId } : columns,
@@ -99,6 +116,17 @@ async function syncCustomer(customerId: string, observedAt: Date, log: Logger) {
     status: columns.status,
     applied: (data?.length ?? 0) > 0,
   });
+
+  if (PAID.has(columns.status)) {
+    const revoked = await repo.revokeComplimentaryLicenses(
+      organizationId,
+      new Date(subscription.created * 1000),
+    );
+    if (revoked.error) throw revoked.error;
+    if (revoked.data?.length) {
+      log.info("billing.license_replaced", { organizationId, count: revoked.data.length });
+    }
+  }
   return "processed" as const;
 }
 
@@ -159,14 +187,12 @@ export const billingService = {
       if (!customerId) throw new AppError("INTERNAL_ERROR");
     }
 
-    // Subscribing during the free tier: Stripe starts billing when it ends (min. 48 h ahead).
-    const freeUntil =
-      current.status === "trialing" && current.trial_ends_at
-        ? Math.floor(new Date(current.trial_ends_at).getTime() / 1000)
-        : 0;
-    const trialEnd = freeUntil > Date.now() / 1000 + 49 * 3600 ? freeUntil : undefined;
-
-    const page = billingPage(orgId);
+    // Subscribing during the free tier replaces it: billing starts now and the paid
+    // subscription unlocks everything at once (payments via reffo included).
+    const page =
+      input.returnTo === "commissions"
+        ? `${env().NEXT_PUBLIC_COMPANY_APP_URL}/o/${orgId}/commissions`
+        : billingPage(orgId);
     const session = await callStripe(ctx.log, "checkout.sessions.create", () =>
       stripe().checkout.sessions.create({
         mode: "subscription",
@@ -179,10 +205,7 @@ export const billingService = {
         customer_update: { address: "auto", name: "auto" },
         locale: "fr",
         metadata: { organization_id: orgId },
-        subscription_data: {
-          metadata: { organization_id: orgId },
-          ...(trialEnd ? { trial_end: trialEnd } : {}),
-        },
+        subscription_data: { metadata: { organization_id: orgId } },
         success_url: `${page}?checkout=success`,
         cancel_url: `${page}?checkout=canceled`,
       }),

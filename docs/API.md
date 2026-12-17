@@ -135,7 +135,8 @@ Publics : `GET/POST /v1/prospecting/unsubscribe/:token` (page de confirmation, d
 ## Période gratuite
 
 - Offerte par l'admin (invitation ou fiche organisation) : abonnement `trialing` sans Stripe, `entitlements.freeTier = true`, accès complet jusqu'à `trialEndsAt`, puis lecture seule (`trial_expired`) jusqu'à l'abonnement.
-- S'abonner pendant la période gratuite : Stripe ne facture qu'à sa fin (`trial_end`, si plus de 48 h restantes).
+- Un abonnement payant (`active`, `trialing`, `past_due`) remplace une licence offerte accordée avant lui : elle est révoquée à la synchronisation Stripe (webhook ou retour de Checkout). Une licence accordée après le début de l'abonnement est conservée.
+- S'abonner pendant la période gratuite la remplace : facturation immédiate, l'abonnement payant débloque aussitôt tout Reffo Pro (dont le paiement via Reffo). `POST …/billing/checkout` accepte `returnTo: "commissions"` pour revenir sur la page Règles commissions après Stripe.
 - Pendant la période gratuite, le paiement via Reffo (`stripe_connect`) est refusé (`FREE_TIER_RESTRICTED`). Une fois abonnée, une organisation en `off_platform` peut passer à `stripe_connect` (pas l'inverse).
 
 ## Notifications in-app
