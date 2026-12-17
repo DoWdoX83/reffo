@@ -18,7 +18,7 @@ function authorized(request: Request, secret: string) {
 /** Scheduled job guarded by `Authorization: Bearer $CRON_SECRET`. */
 export function cronJob(
   path: string,
-  run: (log: Logger) => Promise<unknown>,
+  run: (log: Logger, request: Request) => Promise<unknown>,
   options: { ready?: () => boolean } = {},
 ) {
   return async (request: Request): Promise<Response> => {
@@ -29,6 +29,6 @@ export function cronJob(
       return json(503, { error: "not configured" });
     }
     if (!authorized(request, secret)) return json(401, { error: "unauthorized" });
-    return json(200, await run(log));
+    return json(200, await run(log, request));
   };
 }

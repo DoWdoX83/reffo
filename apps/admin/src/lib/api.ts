@@ -11,7 +11,15 @@ import type {
   AdminUserSummary,
   ApiSuccess,
   Me,
+  OutreachEmail,
   PaginationMeta,
+  ProspectDetail,
+  ProspectSummary,
+  ProspectingCampaign,
+  ProspectingCampaignDetail,
+  ProspectingJobRun,
+  ProspectingOverview,
+  ProspectingSettingsView,
 } from "@reffo/types";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
@@ -74,3 +82,53 @@ export const listCollections = cache((page: number, status?: string) =>
 );
 
 export const getSettings = cache(() => read<AdminSettings>("admin/settings"));
+
+// ---- Prospection IA ---------------------------------------------------------
+
+export const getProspectingOverview = cache(() =>
+  read<ProspectingOverview>("admin/prospecting/overview"),
+);
+
+export const listProspects = cache(
+  (page: number, status?: string, search?: string, sector?: string) =>
+    request<Paginated<ProspectSummary>>("admin/prospecting/companies", {
+      page,
+      pageSize: 25,
+      status: status || undefined,
+      search: search || undefined,
+      sector: sector || undefined,
+    }),
+);
+
+export const getProspect = cache((id: string) =>
+  read<ProspectDetail>(`admin/prospecting/companies/${encodeURIComponent(id)}`),
+);
+
+export const listOutreachEmails = cache((page: number, status?: string, campaignId?: string) =>
+  request<Paginated<OutreachEmail>>("admin/prospecting/emails", {
+    page,
+    pageSize: 25,
+    status: status || undefined,
+    campaignId: campaignId || undefined,
+  }),
+);
+
+export const getOutreachEmail = cache((id: string) =>
+  read<OutreachEmail>(`admin/prospecting/emails/${encodeURIComponent(id)}`),
+);
+
+export const listProspectingCampaigns = cache(() =>
+  read<ProspectingCampaign[]>("admin/prospecting/campaigns"),
+);
+
+export const getProspectingCampaign = cache((id: string) =>
+  read<ProspectingCampaignDetail>(`admin/prospecting/campaigns/${encodeURIComponent(id)}`),
+);
+
+export const getProspectingSettings = cache(() =>
+  read<ProspectingSettingsView>("admin/prospecting/settings"),
+);
+
+export const listProspectingRuns = cache((page: number) =>
+  request<Paginated<ProspectingJobRun>>("admin/prospecting/runs", { page, pageSize: 50 }),
+);

@@ -20,6 +20,7 @@ import {
   Landmark,
   LogOut,
   Menu,
+  Radar,
   Settings,
   Users,
   X,
@@ -50,6 +51,7 @@ export function AppShell({
     { href: "/organizations", label: t("nav.organizations"), icon: Building2 },
     { href: "/users", label: t("nav.users"), icon: Users },
     { href: "/collections", label: t("nav.collections"), icon: Landmark },
+    { href: "/prospecting", label: t("nav.prospecting"), icon: Radar },
     { href: "/settings", label: t("nav.settings"), icon: Settings },
   ];
 

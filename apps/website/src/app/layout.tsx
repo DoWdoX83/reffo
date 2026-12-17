@@ -1,8 +1,9 @@
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { JsonLd } from "@/components/json-ld";
+import { OutreachLinks } from "@/components/outreach-links";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { organizationLd, websiteLd } from "@/lib/seo";
@@ -56,6 +57,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
         <SiteFooter />
         <JsonLd data={[organizationLd, websiteLd]} />
+        <Suspense>
+          <OutreachLinks />
+        </Suspense>
       </body>
     </html>
   );

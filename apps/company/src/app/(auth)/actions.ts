@@ -13,6 +13,8 @@ import { safeNextPath } from "@reffo/auth/redirect";
 import {
   emailSchema,
   forgotPasswordSchema,
+  type OutreachAttribution,
+  outreachAttributionSchema,
   resetPasswordSchema,
   signInSchema,
   signUpSchema,
@@ -28,11 +30,23 @@ export async function signInAction(input: unknown): Promise<FlowResult> {
   return signInWithPassword(APP, parsed.data.email, parsed.data.password);
 }
 
-/** `next` is bound by the page: the invitation the person came from, otherwise onboarding. */
-export async function signUpAction(next: string, input: unknown): Promise<FlowResult> {
+/**
+ * `next` is bound by the page: the invitation the person came from, otherwise onboarding.
+ * `outreach` is the campaign attribution read from the UTM parameters, if any.
+ */
+export async function signUpAction(
+  next: string,
+  outreach: OutreachAttribution | null,
+  input: unknown,
+): Promise<FlowResult> {
   const parsed = signUpSchema.safeParse(input);
   if (!parsed.success) return invalid;
-  return signUp(APP, { ...parsed.data, next: safeNextPath(next, "/onboarding") });
+  const attribution = outreach ? outreachAttributionSchema.safeParse(outreach) : null;
+  return signUp(APP, {
+    ...parsed.data,
+    next: safeNextPath(next, "/onboarding"),
+    outreach: attribution?.success ? attribution.data : undefined,
+  });
 }
 
 export async function resendConfirmationAction(input: unknown): Promise<FlowResult> {

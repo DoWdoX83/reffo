@@ -2486,6 +2486,813 @@ export type Database = {
 
         ]
       }
+      prospecting_api_usage: {
+        Row: {
+          provider: string
+          period: string
+          period_key: string
+          requests: number
+          tokens: number
+          blocked_until: string | null
+          last_error: string | null
+          updated_at: string
+        }
+        Insert: {
+          provider: string
+          period: string
+          period_key: string
+          requests?: number
+          tokens?: number
+          blocked_until?: string | null
+          last_error?: string | null
+          updated_at?: string
+        }
+        Update: {
+          provider?: string
+          period?: string
+          period_key?: string
+          requests?: number
+          tokens?: number
+          blocked_until?: string | null
+          last_error?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+
+        ]
+      }
+      prospecting_attributions: {
+        Row: {
+          organization_id: string
+          campaign_id: string | null
+          campaign_slug: string
+          variant: string | null
+          sector: string | null
+          signed_up_at: string
+          trial_started_at: string | null
+          subscribed_at: string | null
+        }
+        Insert: {
+          organization_id: string
+          campaign_id?: string | null
+          campaign_slug: string
+          variant?: string | null
+          sector?: string | null
+          signed_up_at?: string
+          trial_started_at?: string | null
+          subscribed_at?: string | null
+        }
+        Update: {
+          organization_id?: string
+          campaign_id?: string | null
+          campaign_slug?: string
+          variant?: string | null
+          sector?: string | null
+          signed_up_at?: string
+          trial_started_at?: string | null
+          subscribed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_attributions_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prospecting_attributions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_campaign_days: {
+        Row: {
+          campaign_id: string
+          day: string
+          sent: number
+          sent_insurance: number
+          sent_credit: number
+        }
+        Insert: {
+          campaign_id: string
+          day: string
+          sent?: number
+          sent_insurance?: number
+          sent_credit?: number
+        }
+        Update: {
+          campaign_id?: string
+          day?: string
+          sent?: number
+          sent_insurance?: number
+          sent_credit?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_campaign_days_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_campaigns"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_campaigns: {
+        Row: {
+          id: string
+          slug: string
+          name: string
+          status: string
+          starts_on: string
+          working_days_count: number
+          ends_on: string
+          daily_limit: number
+          total_limit: number
+          sector_quotas: Json
+          ramp_up: number[]
+          variants: string[]
+          auto_approve: boolean
+          sent_count: number
+          activated_at: string | null
+          activated_by: string | null
+          completed_at: string | null
+          stop_reason: string | null
+          created_at: string
+          created_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          slug: string
+          name: string
+          status?: string
+          starts_on: string
+          working_days_count?: number
+          ends_on: string
+          daily_limit?: number
+          total_limit?: number
+          sector_quotas?: Json
+          ramp_up?: number[]
+          variants?: string[]
+          auto_approve?: boolean
+          sent_count?: number
+          activated_at?: string | null
+          activated_by?: string | null
+          completed_at?: string | null
+          stop_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          slug?: string
+          name?: string
+          status?: string
+          starts_on?: string
+          working_days_count?: number
+          ends_on?: string
+          daily_limit?: number
+          total_limit?: number
+          sector_quotas?: Json
+          ramp_up?: number[]
+          variants?: string[]
+          auto_approve?: boolean
+          sent_count?: number
+          activated_at?: string | null
+          activated_by?: string | null
+          completed_at?: string | null
+          stop_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+
+        ]
+      }
+      prospecting_companies: {
+        Row: {
+          id: string
+          siren: string
+          name: string
+          naf_code: string | null
+          sector: string
+          size_bracket: string | null
+          establishments: number | null
+          address: string | null
+          postal_code: string | null
+          city: string | null
+          website_url: string | null
+          domain: string | null
+          status: string
+          status_reason: string | null
+          score: number | null
+          score_breakdown: Json | null
+          score_justification: string | null
+          signals: Json | null
+          personalization: Json | null
+          source_provider: string
+          attempts: number
+          locked_until: string | null
+          discovered_at: string
+          enriched_at: string | null
+          qualified_at: string | null
+          contacted_at: string | null
+          last_action: string | null
+          last_action_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          siren: string
+          name: string
+          naf_code?: string | null
+          sector: string
+          size_bracket?: string | null
+          establishments?: number | null
+          address?: string | null
+          postal_code?: string | null
+          city?: string | null
+          website_url?: string | null
+          domain?: string | null
+          status?: string
+          status_reason?: string | null
+          score?: number | null
+          score_breakdown?: Json | null
+          score_justification?: string | null
+          signals?: Json | null
+          personalization?: Json | null
+          source_provider: string
+          attempts?: number
+          locked_until?: string | null
+          discovered_at?: string
+          enriched_at?: string | null
+          qualified_at?: string | null
+          contacted_at?: string | null
+          last_action?: string | null
+          last_action_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          siren?: string
+          name?: string
+          naf_code?: string | null
+          sector?: string
+          size_bracket?: string | null
+          establishments?: number | null
+          address?: string | null
+          postal_code?: string | null
+          city?: string | null
+          website_url?: string | null
+          domain?: string | null
+          status?: string
+          status_reason?: string | null
+          score?: number | null
+          score_breakdown?: Json | null
+          score_justification?: string | null
+          signals?: Json | null
+          personalization?: Json | null
+          source_provider?: string
+          attempts?: number
+          locked_until?: string | null
+          discovered_at?: string
+          enriched_at?: string | null
+          qualified_at?: string | null
+          contacted_at?: string | null
+          last_action?: string | null
+          last_action_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+
+        ]
+      }
+      prospecting_contacts: {
+        Row: {
+          id: string
+          company_id: string
+          email: string
+          kind: string
+          source_url: string
+          domain_match: boolean
+          mx_verified: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          company_id: string
+          email: string
+          kind: string
+          source_url: string
+          domain_match?: boolean
+          mx_verified?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          company_id?: string
+          email?: string
+          kind?: string
+          source_url?: string
+          domain_match?: boolean
+          mx_verified?: boolean
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_contacts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_companies"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_email_events: {
+        Row: {
+          id: number
+          email_id: string | null
+          campaign_id: string | null
+          type: string
+          detail: Json
+          created_at: string
+        }
+        Insert: {
+          id?: number
+          email_id?: string | null
+          campaign_id?: string | null
+          type: string
+          detail?: Json
+          created_at?: string
+        }
+        Update: {
+          id?: number
+          email_id?: string | null
+          campaign_id?: string | null
+          type?: string
+          detail?: Json
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_email_events_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prospecting_email_events_email_id_fkey"
+            columns: ["email_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_emails"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_emails: {
+        Row: {
+          id: string
+          campaign_id: string
+          company_id: string
+          contact_id: string
+          sector: string
+          variant: string
+          subject: string
+          body: string
+          argument: string | null
+          model: string | null
+          prompt_version_id: string | null
+          validation_errors: string[]
+          status: string
+          failure_kind: string | null
+          error: string | null
+          message_id: string | null
+          unsubscribe_token_hash: string
+          claimed_at: string | null
+          sent_at: string | null
+          replied_at: string | null
+          bounced_at: string | null
+          unsubscribed_at: string | null
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          campaign_id: string
+          company_id: string
+          contact_id: string
+          sector: string
+          variant: string
+          subject: string
+          body: string
+          argument?: string | null
+          model?: string | null
+          prompt_version_id?: string | null
+          validation_errors?: string[]
+          status?: string
+          failure_kind?: string | null
+          error?: string | null
+          message_id?: string | null
+          unsubscribe_token_hash: string
+          claimed_at?: string | null
+          sent_at?: string | null
+          replied_at?: string | null
+          bounced_at?: string | null
+          unsubscribed_at?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          campaign_id?: string
+          company_id?: string
+          contact_id?: string
+          sector?: string
+          variant?: string
+          subject?: string
+          body?: string
+          argument?: string | null
+          model?: string | null
+          prompt_version_id?: string | null
+          validation_errors?: string[]
+          status?: string
+          failure_kind?: string | null
+          error?: string | null
+          message_id?: string | null
+          unsubscribe_token_hash?: string
+          claimed_at?: string | null
+          sent_at?: string | null
+          replied_at?: string | null
+          bounced_at?: string | null
+          unsubscribed_at?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_emails_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prospecting_emails_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prospecting_emails_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prospecting_emails_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_prompt_versions"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_job_runs: {
+        Row: {
+          id: string
+          job: string
+          status: string
+          campaign_id: string | null
+          started_at: string
+          finished_at: string | null
+          summary: Json
+          error: string | null
+        }
+        Insert: {
+          id?: string
+          job: string
+          status?: string
+          campaign_id?: string | null
+          started_at?: string
+          finished_at?: string | null
+          summary?: Json
+          error?: string | null
+        }
+        Update: {
+          id?: string
+          job?: string
+          status?: string
+          campaign_id?: string | null
+          started_at?: string
+          finished_at?: string | null
+          summary?: Json
+          error?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_job_runs_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_campaigns"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_landing_stats: {
+        Row: {
+          campaign_slug: string
+          variant: string
+          sector: string
+          day: string
+          hits: number
+          human_visits: number
+        }
+        Insert: {
+          campaign_slug: string
+          variant: string
+          sector: string
+          day: string
+          hits?: number
+          human_visits?: number
+        }
+        Update: {
+          campaign_slug?: string
+          variant?: string
+          sector?: string
+          day?: string
+          hits?: number
+          human_visits?: number
+        }
+        Relationships: [
+
+        ]
+      }
+      prospecting_prompt_versions: {
+        Row: {
+          id: string
+          kind: string
+          version: number
+          content: string
+          is_active: boolean
+          created_at: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          kind: string
+          version: number
+          content: string
+          is_active?: boolean
+          created_at?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          kind?: string
+          version?: number
+          content?: string
+          is_active?: boolean
+          created_at?: string
+          created_by?: string | null
+        }
+        Relationships: [
+
+        ]
+      }
+      prospecting_qualifications: {
+        Row: {
+          id: string
+          company_id: string
+          model: string | null
+          prompt_version_id: string | null
+          tokens: number | null
+          ai_output: Json | null
+          score: number
+          breakdown: Json
+          decision: string
+          reasons: string[]
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          company_id: string
+          model?: string | null
+          prompt_version_id?: string | null
+          tokens?: number | null
+          ai_output?: Json | null
+          score: number
+          breakdown: Json
+          decision: string
+          reasons?: string[]
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          company_id?: string
+          model?: string | null
+          prompt_version_id?: string | null
+          tokens?: number | null
+          ai_output?: Json | null
+          score?: number
+          breakdown?: Json
+          decision?: string
+          reasons?: string[]
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_qualifications_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prospecting_qualifications_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_prompt_versions"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_settings: {
+        Row: {
+          id: number
+          agent_enabled: boolean
+          dry_run: boolean
+          sending_authorized: boolean
+          min_score: number
+          daily_email_limit: number
+          campaign_email_limit: number
+          sector_split: Json
+          timezone: string
+          working_days: number[]
+          send_start_hour: number
+          send_end_hour: number
+          brave_daily_limit: number
+          brave_monthly_limit: number
+          brave_campaign_limit: number
+          groq_qualification_model: string
+          groq_copy_model: string
+          groq_daily_request_limit: number
+          groq_daily_token_limit: number
+          trial_enabled: boolean
+          trial_days: number
+          pricing_in_email: boolean
+          providers: Json
+          discovery_cursor: Json
+          suspended_reason: string | null
+          suspended_at: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          id?: number
+          agent_enabled?: boolean
+          dry_run?: boolean
+          sending_authorized?: boolean
+          min_score?: number
+          daily_email_limit?: number
+          campaign_email_limit?: number
+          sector_split?: Json
+          timezone?: string
+          working_days?: number[]
+          send_start_hour?: number
+          send_end_hour?: number
+          brave_daily_limit?: number
+          brave_monthly_limit?: number
+          brave_campaign_limit?: number
+          groq_qualification_model?: string
+          groq_copy_model?: string
+          groq_daily_request_limit?: number
+          groq_daily_token_limit?: number
+          trial_enabled?: boolean
+          trial_days?: number
+          pricing_in_email?: boolean
+          providers?: Json
+          discovery_cursor?: Json
+          suspended_reason?: string | null
+          suspended_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: number
+          agent_enabled?: boolean
+          dry_run?: boolean
+          sending_authorized?: boolean
+          min_score?: number
+          daily_email_limit?: number
+          campaign_email_limit?: number
+          sector_split?: Json
+          timezone?: string
+          working_days?: number[]
+          send_start_hour?: number
+          send_end_hour?: number
+          brave_daily_limit?: number
+          brave_monthly_limit?: number
+          brave_campaign_limit?: number
+          groq_qualification_model?: string
+          groq_copy_model?: string
+          groq_daily_request_limit?: number
+          groq_daily_token_limit?: number
+          trial_enabled?: boolean
+          trial_days?: number
+          pricing_in_email?: boolean
+          providers?: Json
+          discovery_cursor?: Json
+          suspended_reason?: string | null
+          suspended_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+
+        ]
+      }
+      prospecting_sources: {
+        Row: {
+          id: string
+          company_id: string
+          kind: string
+          provider: string
+          url: string
+          signal: string | null
+          excerpt: string | null
+          fetched_at: string
+        }
+        Insert: {
+          id?: string
+          company_id: string
+          kind: string
+          provider: string
+          url: string
+          signal?: string | null
+          excerpt?: string | null
+          fetched_at?: string
+        }
+        Update: {
+          id?: string
+          company_id?: string
+          kind?: string
+          provider?: string
+          url?: string
+          signal?: string | null
+          excerpt?: string | null
+          fetched_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospecting_sources_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "prospecting_companies"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      prospecting_suppressions: {
+        Row: {
+          id: string
+          kind: string
+          value_hash: string
+          reason: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          kind: string
+          value_hash: string
+          reason: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          kind?: string
+          value_hash?: string
+          reason?: string
+          created_at?: string
+        }
+        Relationships: [
+
+        ]
+      }
       role_permissions: {
         Row: {
           role_key: string
@@ -3174,6 +3981,103 @@ export type Database = {
           last_author: string
           last_body: string
         }[]
+      }
+      prospecting_acquire_run: {
+        Args: {
+          p_job: string
+          p_stale_seconds: number
+        }
+        Returns: string
+      }
+      prospecting_assert_admin: {
+        Args: {
+          p_write?: boolean
+        }
+        Returns: undefined
+      }
+      prospecting_block_api: {
+        Args: {
+          p_provider: string
+          p_until: string
+          p_error: string
+        }
+        Returns: undefined
+      }
+      prospecting_claim_email: {
+        Args: {
+          p_campaign: string
+          p_day: string
+          p_daily_cap: number
+          p_sector_caps: Json
+        }
+        Returns: string[]
+      }
+      prospecting_complete_email: {
+        Args: {
+          p_email: string
+          p_day: string
+          p_outcome: string
+          p_message_id: string
+          p_error: string
+        }
+        Returns: undefined
+      }
+      prospecting_consume_api: {
+        Args: {
+          p_provider: string
+          p_limits: Json
+          p_campaign: string
+        }
+        Returns: string
+      }
+      prospecting_finish_run: {
+        Args: {
+          p_id: string
+          p_status: string
+          p_summary: Json
+          p_error: string
+          p_campaign: string
+        }
+        Returns: undefined
+      }
+      prospecting_is_customer_domain: {
+        Args: {
+          p_domain: string
+        }
+        Returns: boolean
+      }
+      prospecting_lease_companies: {
+        Args: {
+          p_status: string
+          p_limit: number
+          p_lease_seconds: number
+          p_sector?: string
+        }
+        Returns: string[]
+      }
+      prospecting_lease_draft_candidates: {
+        Args: {
+          p_sector: string
+          p_limit: number
+          p_lease_seconds: number
+        }
+        Returns: string[]
+      }
+      prospecting_record_landing: {
+        Args: {
+          p_campaign_slug: string
+          p_variant: string
+          p_sector: string
+          p_human: boolean
+        }
+        Returns: undefined
+      }
+      prospecting_record_tokens: {
+        Args: {
+          p_provider: string
+          p_tokens: number
+        }
+        Returns: undefined
       }
       rate_limit_consume: {
         Args: {

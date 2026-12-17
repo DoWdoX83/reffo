@@ -14,6 +14,22 @@ const csv = z
 const blankAsUndefined = <S extends z.ZodType>(inner: S) =>
   z.preprocess((v) => (v === "" ? undefined : v), inner.optional());
 
+/** Lenient boolean: anything other than an explicit true/false keeps the safe fallback. */
+const boolFlag = (fallback: "true" | "false") =>
+  z.preprocess((v) => {
+    const s = String(v ?? "").trim().toLowerCase();
+    if (["true", "1", "yes"].includes(s)) return true;
+    if (["false", "0", "no"].includes(s)) return false;
+    return fallback === "true";
+  }, z.boolean());
+
+/** Lenient non-negative integer: an unreadable value keeps the fallback. */
+const limit = (fallback: number) =>
+  z.preprocess((v) => {
+    const n = Number(String(v ?? "").trim());
+    return v !== undefined && v !== "" && Number.isInteger(n) && n >= 0 ? n : fallback;
+  }, z.number().int().min(0));
+
 const schema = z.object({
   REFFO_ENV: z.enum(["local", "preview", "staging", "production"]).default("local"),
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
@@ -47,6 +63,28 @@ const schema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((v) => v === "true"),
+  // Prospecting agent. Every limit below is a hard ceiling: admin settings can only go lower.
+  SMTP_SECURE: boolFlag("true"),
+  SMTP_FROM: blankAsUndefined(z.string().min(3)),
+  IMAP_HOST: blankAsUndefined(z.string().min(3)),
+  IMAP_PORT: z.coerce.number().int().positive().default(993),
+  IMAP_SECURE: boolFlag("true"),
+  IMAP_USER: blankAsUndefined(z.string().min(3)),
+  IMAP_PASSWORD: blankAsUndefined(z.string().min(1)),
+  GROQ_API_KEY: blankAsUndefined(z.string().min(10)),
+  BRAVE_API_KEY: blankAsUndefined(z.string().min(10)),
+  BRAVE_ENABLED: boolFlag("false"),
+  BRAVE_DAILY_REQUEST_LIMIT: limit(40),
+  BRAVE_MONTHLY_REQUEST_LIMIT: limit(900),
+  BRAVE_CAMPAIGN_REQUEST_LIMIT: limit(200),
+  AGENT_ENABLED: boolFlag("false"),
+  AGENT_DRY_RUN: boolFlag("true"),
+  AGENT_DAILY_EMAIL_LIMIT: limit(50),
+  AGENT_CAMPAIGN_EMAIL_LIMIT: limit(250),
+  AGENT_MIN_LEAD_SCORE: limit(80),
+  REFFO_URL: z.url().default("https://reffo.fr"),
+  POSTHOG_API_KEY: blankAsUndefined(z.string().startsWith("phc_")),
+  POSTHOG_HOST: z.url().default("https://eu.i.posthog.com"),
 });
 
 export type ApiEnv = z.infer<typeof schema> & { corsOrigins: string[] };

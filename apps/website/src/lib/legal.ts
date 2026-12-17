@@ -62,4 +62,17 @@ export const subprocessors: Subprocessor[] = [
     location: "États-Unis",
     safeguards: "Data Privacy Framework, clauses contractuelles types",
   },
+  {
+    name: "OVH SAS",
+    purpose: "Messagerie de contact@reffo.fr (e-mails de prospection et réponses)",
+    location: "Union européenne (France)",
+    safeguards: "Hébergement dans l'Union européenne",
+  },
+  {
+    name: "Groq, Inc.",
+    purpose:
+      "Analyse de données professionnelles publiques et rédaction des e-mails de prospection (aucune donnée des clients de la plateforme)",
+    location: "États-Unis",
+    safeguards: "Clauses contractuelles types",
+  },
 ];

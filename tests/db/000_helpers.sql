@@ -63,5 +63,7 @@ select set_config('reffo_tests.user_c', 'c0000000-0000-4000-8000-000000000003', 
 select set_config('reffo_tests.user_d', 'd0000000-0000-4000-8000-000000000004', true);
 select set_config('reffo_tests.user_e', 'e0000000-0000-4000-8000-000000000005', true);
 
-select reffo_tests.ok((select count(*) = 5 from public.profiles where email like '%@reffo-tests.invalid'),
+select reffo_tests.ok((select count(*) = 5 from public.profiles where id in (
+    reffo_tests.id('user_a'), reffo_tests.id('user_b'), reffo_tests.id('user_c'),
+    reffo_tests.id('user_d'), reffo_tests.id('user_e'))),
   'profiles are created from auth.users');

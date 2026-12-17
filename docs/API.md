@@ -107,6 +107,31 @@ Réservé aux comptes de `platform_admins`. Rôle `support` en lecture seule ; �
 | PUT     | `/v1/admin/fee-schedule`                            | `{partnerRateBps, partnerMinMinor, termsVersion}`                                                                                                                                                                                                                                                                   |
 | PUT     | `/v1/admin/feature-flags/:key`                      | `{enabled}`                                                                                                                                                                                                                                                                                                         |
 
+### Prospection IA (`/v1/admin/prospecting/*`)
+
+Mêmes règles d'accès (`prospecting_assert_admin` avec le JWT de l'appelant, puis client service) ; aucune donnée exposée aux applications clientes. Voir [PROSPECTING.md](PROSPECTING.md).
+
+| Méthode     | Route                                                 | Description                                                                          |
+| ----------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| GET         | `/v1/admin/prospecting/overview`                      | statut de l'agent, campagne active, compteurs, conversion, quotas gratuits           |
+| GET / PUT   | `/v1/admin/prospecting/settings`                      | configuration + état du serveur (sans secret) + prompts ; PUT super_admin            |
+| POST        | `/v1/admin/prospecting/prompts`                       | `{kind, content}` : nouvelle version active                                          |
+| POST        | `/v1/admin/prospecting/prompts/reset`                 | `{kind}` : retour au prompt intégré                                                  |
+| GET         | `/v1/admin/prospecting/companies`                     | paginé ; `status`, `sector`, `search`                                                |
+| GET / DELETE| `/v1/admin/prospecting/companies/:companyId`          | fiche (sources, contacts, analyses, e-mails) ; DELETE = effacement RGPD             |
+| POST        | `/v1/admin/prospecting/companies/:companyId/review`   | `{decision: "qualify" \| "reject", reason?}`                                         |
+| POST        | `/v1/admin/prospecting/suppressions`                  | `{email?, domain?}` : liste d'opposition (empreintes)                                |
+| GET         | `/v1/admin/prospecting/emails`                        | paginé ; `status`, `campaignId`                                                      |
+| GET / PATCH | `/v1/admin/prospecting/emails/:emailId`               | aperçu exact ; PATCH `{subject, body}` (repasse en relecture)                        |
+| POST        | `/v1/admin/prospecting/emails/:emailId/decision`      | `{decision: "approve" \| "reject" \| "retry"}` (retry : échec certain uniquement)    |
+| GET / POST  | `/v1/admin/prospecting/campaigns`                     | liste ; création                                                                     |
+| GET / PATCH | `/v1/admin/prospecting/campaigns/:campaignId`         | détail + résultats par variante ; modification (brouillon, simulation, pause)        |
+| POST        | `/v1/admin/prospecting/campaigns/:campaignId/transition` | `{action: simulate \| activate \| pause \| resume \| stop, confirm?, reason?}`    |
+| GET / POST  | `/v1/admin/prospecting/runs`                          | journal ; POST = exécuter maintenant (mêmes verrous et garde-fous)                   |
+| POST        | `/v1/admin/prospecting/smtp-test`                     | `{send}` : vérifie le SMTP ; `send` = test vers l'adresse de l'admin uniquement      |
+
+Publics : `GET/POST /v1/prospecting/unsubscribe/:token` (page de confirmation, désinscription en un clic RFC 8058) et `POST /v1/prospecting/landing` (compteur agrégé des visites). Planifié : `GET /v1/cron/prospecting` (Bearer `CRON_SECRET`, toutes les 10 minutes via `pg_cron`).
+
 ## Période gratuite
 
 - Offerte par l'admin (invitation ou fiche organisation) : abonnement `trialing` sans Stripe, `entitlements.freeTier = true`, accès complet jusqu'à `trialEndsAt`, puis lecture seule (`trial_expired`) jusqu'à l'abonnement.

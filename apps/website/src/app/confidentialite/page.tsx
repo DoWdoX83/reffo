@@ -143,6 +143,32 @@ export default function PrivacyPage() {
         l&apos;entreprise concernée.
       </p>
 
+      <h2>Prospection commerciale de Reffo</h2>
+      <p>
+        Pour présenter Reffo à des cabinets de courtage en assurance et en crédit, nous traitons des
+        données professionnelles publiques : informations des registres officiels (dénomination,
+        SIREN, code d&apos;activité, tranche d&apos;effectif, adresse du siège, via l&apos;API
+        Recherche d&apos;entreprises de l&apos;État) et contenus publiés sur le site de
+        l&apos;entreprise (activité, programme de partenaires, adresse e-mail professionnelle
+        affichée publiquement). Nous ne consultons pas les réseaux sociaux et ne déduisons ni ne
+        devinons aucune adresse e-mail. Les entreprises qui se sont opposées à la diffusion
+        commerciale de leurs données dans le répertoire Sirene sont exclues.
+      </p>
+      <p>
+        Base légale : notre intérêt légitime à faire connaître un service en lien avec
+        l&apos;activité professionnelle du destinataire. Un outil d&apos;intelligence artificielle
+        (Groq) aide à analyser la pertinence et à rédiger un premier message ; la décision de
+        contacter repose sur des règles fixes et peut être revue par une personne. Un seul e-mail
+        est envoyé par entreprise, sans relance, sans pixel de suivi.
+      </p>
+      <p>
+        Chaque message contient un lien de désinscription ; vous pouvez aussi répondre
+        « STOP » ou écrire à {mail}. Votre opposition est enregistrée immédiatement et conservée
+        sous forme d&apos;empreinte irréversible, uniquement pour ne plus vous contacter. Les
+        données des entreprises non contactées sont supprimées au plus tard 6 mois après leur
+        collecte, celles des entreprises contactées 3 ans après le dernier échange.
+      </p>
+
       <h2>Destinataires</h2>
       <ul>
         <li>Les personnes habilitées de {legal.company}, dans la limite de leurs missions.</li>

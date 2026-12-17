@@ -5,7 +5,7 @@ Cinq projets Vercel, un par application, chacun avec `Root Directory = apps/<app
 
 | Projet  | Domaine            | Variables                                                        |
 | ------- | ------------------ | ---------------------------------------------------------------- |
-| website | `reffo.fr`         | `REFFO_ENV`, `NEXT_PUBLIC_*_URL`                                 |
+| website | `reffo.fr`         | `REFFO_ENV`, `NEXT_PUBLIC_*_URL`, `REFFO_API_URL` (prospection)  |
 | company | `client.reffo.fr`  | `REFFO_ENV`, `NEXT_PUBLIC_*`, `REFFO_API_URL`                    |
 | partner | `partner.reffo.fr` | `REFFO_ENV`, `NEXT_PUBLIC_*`, `REFFO_API_URL`                    |
 | admin   | `admin.reffo.fr`   | `REFFO_ENV`, `NEXT_PUBLIC_*`, `REFFO_API_URL`                    |

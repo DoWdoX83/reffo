@@ -15,6 +15,7 @@ import type { CreateOrganizationInput, UpdateOrganizationInput } from "@reffo/va
 import { createOrganizationSchema, updateOrganizationSchema } from "@reffo/validation";
 import { AppError } from "@/errors/app-error";
 import type { AuthedContext } from "@/lib/http/route";
+import { prepareOutreachSignup, recordOutreachSignup } from "@/modules/prospecting/attribution";
 import {
   type RawAnalytics,
   type RawDashboard,
@@ -128,6 +129,7 @@ export const organizationsService = {
   async create(ctx: AuthedContext, rawInput: CreateOrganizationInput): Promise<OrganizationDetail> {
     const input = createOrganizationSchema.parse(rawInput);
     const baseSlug = input.slug ?? slugify(input.name);
+    const outreach = await prepareOutreachSignup(ctx.user.id, ctx.log);
 
     // An explicit slug must be available; a derived one gets a random suffix on collision.
     for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -139,7 +141,10 @@ export const organizationsService = {
         currency: input.defaultCurrency,
         country: input.country,
       });
-      if (!error && data) return this.get(ctx, data);
+      if (!error && data) {
+        await recordOutreachSignup(outreach, data, ctx.log);
+        return this.get(ctx, data);
+      }
       if (error?.code !== "23505" || input.slug) throw error;
     }
     throw new AppError("CONFLICT");

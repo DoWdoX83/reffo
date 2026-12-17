@@ -58,7 +58,14 @@ export async function signInWithPassword(
  */
 export async function signUp(
   app: AuthApp,
-  input: { email: string; password: string; fullName: string; next?: string },
+  input: {
+    email: string;
+    password: string;
+    fullName: string;
+    next?: string;
+    /** Outreach campaign the person came from (campaign, variant, sector: no personal data). */
+    outreach?: { campaign: string; variant?: string; sector?: string };
+  },
 ): Promise<FlowResult> {
   const supabase = await createSupabaseServerClient(app);
   const { data, error } = await supabase.auth.signUp({
@@ -70,6 +77,7 @@ export async function signUp(
         terms_document: app === "partner" ? LEGAL_PATHS.partnerTerms : LEGAL_PATHS.companyTerms,
         terms_version: LEGAL_VERSION,
         terms_accepted_at: new Date().toISOString(),
+        ...(input.outreach ? { outreach: input.outreach } : {}),
       },
       emailRedirectTo: callbackUrl(app, input.next ?? "/"),
     },

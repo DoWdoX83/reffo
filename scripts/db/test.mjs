@@ -32,7 +32,10 @@ try {
           console.info(`(pending migration loaded: ${file})`);
         }
       }
-      for (const file of readdirSync(testsDir).filter((f) => f.endsWith(".sql")).sort()) {
+      // Optional filters (`pnpm db:test 040`): 000_helpers.sql always runs first.
+      const only = process.argv.slice(2);
+      const selected = (f) => f.startsWith("000_") || !only.length || only.some((o) => f.includes(o));
+      for (const file of readdirSync(testsDir).filter((f) => f.endsWith(".sql") && selected(f)).sort()) {
         console.info(`\n▸ ${file}`);
         await tx.unsafe(readFileSync(resolve(testsDir, file), "utf8"));
         for (const message of notices.splice(0)) {

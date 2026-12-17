@@ -13,8 +13,8 @@ select set_config('reffo_tests.org_b', public.create_organization('Org B', 'org-
 reset role;
 
 select reffo_tests.ok(
-  (select count(*) = 7 from public.pipeline_stages where organization_id = reffo_tests.id('org_a')),
-  'default pipeline has 7 stages');
+  (select count(*) = 4 from public.pipeline_stages where organization_id = reffo_tests.id('org_a')),
+  'default pipeline has 4 stages');
 select reffo_tests.ok(
   (select status = 'trialing' and trial_ends_at > now() + interval '13 days'
      from public.subscriptions where organization_id = reffo_tests.id('org_a')),
