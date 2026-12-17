@@ -22,6 +22,9 @@ export function RunNowButton({ disabled }: { disabled?: boolean }) {
           if (!result.ok) return void toast.error(result.message);
           if (result.data.skipped) toast.info(t("skipped"));
           else if (result.data.error) toast.error(result.data.error);
+          else if (result.data.status === "skipped") {
+            toast.info(t("notRun", { reason: String(result.data.summary?.reason ?? "") }));
+          }
           else toast.success(t("ran"));
           router.refresh();
         })

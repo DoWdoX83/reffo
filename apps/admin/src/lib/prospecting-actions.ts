@@ -41,7 +41,9 @@ const api = () => serverApi("admin");
 
 export async function runProspectingNowAction() {
   return call(async () => {
-    const { data } = await (await api()).post<ApiSuccess<{ status?: string; skipped?: string; error?: string | null }>>(
+    const { data } = await (await api()).post<
+      ApiSuccess<{ status?: string; skipped?: string; error?: string | null; summary?: Record<string, unknown> }>
+    >(
       "admin/prospecting/runs",
     );
     return data;

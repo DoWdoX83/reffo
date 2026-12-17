@@ -1682,6 +1682,7 @@
         "runNow": "Exécuter maintenant",
         "ran": "Exécution terminée.",
         "skipped": "Une exécution est déjà en cours.",
+        "notRun": "Rien à faire : {reason}",
         "status": {
           "disabled": "Agent désactivé",
           "suspended": "Agent suspendu",
