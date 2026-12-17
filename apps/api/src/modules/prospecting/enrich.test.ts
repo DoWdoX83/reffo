@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractEmails, extractEvidence, pageMentionsSiren, parsePage, pickEmail } from "./enrich";
+import { extractEmails, extractEvidence, pageMentionsPostcode, pageMentionsSiren, parsePage, pickEmail } from "./enrich";
 
 const HTML = `<!doctype html><html><head><title>Cabinet Dupont</title>
 <meta name="description" content="Courtier en assurance à Lyon"></head>
@@ -41,6 +41,21 @@ describe("parsePage", () => {
     expect(evidence.every((e) => e.excerpt.length <= 600 && e.url === "https://dupont.fr/")).toBe(true);
     expect(evidence.map((e) => e.signal)).toEqual(expect.arrayContaining(["partnerProgram", "paidReferrals", "insurance"]));
     expect(evidence[0]!.id).toBe("E1");
+  });
+});
+
+describe("identity checks", () => {
+  it("reads addresses declared in the site's structured data", () => {
+    const page = parsePage(
+      "https://dupont.fr/",
+      `<html><head><script type="application/ld+json">{"@type":"InsuranceAgency","email":"mailto:accueil@dupont.fr"}</script></head><body>Cabinet</body></html>`,
+    );
+    expect(extractEmails(page, "dupont.fr").map((e) => e.email)).toEqual(["accueil@dupont.fr"]);
+  });
+
+  it("matches the head-office postcode as a whole number", () => {
+    expect(pageMentionsPostcode("12 rue de la Paix, 01000 Bourg-en-Bresse", "01000")).toBe(true);
+    expect(pageMentionsPostcode("Capital 1010001 €", "01000")).toBe(false);
   });
 });
 

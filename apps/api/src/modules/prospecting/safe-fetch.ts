@@ -1,5 +1,5 @@
 import "server-only";
-import { lookup as dnsLookup, resolveMx } from "node:dns/promises";
+import { Resolver, lookup as dnsLookup, resolveMx } from "node:dns/promises";
 import http from "node:http";
 import https from "node:https";
 import { BlockList, isIP, type LookupFunction } from "node:net";
@@ -175,6 +175,21 @@ export async function hasMx(domain: string) {
   } catch {
     return false;
   }
+}
+
+const resolver = new Resolver({ timeout: 2_000, tries: 1 });
+
+/** Cheap existence check for guessed domains: public A or AAAA records, no connection made. */
+export async function hasAddress(host: string) {
+  for (const resolve of [resolver.resolve4.bind(resolver), resolver.resolve6.bind(resolver)]) {
+    try {
+      const addresses = await resolve(host);
+      if (addresses.length > 0) return addresses.every((a) => !isBlockedAddress(a));
+    } catch {
+      // NXDOMAIN, no record of this family or timeout.
+    }
+  }
+  return false;
 }
 
 export async function resolves(host: string) {

@@ -9,9 +9,9 @@ import {
   type SignalKey,
   fold,
 } from "./config";
-import { domainCandidates, normalizeDomain, normalizeEmail } from "./normalize";
+import { domainCandidates, domainCarriesName, normalizeDomain, normalizeEmail } from "./normalize";
 import { type DiscoveredCompany, ProviderStopError, type WebsiteFinder } from "./providers";
-import { hasMx, loadRobots, resolves, robotsAllows, safeFetch } from "./safe-fetch";
+import { hasAddress, hasMx, loadRobots, resolves, robotsAllows, safeFetch } from "./safe-fetch";
 
 export type Evidence = { id: string; url: string; signal: SignalKey; excerpt: string };
 export type FoundEmail = { email: string; kind: "role" | "named"; sourceUrl: string; domainMatch: boolean };
@@ -25,6 +25,8 @@ export type Enrichment = {
   evidence: Evidence[];
   emails: FoundEmail[];
   mxVerified: boolean;
+  /** How the site was tied to the company: SIREN printed on it, or head-office postcode on a domain carrying its name. */
+  verifiedBy: "siren" | "address" | null;
   outcome: "ok" | "no_website" | "blocked";
   reason: string | null;
 };
@@ -32,15 +34,22 @@ export type Enrichment = {
 type Page = { url: string; text: string; folded: string; title: string; description: string; links: string[]; mailtos: string[] };
 
 const MAX_EXTRA_PAGES = 3;
+const MAX_SITE_VISITS = 6;
+const DNS_BATCH = 30;
+const LEGAL_LINK = /mentions|legal|cgu|conditions-generales|informations-legales/i;
+const CONTACT_LINK = /contact/i;
 const MAX_EVIDENCE = 14;
 const ANTI_BOT = /cf-chl|captcha|just a moment|attention required|access denied|ddos protection|are you a robot/i;
 
 /** Parses untrusted HTML into plain data (scripts, styles and hidden content dropped). */
 export function parsePage(url: string, html: string): Page {
   const $ = load(html);
-  $("script, style, noscript, svg, iframe, template, [hidden], [aria-hidden=true]").remove();
   const links: string[] = [];
   const mailtos: string[] = [];
+  $('script[type="application/ld+json"]').each((_, el) => {
+    for (const m of $(el).text().matchAll(/"email"\s*:\s*"(?:mailto:)?([^"\s<>]+@[^"\s<>]+)"/gi)) mailtos.push(m[1]!);
+  });
+  $("script, style, noscript, svg, iframe, template, [hidden], [aria-hidden=true]").remove();
   $("a[href]").each((_, el) => {
     const href = ($(el).attr("href") ?? "").trim();
     if (/^mailto:/i.test(href)) {
@@ -95,7 +104,7 @@ export function extractEvidence(page: Pick<Page, "url" | "text">, startId = 1): 
   return out;
 }
 
-/** Published addresses only: visible text and mailto links. Obfuscated ones are left alone. */
+/** Published addresses only: visible text, mailto links and the site's structured data. Obfuscated ones are left alone. */
 export function extractEmails(page: Pick<Page, "url" | "text" | "mailtos">, siteDomain: string): FoundEmail[] {
   const found = new Map<string, FoundEmail>();
   const candidates = [
@@ -159,9 +168,26 @@ async function homepage(domain: string) {
   return null;
 }
 
+/** Keeps the candidates that exist in DNS, in their original order (lookups run in batches). */
+async function existingDomains(domains: string[], deadline: number) {
+  const out: string[] = [];
+  for (let i = 0; i < domains.length && Date.now() < deadline; i += DNS_BATCH) {
+    const batch = domains.slice(i, i + DNS_BATCH);
+    const found = await Promise.all(batch.map(async (d) => ((await hasAddress(d)) || (await hasAddress(`www.${d}`)) ? d : null)));
+    out.push(...found.filter((d): d is string => d !== null));
+  }
+  return out;
+}
+
+/** Head-office postcode printed on the site, as a whole number. */
+export function pageMentionsPostcode(text: string, postcode: string) {
+  return new RegExp(`(^|\\D)${postcode}(\\D|$)`).test(text);
+}
+
 /**
- * Finds the company's website (search provider results first, else domains derived from its
- * names) and accepts it only if a page of the site prints the company's SIREN.
+ * Finds the company's website (search provider results first, then domains derived from its
+ * registry data, kept only if they exist in DNS) and accepts it only if the site proves its
+ * identity: SIREN printed on it, or head-office postcode on a domain carrying the company name.
  */
 export async function enrichCompany(
   company: DiscoveredCompany,
@@ -171,48 +197,70 @@ export async function enrichCompany(
 ): Promise<Enrichment> {
   const empty: Enrichment = {
     websiteUrl: null, domain: null, pages: [], description: null, oriasNumber: null,
-    evidence: [], emails: [], mxVerified: false, outcome: "no_website", reason: "site introuvable",
+    evidence: [], emails: [], mxVerified: false, verifiedBy: null, outcome: "no_website", reason: "site introuvable",
   };
 
-  let domains: string[] = [];
+  let searched: string[] = [];
   if (finder) {
     try {
-      domains = (await finder.findWebsite(company, campaignId)).map(normalizeDomain);
+      searched = (await finder.findWebsite(company, campaignId)).map(normalizeDomain).filter(Boolean);
     } catch (error) {
       if (!(error instanceof ProviderStopError)) throw error;
     }
   }
-  domains = [...new Set([...domains, ...domainCandidates(company.names)])].filter(Boolean).slice(0, 8);
+  const guessed = domainCandidates({ names: company.names, people: company.people, city: company.city, sector: company.sector });
+  const domains = [...new Set([...searched, ...(await existingDomains(guessed, deadline))])];
 
+  let visits = 0;
+  let searchedBlocked = false;
   for (const domain of domains) {
     if (Date.now() > deadline) return { ...empty, reason: "temps écoulé" };
+    if (visits >= MAX_SITE_VISITS) break;
+    visits += 1;
     const home = await homepage(domain);
     if (!home) continue;
-    if (home.page === "blocked") return { ...empty, outcome: "blocked", reason: "site protégé ou robots.txt" };
+    if (home.page === "blocked") {
+      searchedBlocked ||= searched.includes(domain);
+      continue;
+    }
 
     const homePage = home.page;
-    const pages: Page[] = [homePage];
-    const legal = homePage.links.find((l) => /mentions|legal/i.test(l) && normalizeDomain(l) === normalizeDomain(homePage.url));
-    let verified = pageMentionsSiren(homePage.text, company.siren);
-    if (!verified && legal && Date.now() < deadline) {
-      const legalPage = await home.session.get(legal);
-      if (legalPage && legalPage !== "blocked") {
-        pages.push(legalPage);
-        verified = pageMentionsSiren(legalPage.text, company.siren);
-      }
-    }
-    if (!verified) continue;
-
     const siteDomain = normalizeDomain(homePage.url);
-    const extra = homePage.links
-      .filter((l) => normalizeDomain(l) === siteDomain && LINK_HINT.test(fold(new URL(l).pathname)))
+    const origin = `https://${new URL(homePage.url).host}`;
+    const sameSite = homePage.links.filter((l) => normalizeDomain(l) === siteDomain);
+    const pages: Page[] = [homePage];
+    const visit = async (url: string) => {
+      if (Date.now() > deadline || pages.some((p) => p.url === url)) return null;
+      const page = await home.session.get(url);
+      if (!page || page === "blocked") return null;
+      pages.push(page);
+      return page;
+    };
+
+    let verifiedBy: Enrichment["verifiedBy"] = pageMentionsSiren(homePage.text, company.siren) ? "siren" : null;
+    const legalLinks = sameSite.filter((l) => LEGAL_LINK.test(new URL(l).pathname)).slice(0, 2);
+    for (const url of legalLinks.length ? legalLinks : [`${origin}/mentions-legales`]) {
+      if (verifiedBy) break;
+      const page = await visit(url);
+      if (page && pageMentionsSiren(page.text, company.siren)) verifiedBy = "siren";
+    }
+    if (
+      !verifiedBy &&
+      company.postalCode &&
+      domainCarriesName(siteDomain, company.names, company.people) &&
+      pages.some((p) => pageMentionsPostcode(p.text, company.postalCode!))
+    ) {
+      verifiedBy = "address";
+    }
+    if (!verifiedBy) continue;
+
+    const extra = sameSite
+      .filter((l) => LINK_HINT.test(fold(new URL(l).pathname)))
       .filter((l) => !pages.some((p) => p.url === l))
       .slice(0, MAX_EXTRA_PAGES);
-    for (const link of extra) {
-      if (Date.now() > deadline) break;
-      const page = await home.session.get(link);
-      if (page && page !== "blocked") pages.push(page);
-    }
+    for (const link of extra) await visit(link);
+    const hasEmail = pages.some((p) => extractEmails(p, siteDomain).length > 0);
+    if (!hasEmail && !sameSite.some((l) => CONTACT_LINK.test(new URL(l).pathname))) await visit(`${origin}/contact`);
 
     const evidence: Evidence[] = [];
     for (const page of pages) {
@@ -224,7 +272,7 @@ export async function enrichCompany(
     const best = pickEmail(unique);
     const orias = /orias[^0-9]{0,40}(\d{2}\s?\d{3}\s?\d{3})/.exec(pages.map((p) => p.folded).join(" "));
     return {
-      websiteUrl: `https://${new URL(homePage.url).host}`,
+      websiteUrl: origin,
       domain: siteDomain,
       pages: pages.map((p) => p.url),
       description: homePage.description || homePage.title || null,
@@ -232,9 +280,11 @@ export async function enrichCompany(
       evidence: evidence.slice(0, MAX_EVIDENCE),
       emails: unique,
       mxVerified: best ? await hasMx(best.email.split("@")[1]!) : false,
+      verifiedBy,
       outcome: "ok",
       reason: null,
     };
   }
+  if (searchedBlocked) return { ...empty, outcome: "blocked", reason: "site protégé ou robots.txt" };
   return empty;
 }

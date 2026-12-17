@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { domainCandidates, normalizeDomain, normalizeEmail, normalizeSiren, suppressionHash } from "./normalize";
+import {
+  domainCandidates,
+  domainCarriesName,
+  nameCores,
+  normalizeDomain,
+  normalizeEmail,
+  normalizeSiren,
+  suppressionHash,
+} from "./normalize";
 
 describe("normalization (deduplication keys)", () => {
   it("normalizes e-mails, domains and SIREN", () => {
@@ -23,10 +31,26 @@ describe("normalization (deduplication keys)", () => {
     expect(suppressionHash.domain("b.fr")).not.toBe(suppressionHash.email("b.fr"));
   });
 
-  it("derives candidate domains from company names", () => {
-    const candidates = domainCandidates(["CABINET DUPONT COURTAGE (SARL)"]);
-    expect(candidates).toContain("dupontcourtage.fr");
-    expect(candidates.length).toBeLessThanOrEqual(8);
-    expect(candidates.every((d) => /^[a-z0-9-]+\.(fr|com)$/.test(d))).toBe(true);
+  it("derives candidate domains from company names, most specific first", () => {
+    const candidates = domainCandidates({ names: ["CABINET DUPONT COURTAGE (SARL)"] });
+    expect(candidates[0]).toBe("cabinetdupontcourtage.fr");
+    expect(candidates).toEqual(expect.arrayContaining(["dupontcourtage.fr", "dupont-courtage.com", "dupont-assurances.fr"]));
+    expect(candidates.every((d) => /^[a-z0-9-]+\.(fr|com|net|eu)$/.test(d))).toBe(true);
+  });
+
+  it("uses the trade, the town and the managers' surnames", () => {
+    const candidates = domainCandidates({ names: ["DOMBES ASSURANCES"], people: ["MARTIN"], city: "VILLARS-LES-DOMBES", sector: "insurance" });
+    expect(candidates).toEqual(expect.arrayContaining(["dombes-assurances.com", "dombesvillars.fr", "martin-assurances.fr"]));
+    const credit = domainCandidates({ names: ["AD FINANCEMENTS"], sector: "credit" });
+    expect(credit).toContain("ad-courtage.fr");
+    expect(credit).not.toContain("ad.fr");
+  });
+
+  it("recognizes domains carrying the company name", () => {
+    expect(domainCarriesName("www.marron-associes.fr", ["MARRON & ASSOCIES"])).toBe(true);
+    expect(domainCarriesName("capital.fr", ["CAPITAL COURTAGE"])).toBe(true);
+    expect(domainCarriesName("axa.fr", ["AGENCE RAPHOZ ALIBERT"])).toBe(false);
+    expect(domainCarriesName("schaefer-assurances.fr", ["SAINT ANDRE CONSEILS"], ["SCHAEFER"])).toBe(true);
+    expect(nameCores(["SARL BLANC-HUDRY", "CABINET DUPONT COURTAGE"])).toEqual(["blanc hudry", "dupont"]);
   });
 });

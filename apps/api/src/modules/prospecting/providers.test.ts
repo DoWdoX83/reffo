@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type RechercheResult, acceptRegistryCompany } from "./providers";
+import { type RechercheResult, acceptRegistryCompany, registryPeople } from "./providers";
 
 function company(overrides: Partial<RechercheResult> = {}): RechercheResult {
   return {
@@ -38,6 +38,17 @@ describe("acceptRegistryCompany", () => {
     [{ nom_complet: "BANQUE POPULAIRE COURTAGE" }, "bank_or_insurer"],
   ] as [Partial<RechercheResult>, string][])("rejects %o as %s", (overrides, reason) => {
     expect(acceptRegistryCompany(company(overrides), "insurance")).toBe(reason);
+  });
+
+  it("keeps only the surnames of natural-person managers", () => {
+    const people = registryPeople({
+      dirigeants: [
+        { type_dirigeant: "personne physique", nom: "DAGIER (SCHAEFER)" },
+        { type_dirigeant: "personne physique", nom: "SCHAEFER" },
+        { type_dirigeant: "personne morale", nom: null },
+      ],
+    });
+    expect(people).toEqual(["DAGIER", "SCHAEFER"]);
   });
 
   it("requires a credit-looking name for the broad 66.19B code", () => {

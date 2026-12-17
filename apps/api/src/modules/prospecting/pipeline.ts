@@ -95,7 +95,7 @@ const bump = (summary: Summary, key: string, by = 1) => {
   summary[key] = (Number(summary[key]) || 0) + by;
 };
 
-type Registry = { names?: string[] };
+type Registry = { names?: string[]; people?: string[] };
 const registryOf = (row: CompanyRow): Registry => ((row.signals as { registry?: Registry } | null)?.registry ?? {});
 
 // ---------------------------------------------------------------------------
@@ -789,6 +789,7 @@ async function enrich(ctx: Ctx, campaign: CampaignRow, company: CompanyRow, find
     siren: company.siren,
     name: company.name,
     names: registryOf(company).names ?? [company.name],
+    people: registryOf(company).people ?? [],
     nafCode: company.naf_code ?? "",
     sector: company.sector as ProspectSector,
     sizeBracket: company.size_bracket,
@@ -836,7 +837,7 @@ async function enrich(ctx: Ctx, campaign: CampaignRow, company: CompanyRow, find
     domain: result.domain,
     enriched_at: now,
     attempts: 0,
-    signals: { ...((company.signals as object) ?? {}), description: result.description, orias: result.oriasNumber, pages: result.pages } as never,
+    signals: { ...((company.signals as object) ?? {}), description: result.description, orias: result.oriasNumber, pages: result.pages, verifiedBy: result.verifiedBy } as never,
     last_action: best ? "enriched" : "no_email",
   });
   if (error?.code === "23505") {
@@ -884,7 +885,7 @@ async function discoverStep(ctx: Ctx, campaign: CampaignRow) {
               postal_code: c.postalCode,
               city: c.city,
               source_provider: c.provider,
-              signals: { registry: { names: c.names } } as never,
+              signals: { registry: { names: c.names, people: c.people } } as never,
               last_action: "discovered",
             },
             { onConflict: "siren", ignoreDuplicates: true },

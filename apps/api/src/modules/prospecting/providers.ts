@@ -17,6 +17,8 @@ export type DiscoveredCompany = {
   name: string;
   /** Legal, commercial and sign names, used to look for the website. */
   names: string[];
+  /** Surnames of the registered managers (public registry data), used only to guess the domain. */
+  people: string[];
   nafCode: string;
   sector: ProspectSector;
   sizeBracket: string | null;
@@ -69,6 +71,7 @@ export type RechercheResult = {
   tranche_effectif_salarie: string | null;
   nombre_etablissements_ouverts: number | null;
   complements?: { est_entrepreneur_individuel?: boolean | null } | null;
+  dirigeants?: { type_dirigeant?: string | null; nom?: string | null }[] | null;
   siege?: {
     adresse?: string | null;
     code_postal?: string | null;
@@ -101,6 +104,19 @@ export function acceptRegistryCompany(r: RechercheResult, sector: ProspectSector
   }
   if (sector === "credit" && !CREDIT_NAME_HINT.test(names)) return "sector";
   return null;
+}
+
+/** Surnames of natural-person managers ("DAGIER (SCHAEFER)" → "DAGIER", "SCHAEFER"). */
+export function registryPeople(r: Pick<RechercheResult, "dirigeants">) {
+  const out = new Set<string>();
+  for (const d of r.dirigeants ?? []) {
+    if (d.type_dirigeant && d.type_dirigeant !== "personne physique") continue;
+    for (const part of (d.nom ?? "").split(/[()]/)) {
+      const surname = part.trim();
+      if (surname.length >= 3) out.add(surname);
+    }
+  }
+  return [...out].slice(0, 4);
 }
 
 export const rechercheEntreprises: DiscoveryProvider = {
@@ -139,6 +155,7 @@ export const rechercheEntreprises: DiscoveryProvider = {
         siren,
         name: r.nom_raison_sociale ?? r.nom_complet,
         names: [...new Set(names.length ? names : [r.nom_complet])],
+        people: registryPeople(r),
         nafCode: r.activite_principale ?? SECTOR_NAF[sector][0]!,
         sector,
         sizeBracket: r.tranche_effectif_salarie ?? r.siege?.tranche_effectif_salarie ?? null,

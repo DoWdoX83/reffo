@@ -26,8 +26,12 @@ exécution prend un verrou (`prospecting_job_runs`), dispose de 45 secondes et e
 5. **Qualification** (Groq, `openai/gpt-oss-20b`) : l'IA ne fait qu'extraire des signaux en citant des extraits
    (E1, E2…) ; le score /100 et la décision sont calculés en TypeScript, un signal sans extrait correspondant ne
    compte pas. Cas incertains : revue manuelle.
-6. **Enrichissement** : site trouvé par déduction de domaine (ou Brave si autorisé), accepté seulement s'il affiche
-   le SIREN ; `robots.txt` respecté, aucune protection anti-bot contournée, adresses publiées uniquement.
+6. **Enrichissement** : domaines déduits des données du registre (noms, enseignes, sigle, nom + métier ou ville,
+   nom des dirigeants + métier ; `.fr`, `.com`, `.net`, `.eu`), filtrés par DNS, puis Brave si autorisé. Un site
+   est accepté seulement s'il affiche le SIREN (accueil ou mentions légales) ou, à défaut, le code postal du siège
+   sur un domaine portant le nom de l'entreprise (`signals.verifiedBy`). Un site protégé est ignoré, pas bloquant.
+   E-mails : texte visible, liens `mailto:` et données structurées du site (pages contact et mentions légales
+   visitées) ; `robots.txt` respecté, aucune protection anti-bot contournée, adresses publiées uniquement.
 7. **Découverte** : API Recherche d'entreprises (NAF 66.22Z / 66.19B, actives, PME, diffusibles, sans opposition
    commerciale), parcours par département.
 
