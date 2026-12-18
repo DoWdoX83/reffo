@@ -127,7 +127,7 @@ function preview(row: EmailWithJoins) {
 /** The opt-out link points to the confirmation page of a dummy token: harmless if clicked. */
 function previewHtml(row: EmailWithJoins, apiOrigin: string) {
   const options = previewOptions(row);
-  return composeHtml({ ...options, unsubscribeUrl: unsubscribeUrl(apiOrigin, "apercu") }, env().REFFO_URL, "remote");
+  return composeHtml({ ...options, unsubscribeUrl: unsubscribeUrl(apiOrigin, "apercu") }, env().REFFO_URL, "embedded");
 }
 
 function mapEmail(row: EmailWithJoins): OutreachEmail {

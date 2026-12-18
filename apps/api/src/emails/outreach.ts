@@ -5,7 +5,7 @@
  * Separate from layout.ts on purpose: product and Supabase Auth e-mails stay untouched.
  */
 import { escapeHtml } from "./layout";
-import { OUTREACH_LOGO_CID } from "./outreach-logo";
+import { OUTREACH_LOGO_CID, OUTREACH_LOGO_PNG_BASE64 } from "./outreach-logo";
 
 const color = {
   background: "#F8F9FC",
@@ -33,8 +33,8 @@ export type OutreachEmailContent = {
   unsubscribeUrl: string;
   /** Public website, hosting the legal pages. */
   website: string;
-  /** `inline`: logo attached to the e-mail (never blocked); `remote`: for browser previews. */
-  logo: "inline" | "remote";
+  /** `inline`: logo attached to the e-mail (never blocked); `embedded`: data URI for previews inside the admin (CSP allows `data:` only). */
+  logo: "inline" | "embedded";
 };
 
 const paragraph = (p: string) =>
@@ -72,7 +72,7 @@ export function renderOutreachHtml(content: OutreachEmailContent): string {
 
 <tr><td style="padding:0 4px 20px">
 <a href="${website}" target="_blank" style="text-decoration:none">
-<img src="${content.logo === "inline" ? `cid:${OUTREACH_LOGO_CID}` : `${website}/email/logo.png`}" width="120" height="30" alt="reffo." style="display:block;border:0;outline:none;font-family:${font};font-size:24px;font-weight:800;letter-spacing:-1px;color:${color.fg}">
+<img src="${content.logo === "inline" ? `cid:${OUTREACH_LOGO_CID}` : `data:image/png;base64,${OUTREACH_LOGO_PNG_BASE64}`}" width="120" height="30" alt="reffo." style="display:block;border:0;outline:none;font-family:${font};font-size:24px;font-weight:800;letter-spacing:-1px;color:${color.fg}">
 </a>
 </td></tr>
 

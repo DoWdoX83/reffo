@@ -30,7 +30,7 @@ import {
   unsubscribeTokenHash,
   unsubscribeUrl,
 } from "./guards";
-import { imapConfigured, readInbox } from "./inbox";
+import { copyToSent, imapConfigured, readInbox } from "./inbox";
 import { sendOutreach } from "./mailer";
 import { normalizeDomain, suppressionHash } from "./normalize";
 import {
@@ -357,6 +357,7 @@ async function sendClaimed(ctx: Ctx, campaign: CampaignRow, email: { id: string;
   if (result.outcome === "sent") {
     await complete("sent", result.messageId, null);
     bump(ctx.summary, "sent");
+    if (result.raw) await copyToSent(result.raw, ctx.log);
     void capture("outreach_email_sent", `campaign:${campaign.slug}`, props, ctx.log);
     return;
   }

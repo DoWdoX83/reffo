@@ -195,7 +195,7 @@ function bodyParts(body: string) {
 }
 
 /** Same message in the Reffo e-mail layout: the link becomes a button, no tracking pixel. */
-export function composeHtml(options: ComposeOptions, website: string, logo: "inline" | "remote" = "inline") {
+export function composeHtml(options: ComposeOptions, website: string, logo: "inline" | "embedded" = "inline") {
   const { before, after, hasCta } = bodyParts(options.body.trim());
   const [name, ...signature] = SIGNATURE.split("\n");
   return renderOutreachHtml({

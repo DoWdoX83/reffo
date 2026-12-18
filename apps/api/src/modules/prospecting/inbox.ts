@@ -42,13 +42,9 @@ export function parseBounce(source: string) {
   return { messageIds, recipients };
 }
 
-/**
- * Reads new messages since `sinceUid` in read-only mode (EXAMINE): nothing is flagged,
- * moved or deleted, and nothing is ever answered.
- */
-export async function readInbox(sinceUid: number, since: Date, log: Logger, maxMessages = 50) {
+function imapClient() {
   const e = env();
-  const client = new ImapFlow({
+  return new ImapFlow({
     host: e.IMAP_HOST!,
     port: e.IMAP_PORT,
     secure: e.IMAP_SECURE,
@@ -56,6 +52,39 @@ export async function readInbox(sinceUid: number, since: Date, log: Logger, maxM
     logger: false,
     socketTimeout: 20_000,
   });
+}
+
+const SENT_NAMES = /^(inbox[./])?(sent|sent items|sent messages|envoy[ée]s|[ée]l[ée]ments envoy[ée]s)$/i;
+
+/**
+ * Files a copy of a sent message in the mailbox's Sent folder (marked as read), so the
+ * conversation shows up in the mail client. Best effort: never affects the sending outcome.
+ */
+export async function copyToSent(raw: Buffer, log: Logger) {
+  if (!imapConfigured()) return;
+  const client = imapClient();
+  try {
+    await client.connect();
+    const folders = await client.list();
+    const sent = folders.find((f) => f.specialUse === "\\Sent") ?? folders.find((f) => SENT_NAMES.test(f.path));
+    if (!sent) {
+      log.warn("prospecting.sent_folder_missing", { folders: folders.length });
+      return;
+    }
+    await client.append(sent.path, raw, ["\\Seen"], new Date());
+  } catch (error) {
+    log.warn("prospecting.sent_copy_failed", { error: error instanceof Error ? error.message : String(error) });
+  } finally {
+    await client.logout().catch(() => undefined);
+  }
+}
+
+/**
+ * Reads new messages since `sinceUid` in read-only mode (EXAMINE): nothing is flagged,
+ * moved or deleted, and nothing is ever answered.
+ */
+export async function readInbox(sinceUid: number, since: Date, log: Logger, maxMessages = 50) {
+  const client = imapClient();
   const messages: InboxMessage[] = [];
   let lastUid = sinceUid;
   await client.connect();

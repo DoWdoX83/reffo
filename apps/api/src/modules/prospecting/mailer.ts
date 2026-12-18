@@ -1,11 +1,13 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import nodemailer, { type Transporter } from "nodemailer";
+import nodemailer, { type SendMailOptions, type Transporter } from "nodemailer";
+import MailComposer from "nodemailer/lib/mail-composer";
 import { env } from "@/config/env";
 import { OUTREACH_LOGO_CID, OUTREACH_LOGO_PNG_BASE64 } from "@/emails/outreach-logo";
 
 export type SendOutcome =
-  | { outcome: "sent"; messageId: string }
+  /** `raw`: the message as sent (same Message-ID), for the copy filed in the Sent folder. */
+  | { outcome: "sent"; messageId: string; raw: Buffer | null }
   | { outcome: "failed"; error: string; bounce: boolean; deliverability: boolean; auth: boolean }
   | { outcome: "ambiguous"; messageId: string; error: string };
 
@@ -79,6 +81,14 @@ export async function verifySmtp(): Promise<{ ok: boolean; error?: string }> {
   }
 }
 
+async function rawMessage(mail: SendMailOptions) {
+  try {
+    return await new MailComposer(mail).compile().build();
+  } catch {
+    return null;
+  }
+}
+
 /** Prospecting e-mail (text + HTML, inline logo): no tracking pixel, one-click opt-out. */
 export async function sendOutreach(message: {
   emailId: string;
@@ -91,35 +101,36 @@ export async function sendOutreach(message: {
   const messageId = messageIdFor(message.emailId);
   const from = fromAddress();
   const replyTo = /<([^>]+)>/.exec(from)?.[1] ?? from;
+  const mail: SendMailOptions = {
+    from,
+    to: message.to,
+    replyTo,
+    subject: message.subject,
+    text: message.text,
+    html: message.html,
+    attachments: message.html?.includes(`cid:${OUTREACH_LOGO_CID}`)
+      ? [
+          {
+            filename: "reffo.png",
+            content: Buffer.from(OUTREACH_LOGO_PNG_BASE64, "base64"),
+            contentType: "image/png",
+            cid: OUTREACH_LOGO_CID,
+            contentDisposition: "inline",
+          },
+        ]
+      : undefined,
+    messageId,
+    headers: {
+      "List-Unsubscribe": `<${message.unsubscribeUrl}>, <mailto:${replyTo}?subject=STOP>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+  };
   try {
-    const info = await transport().sendMail({
-      from,
-      to: message.to,
-      replyTo,
-      subject: message.subject,
-      text: message.text,
-      html: message.html,
-      attachments: message.html?.includes(`cid:${OUTREACH_LOGO_CID}`)
-        ? [
-            {
-              filename: "reffo.png",
-              content: Buffer.from(OUTREACH_LOGO_PNG_BASE64, "base64"),
-              contentType: "image/png",
-              cid: OUTREACH_LOGO_CID,
-              contentDisposition: "inline",
-            },
-          ]
-        : undefined,
-      messageId,
-      headers: {
-        "List-Unsubscribe": `<${message.unsubscribeUrl}>, <mailto:${replyTo}?subject=STOP>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      },
-    });
+    const info = await transport().sendMail(mail);
     if (info.rejected?.length) {
       return { outcome: "failed", error: `rejected: ${String(info.response ?? "")}`.slice(0, 300), bounce: true, deliverability: false, auth: false };
     }
-    return { outcome: "sent", messageId };
+    return { outcome: "sent", messageId, raw: await rawMessage(mail) };
   } catch (error) {
     const c = classifySmtpError(error);
     return c.kind === "failed"
