@@ -13,6 +13,7 @@ import {
   composeMessage,
   copyOutputSchema,
   copyUserMessage,
+  normalizeCompanyName,
   pickVariant,
   trackedUrl,
   validateCopy,
@@ -573,7 +574,7 @@ async function draftFor(ctx: Ctx, campaign: CampaignRow, company: CompanyRow) {
   const trialDays = settings.trialEnabled ? settings.trialDays : null;
   const prompt = await activePrompt("copywriting");
   const input = { companyName: company.name, sector, hook: personalization.hook, needs: personalization.needs ?? [], variant, trialDays, pricing: settings.pricingInEmail };
-  const validation = { trialDays, pricing: settings.pricingInEmail, requirePlaceholder: true };
+  const validation = { trialDays, pricing: settings.pricingInEmail, requirePlaceholder: true, companyName: company.name };
 
   let output: { subject: string; body: string; argument: string } | null = null;
   let errors: string[] = [];
@@ -589,8 +590,8 @@ async function draftFor(ctx: Ctx, campaign: CampaignRow, company: CompanyRow) {
         maxTokens: 900,
         temperature: 0.6,
       });
-      output = data;
-      errors = validateCopy(data, variant, validation);
+      output = normalizeCompanyName(data, company.name);
+      errors = validateCopy(output, variant, validation);
       if (errors.length === 0) break;
     } catch (error) {
       if (error instanceof GroqOutputError) {

@@ -79,13 +79,18 @@ export const FORBIDDEN_PATTERNS: [RegExp, string][] = [
   [/visio|\bzoom\b|\bteams\b|google meet|calendly/i, "propose une visioconférence"],
   [/urgent|derni[eè]re chance|plus que \d|offre limit[ée]e|d[ée]p[êe]chez|imm[ée]diatement|\bvite\b/i, "crée un faux sentiment d'urgence"],
   [/garanti|100 ?%|meilleur(e)? du march[ée]|n°1|num[ée]ro 1/i, "contient une promesse invérifiable"],
+  [
+    /\bvous (cherchez|recherchez|souhaitez|voulez|d[ée]sirez|avez besoin|rencontrez|[êe]tes à la recherche|aimeriez)\b/i,
+    "prête une intention ou un besoin à l'entreprise",
+  ],
+  [/\bd[ée]couvrez\b|n'h[ée]sitez pas|r[ée]volution|\bbooster\b/i, "contient une formule publicitaire"],
   [/https?:\/\/|www\./i, "contient un lien (seul le lien Reffo est ajouté automatiquement)"],
   [/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i, "contient une adresse e-mail"],
   [/\+33|\b0[1-9](?:[ .-]?\d{2}){4}\b/, "contient un numéro de téléphone"],
 ];
 
 export const CTA_PLACEHOLDER = "{{LIEN_REFFO}}";
-export const BODY_MIN_WORDS = 70;
+export const BODY_MIN_WORDS = 55;
 export const BODY_MAX_WORDS = 120;
 
 /** Lower case without accents, for keyword matching. */

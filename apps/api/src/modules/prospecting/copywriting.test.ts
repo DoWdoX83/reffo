@@ -5,7 +5,9 @@ import {
   composeHtml,
   composeMessage,
   copyOutputSchema,
+  normalizeCompanyName,
   pickVariant,
+  titleCaseName,
   trackedUrl,
   validateCopy,
   wordCount,
@@ -54,8 +56,26 @@ describe("validateCopy", () => {
     [" Offre limitée, ne tardez pas.", "crée un faux sentiment d'urgence"],
     [" Voir www.exemple.fr pour plus.", "contient un lien (seul le lien Reffo est ajouté automatiquement)"],
     [" Écrivez à jean@exemple.fr directement.", "contient une adresse e-mail"],
+    [" Vous cherchez à automatiser ce suivi.", "prête une intention ou un besoin à l'entreprise"],
+    [" Découvrez comment votre cabinet accompagne ses clients.", "contient une formule publicitaire"],
   ])("refuses %s", (extra, message) => {
     expect(validateCopy({ subject, body: withExtra(extra) }, "A", opts)).toContain(message);
+  });
+
+  it("rewrites a registry name copied in capitals", () => {
+    expect(titleCaseName("SOCIETE DE COURTAGE DU VAL DE SAONE")).toBe("Societe de Courtage du Val de Saone");
+    const fixed = normalizeCompanyName({ subject, body: "Bonjour, ALTAES ASSURANCES travaille avec vous." }, "ALTAES ASSURANCES");
+    expect(fixed.body).toBe("Bonjour, Altaes Assurances travaille avec vous.");
+    expect(normalizeCompanyName({ subject, body: "Bonjour, Dupont SAS." }, "Dupont SAS").body).toBe("Bonjour, Dupont SAS.");
+  });
+
+  it("refuses the company name shouted in capitals", () => {
+    const shouted = withExtra(" ALTAES ASSURANCES travaille avec des partenaires.");
+    expect(validateCopy({ subject, body: shouted }, "A", { ...opts, companyName: "ALTAES ASSURANCES" })).toContain(
+      "nom de l'entreprise écrit en majuscules",
+    );
+    const normal = withExtra(" Altaes Assurances travaille avec des partenaires.");
+    expect(validateCopy({ subject, body: normal }, "A", { ...opts, companyName: "ALTAES ASSURANCES" })).toEqual([]);
   });
 
   it("checks length, link, greeting and signature", () => {
