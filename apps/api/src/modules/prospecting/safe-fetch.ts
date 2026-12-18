@@ -1,5 +1,5 @@
 import "server-only";
-import { Resolver, lookup as dnsLookup, resolveMx } from "node:dns/promises";
+import { Resolver, lookup as dnsLookup } from "node:dns/promises";
 import http from "node:http";
 import https from "node:https";
 import { BlockList, isIP, type LookupFunction } from "node:net";
@@ -83,7 +83,21 @@ const safeLookup: LookupFunction = (hostname, options, callback) => {
 export type FetchedPage = { url: string; status: number; contentType: string; body: string };
 
 function requestOnce(url: URL, accept: string): Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }> {
-  return new Promise((resolve, reject) => {
+  return new Promise((rawResolve, rawReject) => {
+    // `timeout` below only fires on an idle socket: a slow drip or a body cut mid-stream
+    // (which leaves a decompressor waiting forever) would otherwise never settle.
+    const hardLimit = setTimeout(() => {
+      req.destroy();
+      rawReject(new Error("timeout"));
+    }, TIMEOUT_MS + 2_000);
+    const resolve = (value: { status: number; headers: http.IncomingHttpHeaders; body: string }) => {
+      clearTimeout(hardLimit);
+      rawResolve(value);
+    };
+    const reject = (error: unknown) => {
+      clearTimeout(hardLimit);
+      rawReject(error);
+    };
     const client = url.protocol === "https:" ? https : http;
     const req = client.request(
       url,
@@ -136,6 +150,7 @@ function requestOnce(url: URL, accept: string): Promise<{ status: number; header
           resolve({ status, headers: res.headers, body: Buffer.concat(chunks).toString("utf8") }),
         );
         stream.on("error", reject);
+        res.on("aborted", () => reject(new Error("aborted")));
       },
     );
     req.on("timeout", () => req.destroy(new Error("timeout")));
@@ -170,7 +185,7 @@ export async function safeFetch(raw: string, accept = "text/html,text/plain;q=0.
 /** Does the domain accept e-mail? (MX records, no message is ever sent.) */
 export async function hasMx(domain: string) {
   try {
-    const records = await resolveMx(domain);
+    const records = await resolver.resolveMx(domain);
     return records.some((r) => r.exchange && r.exchange !== ".");
   } catch {
     return false;

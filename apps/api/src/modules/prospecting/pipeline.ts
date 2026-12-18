@@ -782,7 +782,7 @@ async function enrichStep(ctx: Ctx, campaign: CampaignRow) {
 
 async function enrich(ctx: Ctx, campaign: CampaignRow, company: CompanyRow, finder: ReturnType<typeof braveFinder> | null) {
   const now = new Date().toISOString();
-  const update = (values: Partial<CompanyRow>) =>
+  const update = (values: Partial<Omit<CompanyRow, "status_rank">>) =>
     db().from("prospecting_companies").update({ ...values, locked_until: null, last_action_at: now }).eq("id", company.id);
 
   if (await suppressed([{ kind: "siren", hash: suppressionHash.siren(company.siren) }])) {

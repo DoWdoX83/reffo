@@ -19,6 +19,18 @@
         "CRON_SECRET",
         "API_CORS_ORIGINS",
         "RATE_LIMIT_DISABLED"
+      ],
+      "passThroughEnv": [
+        "AGENT_*",
+        "GROQ_*",
+        "BRAVE_*",
+        "SMTP_*",
+        "IMAP_*",
+        "POSTHOG_*",
+        "REFFO_URL",
+        "REFFO_API_URL",
+        "REFFO_TRIAL_DAYS",
+        "INTEGRATIONS_ENCRYPTION_KEY"
       ]
     },
     "dev": {
