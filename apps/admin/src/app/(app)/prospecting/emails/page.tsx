@@ -77,6 +77,9 @@ export default async function EmailsPage({ searchParams }: PageProps<"/prospecti
             </span>,
             <span key="st" className="flex flex-col items-start gap-1">
               <EmailBadge status={e.status} />
+              {e.visitCount > 0 && (
+                <span className="text-success-fg text-xs">{t("visited", { count: e.visitCount })}</span>
+              )}
               {e.validationErrors.length > 0 && (
                 <span className="text-warning-fg text-xs">{e.validationErrors.length} ⚠</span>
               )}

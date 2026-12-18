@@ -149,6 +149,9 @@ function mapEmail(row: EmailWithJoins): OutreachEmail {
     failureKind: row.failure_kind as OutreachEmail["failureKind"],
     error: row.error,
     sentAt: row.sent_at,
+    visitCount: row.visit_count,
+    firstVisitAt: row.first_visit_at,
+    lastVisitAt: row.last_visit_at,
     createdAt: row.created_at,
   };
 }

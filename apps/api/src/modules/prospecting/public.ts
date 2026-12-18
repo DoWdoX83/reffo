@@ -3,7 +3,7 @@ import type { OutreachAttribution } from "@reffo/validation";
 import { capture } from "@/lib/analytics";
 import type { HandlerResult } from "@/lib/http/response";
 import type { Logger } from "@/lib/logger";
-import { unsubscribeTokenHash } from "./guards";
+import { unsubscribeTokenHash, visitTokenHash } from "./guards";
 import { unsubscribeEmail } from "./pipeline";
 import { check, db } from "./store";
 
@@ -68,8 +68,11 @@ export const publicProspecting = {
     return DONE();
   },
 
-  /** Aggregated landing counter (campaign, variant, sector, day): no visitor data. */
-  async landing(input: OutreachAttribution & { variant: string; sector: string; human: boolean }) {
+  /** Aggregated landing counter (campaign, variant, sector, day), plus the visit of the message the link came from. */
+  async landing(input: OutreachAttribution & { variant: string; sector: string; human: boolean; visit?: string }) {
+    if (input.visit && input.human) {
+      check(await db().rpc("prospecting_record_visit", { p_token_hash: visitTokenHash(input.visit) }));
+    }
     const { data: campaign } = await db().from("prospecting_campaigns").select("id").eq("slug", input.campaign).maybeSingle();
     if (!campaign) return;
     check(

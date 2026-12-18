@@ -1784,6 +1784,7 @@
         "filter": "Filtrer par statut",
         "all": "Tous",
         "empty": "Aucun e-mail.",
+        "visited": "Site visité ({count})",
         "columns": {
           "company": "Entreprise",
           "recipient": "Destinataire",
@@ -1816,6 +1817,9 @@
         "campaign": "Campagne",
         "recipient": "Destinataire",
         "sentAt": "Envoyé le",
+        "visits": "Visites du site",
+        "visitsValue": "{count, plural, one {# visite} other {# visites}} · première le {first} · dernière le {last}",
+        "noVisit": "Aucune visite pour l'instant",
         "error": "Erreur"
       },
       "campaigns": {

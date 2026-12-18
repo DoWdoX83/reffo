@@ -159,7 +159,10 @@ export default function PrivacyPage() {
         l&apos;activité professionnelle du destinataire. Un outil d&apos;intelligence artificielle
         (Groq) aide à analyser la pertinence et à rédiger un premier message ; la décision de
         contacter repose sur des règles fixes et peut être revue par une personne. Un seul e-mail
-        est envoyé par entreprise, sans relance, sans pixel de suivi.
+        est envoyé par entreprise, sans relance, sans pixel de suivi. Le lien vers notre site
+        contient un identifiant aléatoire propre au message : il nous permet de savoir si le site a
+        été visité depuis ce message (nombre et dates des visites). Il est retiré de l&apos;adresse
+        dès l&apos;arrivée sur le site et n&apos;est transmis à aucun outil d&apos;analyse.
       </p>
       <p>
         Chaque message contient un lien de désinscription ; vous pouvez aussi répondre

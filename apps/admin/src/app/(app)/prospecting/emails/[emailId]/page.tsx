@@ -87,6 +87,17 @@ export default async function EmailPage({ params }: PageProps<"/prospecting/emai
                 { label: t("recipient"), value: e.recipient ?? "—" },
                 { label: t("argument"), value: e.argument ?? "—" },
                 { label: t("sentAt"), value: dateTime(e.sentAt) },
+                ...(e.sentAt
+                  ? [
+                      {
+                        label: t("visits"),
+                        value:
+                          e.visitCount > 0
+                            ? t("visitsValue", { count: e.visitCount, first: dateTime(e.firstVisitAt), last: dateTime(e.lastVisitAt) })
+                            : t("noVisit"),
+                      },
+                    ]
+                  : []),
                 ...(e.error ? [{ label: t("error"), value: e.error }] : []),
               ]}
             />

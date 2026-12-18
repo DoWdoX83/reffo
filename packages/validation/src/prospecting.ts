@@ -151,4 +151,5 @@ export const outreachLandingSchema = outreachAttributionSchema.extend({
   variant: prospectVariantSchema,
   sector: prospectSectorSchema,
   human: z.boolean(),
+  visit: z.string().regex(/^[A-Za-z0-9_-]{22}$/).optional(),
 });

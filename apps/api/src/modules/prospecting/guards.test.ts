@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const envValues: Record<string, unknown> = {};
 vi.mock("@/config/env", () => ({ env: () => envValues }));
 
-const { effectiveMinScore, effectiveTotalLimit, liveSendingBlockers, unsubscribeToken, unsubscribeTokenHash } = await import(
+const { effectiveMinScore, effectiveTotalLimit, liveSendingBlockers, unsubscribeToken, unsubscribeTokenHash, visitToken, visitTokenHash } = await import(
   "./guards"
 );
 const { sectorCaps } = await import("./pipeline");
@@ -123,5 +123,16 @@ describe("unsubscribe tokens", () => {
     expect(unsubscribeToken("22222222-2222-2222-2222-222222222222")).not.toBe(a);
     expect(unsubscribeTokenHash(a)).toMatch(/^[0-9a-f]{64}$/);
     expect(unsubscribeTokenHash(a)).not.toContain(a);
+  });
+});
+
+describe("visit tokens", () => {
+  it("are short, stable per e-mail, distinct from the opt-out token and stored hashed", () => {
+    const id = "11111111-1111-1111-1111-111111111111";
+    const v = visitToken(id);
+    expect(v).toMatch(/^[A-Za-z0-9_-]{22}$/);
+    expect(visitToken(id)).toBe(v);
+    expect(unsubscribeToken(id).startsWith(v)).toBe(false);
+    expect(visitTokenHash(v)).not.toBe(unsubscribeTokenHash(v));
   });
 });

@@ -29,6 +29,8 @@ import {
   unsubscribeToken,
   unsubscribeTokenHash,
   unsubscribeUrl,
+  visitToken,
+  visitTokenHash,
 } from "./guards";
 import { copyToSent, imapConfigured, readInbox } from "./inbox";
 import { sendOutreach } from "./mailer";
@@ -337,9 +339,12 @@ async function sendClaimed(ctx: Ctx, campaign: CampaignRow, email: { id: string;
   const variant = email.variant as ProspectVariant;
   const token = unsubscribeToken(email.id);
   const optOut = unsubscribeUrl(ctx.apiOrigin, token);
+  const visit = visitToken(email.id);
+  const { error: visitError } = await db().from("prospecting_emails").update({ visit_token_hash: visitTokenHash(visit) }).eq("id", email.id);
+  if (visitError) ctx.log.warn("prospecting.visit_token_failed", { error: visitError.message });
   const compose = {
     body: email.body,
-    ctaUrl: trackedUrl(env().REFFO_URL, campaign.slug, variant, sector),
+    ctaUrl: trackedUrl(env().REFFO_URL, campaign.slug, variant, sector, visitError ? undefined : visit),
     unsubscribeUrl: optOut,
     privacyUrl: new URL(LEGAL_PATHS.privacy, env().REFFO_URL).toString(),
     sector,

@@ -120,6 +120,11 @@ describe("final message", () => {
     });
   });
 
+  it("adds the opaque visit token when given", () => {
+    const params = new URL(trackedUrl("https://reffo.fr", "pilote-courtiers", "B", "insurance", "abcdefghijklmnopqrstuv")).searchParams;
+    expect(params.get("rid")).toBe("abcdefghijklmnopqrstuv");
+  });
+
   it("adds the link once, the signature, the legal notice and the opt-out", () => {
     const text = composeMessage({
       body: BASE,

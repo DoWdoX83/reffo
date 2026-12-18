@@ -2887,6 +2887,10 @@ export type Database = {
           approved_by: string | null
           created_at: string
           updated_at: string
+          visit_token_hash: string | null
+          visit_count: number
+          first_visit_at: string | null
+          last_visit_at: string | null
         }
         Insert: {
           id?: string
@@ -2915,6 +2919,10 @@ export type Database = {
           approved_by?: string | null
           created_at?: string
           updated_at?: string
+          visit_token_hash?: string | null
+          visit_count?: number
+          first_visit_at?: string | null
+          last_visit_at?: string | null
         }
         Update: {
           id?: string
@@ -2943,6 +2951,10 @@ export type Database = {
           approved_by?: string | null
           created_at?: string
           updated_at?: string
+          visit_token_hash?: string | null
+          visit_count?: number
+          first_visit_at?: string | null
+          last_visit_at?: string | null
         }
         Relationships: [
           {
@@ -4079,6 +4091,12 @@ export type Database = {
         Args: {
           p_provider: string
           p_tokens: number
+        }
+        Returns: undefined
+      }
+      prospecting_record_visit: {
+        Args: {
+          p_token_hash: string
         }
         Returns: undefined
       }

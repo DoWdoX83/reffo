@@ -230,6 +230,10 @@ export type OutreachEmail = {
   failureKind: "definite" | "ambiguous" | null;
   error: string | null;
   sentAt: string | null;
+  /** Human visits of the site through this message's link. */
+  visitCount: number;
+  firstVisitAt: string | null;
+  lastVisitAt: string | null;
   createdAt: string;
 };
 

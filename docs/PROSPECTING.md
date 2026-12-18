@@ -85,6 +85,10 @@ l'admin ; un super admin lève la suspension dans Configuration.
 UTM des liens : `utm_source=reffo_outreach`, `utm_medium=email`, `utm_campaign=<slug>`, `utm_content=<A|B|C>`,
 `utm_term=<insurance|credit>`. Le site les propage jusqu'à l'inscription (sans cookie), l'inscription les garde
 dans les métadonnées du compte, la création de l'organisation crée l'attribution et l'essai (variantes B et C).
+Chaque lien porte aussi `rid` : jeton opaque dérivé de l'id de l'e-mail (HMAC, seule son empreinte est stockée).
+Le proxy du site l'envoie avec le compteur puis redirige vers l'adresse sans `rid` ; seules les visites jugées
+humaines incrémentent `visit_count`, `first_visit_at`, `last_visit_at` de l'e-mail (visibles dans l'admin).
+Un antivirus de messagerie qui imite un navigateur peut toutefois compter comme une visite.
 Événements PostHog côté serveur (si clé) : `prospect_discovered`, `prospect_qualified`, `prospect_rejected`,
 `outreach_email_generated|sent|failed|bounced|replied|unsubscribed`, `outreach_landing_viewed`,
 `outreach_signup_completed`, `outreach_trial_started`, `outreach_subscription_started` — identifiants opaques

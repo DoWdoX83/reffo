@@ -68,6 +68,13 @@ export function unsubscribeToken(emailId: string) {
 }
 export const unsubscribeTokenHash = (token: string) => sha256(`unsubscribe:${token}`);
 
+/** Site-visit token carried by the message link (`rid`); only its hash is stored. */
+export function visitToken(emailId: string) {
+  const secret = env().CRON_SECRET ?? env().SUPABASE_SECRET_KEY;
+  return createHmac("sha256", `prospecting-visit:${secret}`).update(emailId).digest("base64url").slice(0, 22);
+}
+export const visitTokenHash = (token: string) => sha256(`visit:${token}`);
+
 /** `apiOrigin` comes from the scheduled request itself (the URL stored in Vault). */
 export function unsubscribeUrl(apiOrigin: string, token: string) {
   return new URL(`/v1/prospecting/unsubscribe/${token}`, apiOrigin).toString();

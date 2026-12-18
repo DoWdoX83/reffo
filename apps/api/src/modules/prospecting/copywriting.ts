@@ -211,13 +211,14 @@ export function composeHtml(options: ComposeOptions, website: string, logo: "inl
   });
 }
 
-/** UTM-tagged link: campaign, variant and sector only, never personal data. */
-export function trackedUrl(base: string, campaignSlug: string, variant: ProspectVariant, sector: ProspectSector) {
+/** UTM-tagged link (campaign, variant, sector) plus the message's opaque visit token, never personal data. */
+export function trackedUrl(base: string, campaignSlug: string, variant: ProspectVariant, sector: ProspectSector, visit?: string) {
   const url = new URL(base);
   url.searchParams.set("utm_source", "reffo_outreach");
   url.searchParams.set("utm_medium", "email");
   url.searchParams.set("utm_campaign", campaignSlug);
   url.searchParams.set("utm_content", variant);
   url.searchParams.set("utm_term", sector);
+  if (visit) url.searchParams.set("rid", visit);
   return url.toString();
 }
