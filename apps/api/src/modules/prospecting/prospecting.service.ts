@@ -703,7 +703,8 @@ export const prospectingService = {
     const counts = Object.fromEntries(EMAIL_STATUSES.map((s) => [s, 0])) as Record<OutreachEmailStatus, number>;
     const { byKey } = await funnel(row.slug);
     const results = new Map<string, VariantResult>();
-    for (const variant of row.variants as ProspectVariant[]) {
+    const shown = [...new Set([...(row.variants as ProspectVariant[]), ...emails.map((e) => e.variant as ProspectVariant)])].sort();
+    for (const variant of shown) {
       for (const sector of ["insurance", "credit"] as ProspectSector[]) {
         const f = byKey.get(`${variant}:${sector}`);
         results.set(`${variant}:${sector}`, {

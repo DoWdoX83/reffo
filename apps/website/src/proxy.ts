@@ -21,7 +21,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     const sector = params.get("utm_term") ?? "";
     const visit = rid && VISIT.test(rid) ? rid : undefined;
     const prefetch = request.headers.has("next-router-prefetch") || request.headers.get("purpose") === "prefetch";
-    if (SLUG.test(campaign) && ["A", "B", "C"].includes(variant) && ["insurance", "credit"].includes(sector) && !prefetch) {
+    if (SLUG.test(campaign) && ["A", "B", "C", "D", "E"].includes(variant) && ["insurance", "credit"].includes(sector) && !prefetch) {
       const human =
         !BOT.test(request.headers.get("user-agent") ?? "") &&
         request.headers.get("sec-fetch-mode") === "navigate" &&

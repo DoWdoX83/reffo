@@ -570,7 +570,14 @@ async function draftFor(ctx: Ctx, campaign: CampaignRow, company: CompanyRow) {
 
   const sector = company.sector as ProspectSector;
   const variants = allowedVariants(campaign.variants as ProspectVariant[], settings.trialEnabled, settings.pricingInEmail);
-  const used = check(await db().from("prospecting_emails").select("variant").eq("campaign_id", campaign.id).eq("sector", sector));
+  const used = check(
+    await db()
+      .from("prospecting_emails")
+      .select("variant")
+      .eq("campaign_id", campaign.id)
+      .eq("sector", sector)
+      .gte("created_at", campaign.variants_changed_at),
+  );
   const counts: Partial<Record<ProspectVariant, number>> = {};
   for (const row of used) counts[row.variant as ProspectVariant] = (counts[row.variant as ProspectVariant] ?? 0) + 1;
   const variant = pickVariant(variants, counts);

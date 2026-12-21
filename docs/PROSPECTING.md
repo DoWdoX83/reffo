@@ -82,9 +82,12 @@ l'admin ; un super admin lève la suspension dans Configuration.
 
 ## Mesure
 
-UTM des liens : `utm_source=reffo_outreach`, `utm_medium=email`, `utm_campaign=<slug>`, `utm_content=<A|B|C>`,
+UTM des liens : `utm_source=reffo_outreach`, `utm_medium=email`, `utm_campaign=<slug>`, `utm_content=<A|B|C|D|E>`,
 `utm_term=<insurance|credit>`. Le site les propage jusqu'à l'inscription (sans cookie), l'inscription les garde
-dans les métadonnées du compte, la création de l'organisation crée l'attribution et l'essai (variantes B et C).
+dans les métadonnées du compte, la création de l'organisation crée l'attribution et l'essai (variantes B, C, D et E).
+Variantes : A avantages · B + essai · C + prix et essai · D = C terminé par une question directe · E = C + argument de
+rentabilité (A et B retirées des nouvelles campagnes). La répartition équilibre les variantes parmi les e-mails rédigés
+depuis le dernier changement de la liste (`variants_changed_at`).
 Chaque lien porte aussi `rid` : jeton opaque dérivé de l'id de l'e-mail (HMAC, seule son empreinte est stockée).
 Le proxy du site l'envoie avec le compteur puis redirige vers l'adresse sans `rid` ; seules les visites jugées
 humaines incrémentent `visit_count`, `first_visit_at`, `last_visit_at` de l'e-mail (visibles dans l'admin).

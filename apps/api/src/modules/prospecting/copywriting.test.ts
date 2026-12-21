@@ -37,11 +37,18 @@ describe("validateCopy", () => {
   it("accepts the trial in B and the price in C", () => {
     expect(validateCopy({ subject, body: withExtra(TRIAL) }, "B", opts)).toEqual([]);
     expect(validateCopy({ subject, body: withExtra(PRICE + TRIAL) }, "C", opts)).toEqual([]);
+    expect(validateCopy({ subject, body: withExtra(PRICE + TRIAL) }, "E", opts)).toEqual([]);
+  });
+
+  it("requires variant D to end with a direct question", () => {
+    const body = withExtra(PRICE + TRIAL).replace("Bonne journée,", "Voulez-vous que je vous ouvre un accès cette semaine ?");
+    expect(validateCopy({ subject, body }, "D", opts)).toEqual([]);
+    expect(validateCopy({ subject, body: withExtra(PRICE + TRIAL) }, "D", opts)).toContain("ne se termine pas par une question directe");
   });
 
   it("refuses the trial or the price outside their variant", () => {
     expect(validateCopy({ subject, body: withExtra(TRIAL) }, "A", opts)).toContain("mentionne un essai non proposé");
-    expect(validateCopy({ subject, body: withExtra(PRICE) }, "B", opts)).toContain("mentionne un tarif hors variante C");
+    expect(validateCopy({ subject, body: withExtra(PRICE) }, "B", opts)).toContain("mentionne un tarif hors variantes C, D et E");
     expect(validateCopy({ subject, body: withExtra(" L'abonnement coûte 59 € HT par mois." + TRIAL) }, "C", opts)).toContain(
       "tarif différent de 49 € HT/mois",
     );
@@ -96,6 +103,18 @@ describe("variants", () => {
     expect(allowedVariants(["A", "B", "C"], true, false)).toEqual(["A", "B"]);
     expect(allowedVariants(["A", "B", "C"], false, true)).toEqual(["A"]);
     expect(allowedVariants(["C"], false, false)).toEqual(["A"]);
+    expect(allowedVariants(["C", "D", "E"], true, true)).toEqual(["C", "D", "E"]);
+    expect(allowedVariants(["C", "D", "E"], true, false)).toEqual(["A"]);
+  });
+
+  it("gives variant E the profitability argument and D, E the price and the trial", () => {
+    const base = { companyName: "X", sector: "credit" as const, hook: null, needs: [], trialDays: 7, pricing: true };
+    expect(copyUserMessage({ ...base, variant: "E" })).toContain("rapporte en général");
+    expect(copyUserMessage({ ...base, variant: "D" })).not.toContain("rapporte en général");
+    for (const variant of ["D", "E"] as const) {
+      expect(copyUserMessage({ ...base, variant })).toContain("49 € HT");
+      expect(copyUserMessage({ ...base, variant })).toContain("7 jours");
+    }
   });
 
   it("balances variants per sector", () => {

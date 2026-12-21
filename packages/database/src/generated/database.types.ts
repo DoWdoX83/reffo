@@ -2624,6 +2624,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           updated_at: string
+          variants_changed_at: string
         }
         Insert: {
           id?: string
@@ -2647,6 +2648,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           updated_at?: string
+          variants_changed_at?: string
         }
         Update: {
           id?: string
@@ -2670,6 +2672,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           updated_at?: string
+          variants_changed_at?: string
         }
         Relationships: [
 

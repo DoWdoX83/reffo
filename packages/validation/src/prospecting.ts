@@ -2,7 +2,7 @@ import { z } from "zod";
 import { paginationQuerySchema } from "./common";
 
 export const prospectSectorSchema = z.enum(["insurance", "credit"]);
-export const prospectVariantSchema = z.enum(["A", "B", "C"]);
+export const prospectVariantSchema = z.enum(["A", "B", "C", "D", "E"]);
 const sectorSplitSchema = z.object({
   insurance: z.number().int().min(0).max(500),
   credit: z.number().int().min(0).max(500),
@@ -69,7 +69,7 @@ const campaignFields = {
   totalLimit: z.number().int().min(1).max(5000),
   sectorQuotas: sectorSplitSchema,
   rampUp: z.array(z.number().int().min(0).max(500)).min(1).max(60),
-  variants: z.array(prospectVariantSchema).min(1).max(3),
+  variants: z.array(prospectVariantSchema).min(1).max(5),
   autoApprove: z.boolean(),
 };
 

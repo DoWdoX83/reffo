@@ -2,6 +2,7 @@ import "server-only";
 import { outreachAttributionSchema, type OutreachAttribution } from "@reffo/validation";
 import { capture } from "@/lib/analytics";
 import type { Logger } from "@/lib/logger";
+import { TRIAL_VARIANTS } from "./config";
 import { check, db, loadSettings } from "./store";
 
 type Pending = { attribution: OutreachAttribution; campaignId: string; trialGranted: boolean } | null;
@@ -22,8 +23,8 @@ export async function prepareOutreachSignup(userId: string, log: Logger): Promis
 
     const settings = await loadSettings();
     let trialGranted = false;
-    // Only variants B and C promise the trial.
-    if (settings.trialEnabled && (parsed.data.variant === "B" || parsed.data.variant === "C")) {
+    // Only the variants that promise the trial grant it.
+    if (settings.trialEnabled && parsed.data.variant && TRIAL_VARIANTS.includes(parsed.data.variant)) {
       const { error } = await db().from("free_tier_grants").insert({ user_id: userId, days: settings.trialDays });
       trialGranted = !error;
       if (error && error.code !== "23505") throw error;

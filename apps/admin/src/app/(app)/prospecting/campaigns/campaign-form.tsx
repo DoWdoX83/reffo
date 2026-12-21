@@ -24,7 +24,8 @@ import {
   updateProspectingCampaignAction,
 } from "@/lib/prospecting-actions";
 
-const VARIANTS: ProspectVariant[] = ["A", "B", "C"];
+/** A and B are retired: only shown for a campaign that still uses them. */
+const VARIANTS: ProspectVariant[] = ["C", "D", "E"];
 
 /** Next Monday (Europe/Paris calendar is close enough for a default). */
 function nextMonday() {
@@ -131,7 +132,7 @@ export function CampaignFormDialog({ campaign }: { campaign?: ProspectingCampaig
             </Field>
             <fieldset className="flex flex-col gap-2 sm:col-span-2">
               <legend className="mb-1 text-sm font-medium">{t("form.variants")}</legend>
-              {VARIANTS.map((v) => (
+              {[...new Set([...(campaign?.variants ?? []), ...VARIANTS])].sort().map((v) => (
                 <label key={v} className="flex items-center gap-2 text-sm">
                   <Checkbox
                     checked={variants.includes(v)}

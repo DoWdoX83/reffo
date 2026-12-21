@@ -1637,7 +1637,9 @@
       "variant": {
         "A": "A · avantages",
         "B": "B · avantages + essai",
-        "C": "C · avantages + prix + essai"
+        "C": "C · avantages + prix + essai",
+        "D": "D · C + question directe en fin d'e-mail",
+        "E": "E · C + argument de rentabilité"
       },
       "prospectStatus": {
         "discovered": "Découvert",

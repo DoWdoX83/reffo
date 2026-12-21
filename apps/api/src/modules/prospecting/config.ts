@@ -1,4 +1,4 @@
-import type { ProspectSector } from "@reffo/types";
+import type { ProspectSector, ProspectVariant } from "@reffo/types";
 
 /** NAF codes searched per sector (INSEE nomenclature, rev. 2). */
 export const SECTOR_NAF: Record<ProspectSector, string[]> = {
@@ -70,6 +70,12 @@ export const PRODUCT_FACTS = [
   "Partenaires et membres internes illimités.",
 ];
 export const PRICE_FACT = "L'abonnement coûte 49 € HT par mois et par organisation (ou 490 € HT par an).";
+export const PROFITABILITY_FACT =
+  "Une seule affaire signée grâce à un apporteur rapporte en général au cabinet bien plus que l'abonnement mensuel.";
+
+/** Variants that mention the price (when allowed) and the free trial. */
+export const PRICED_VARIANTS: readonly ProspectVariant[] = ["C", "D", "E"];
+export const TRIAL_VARIANTS: readonly ProspectVariant[] = ["B", "C", "D", "E"];
 
 /** Phrases refused in generated e-mails (meetings, calls, pressure). */
 export const FORBIDDEN_PATTERNS: [RegExp, string][] = [

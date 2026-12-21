@@ -1,5 +1,5 @@
 export type ProspectSector = "insurance" | "credit";
-export type ProspectVariant = "A" | "B" | "C";
+export type ProspectVariant = "A" | "B" | "C" | "D" | "E";
 
 export type ProspectStatus =
   | "discovered"
