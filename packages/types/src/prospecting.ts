@@ -142,6 +142,26 @@ export type ProspectingApiUsage = {
   lastError: string | null;
 };
 
+export type FunnelVisitor = {
+  emailId: string;
+  companyId: string;
+  companyName: string | null;
+  variant: ProspectVariant;
+  sector: ProspectSector;
+  visitCount: number;
+  firstVisitAt: string | null;
+  lastVisitAt: string | null;
+};
+
+export type FunnelSignup = {
+  organizationId: string;
+  organizationName: string | null;
+  variant: ProspectVariant | null;
+  sector: ProspectSector | null;
+  signedUpAt: string;
+  trialStartedAt: string | null;
+};
+
 export type ProspectingOverview = {
   status: "disabled" | "suspended" | "idle" | "simulation" | "running" | "paused" | "outside_hours";
   statusReason: string | null;
@@ -156,6 +176,8 @@ export type ProspectingOverview = {
     toReview: number;
   };
   funnel: { visits: number; signups: number; trials: number; subscriptions: number; mrrMinor: number };
+  /** Who is behind the funnel counts (trials are the signups with `trialStartedAt`). */
+  funnelDetails: { visitors: FunnelVisitor[]; signups: FunnelSignup[] };
   usage: ProspectingApiUsage[];
   nextRunAt: string | null;
   lastRun: ProspectingJobRun | null;

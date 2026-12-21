@@ -260,6 +260,45 @@ async function funnel(campaignSlug?: string): Promise<{ total: Funnel; byKey: Ma
   return { total, byKey };
 }
 
+async function funnelDetails(campaign: { id: string; slug: string } | null): Promise<ProspectingOverview["funnelDetails"]> {
+  let visitors = db()
+    .from("prospecting_emails")
+    .select("id, company_id, variant, sector, visit_count, first_visit_at, last_visit_at, prospecting_companies(name)")
+    .gt("visit_count", 0)
+    .order("last_visit_at", { ascending: false })
+    .limit(200);
+  let signups = db()
+    .from("prospecting_attributions")
+    .select("organization_id, variant, sector, signed_up_at, trial_started_at, organizations(name)")
+    .order("signed_up_at", { ascending: false })
+    .limit(200);
+  if (campaign) {
+    visitors = visitors.eq("campaign_id", campaign.id);
+    signups = signups.eq("campaign_slug", campaign.slug);
+  }
+  const [v, s] = await Promise.all([visitors, signups]);
+  return {
+    visitors: check(v).map((r) => ({
+      emailId: r.id,
+      companyId: r.company_id,
+      companyName: r.prospecting_companies?.name ?? null,
+      variant: r.variant as ProspectVariant,
+      sector: r.sector as ProspectSector,
+      visitCount: r.visit_count,
+      firstVisitAt: r.first_visit_at,
+      lastVisitAt: r.last_visit_at,
+    })),
+    signups: check(s).map((r) => ({
+      organizationId: r.organization_id,
+      organizationName: r.organizations?.name ?? null,
+      variant: r.variant as ProspectVariant | null,
+      sector: r.sector as ProspectSector | null,
+      signedUpAt: r.signed_up_at,
+      trialStartedAt: r.trial_started_at,
+    })),
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Service
 // ---------------------------------------------------------------------------
@@ -309,7 +348,7 @@ export const prospectingService = {
     const today = localTime(new Date(), settings.timezone).date;
     const emails = () => db().from("prospecting_emails").select("id", { count: "exact", head: true });
     const companies = () => db().from("prospecting_companies").select("id", { count: "exact", head: true });
-    const [discovered, analyzed, qualified, manualReview, failed, replies, unsubscribes, toReview, todayRow, lastRun, f, u] = await Promise.all([
+    const [discovered, analyzed, qualified, manualReview, failed, replies, unsubscribes, toReview, todayRow, lastRun, f, u, details] = await Promise.all([
       count(companies()),
       count(companies().not("qualified_at", "is", null)),
       count(companies().in("status", ["qualified", "contacted"])),
@@ -324,6 +363,7 @@ export const prospectingService = {
       db().from("prospecting_job_runs").select("*").order("started_at", { ascending: false }).limit(1).maybeSingle(),
       funnel(campaign?.slug),
       usage(settings, campaign?.id ?? null),
+      funnelDetails(campaign),
     ]);
 
     const blockers = liveSendingBlockers(settings);
@@ -366,6 +406,7 @@ export const prospectingService = {
         toReview,
       },
       funnel: f.total,
+      funnelDetails: details,
       usage: u,
       nextRunAt: settings.agentEnabled ? nextTick(new Date()).toISOString() : null,
       lastRun: lastRun.data ? mapRun(lastRun.data) : null,
@@ -513,9 +554,6 @@ export const prospectingService = {
     if (!row) throw new AppError("NOT_FOUND");
     if (!["manual_review", "rejected", "qualified"].includes(row.status)) {
       throw new AppError("INVALID_STATE", "Seuls les prospects analysés peuvent être revus.");
-    }
-    if (input.decision === "qualify" && !(row.personalization as { hook?: string } | null)?.hook) {
-      throw new AppError("INVALID_STATE", "Aucune accroche vérifiable : impossible de rédiger un e-mail personnalisé.");
     }
     check(
       await db()

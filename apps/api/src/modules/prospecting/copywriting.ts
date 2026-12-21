@@ -19,7 +19,7 @@ Objectif unique : donner envie de découvrir le site de Reffo. Tu ne proposes JA
 
 Règles impératives :
 - Vouvoiement, ton direct, simple et humain, comme un fondateur qui écrit lui-même un e-mail court. Pas de formule agressive, pas de faux sentiment d'urgence, pas de superlatif, pas de promesse chiffrée.
-- Commence par « Bonjour, ». La première phrase reprend brièvement le fait réel fourni (« accroche ») comme une observation personnelle (par exemple « J'ai vu que… »), sans le déformer, l'exagérer ni le flatter.
+- Commence par « Bonjour, ». La première phrase reprend brièvement le fait réel fourni (« accroche ») comme une observation personnelle (par exemple « J'ai vu que… »), sans le déformer, l'exagérer ni le flatter. Si seule une « accroche_generique » est fournie, ouvre avec elle, sans « J'ai vu que » et sans prétendre connaître l'entreprise.
 - Ne présente jamais l'entreprise à son propre dirigeant : pas de « Découvrez comment X… », pas de résumé de son offre ni de ses services.
 - Ne prête jamais à l'entreprise une intention, un besoin, un problème ou un projet (« vous cherchez », « vous souhaitez », « vous avez besoin », « vous rencontrez »…). Tu ne sais pas ce qu'elle veut : décris ce que fait Reffo, pas ce qu'elle ressent.
 - Choisis un ou deux faits sur Reffo, les plus parlants pour un courtier qui travaille avec des apporteurs ; n'énumère pas toutes les fonctionnalités.
@@ -44,7 +44,8 @@ export type CopyOutput = z.infer<typeof copyOutputSchema>;
 export type CopyInput = {
   companyName: string;
   sector: ProspectSector;
-  hook: string;
+  /** Verified fact about the company; null when none was found (generic opening). */
+  hook: string | null;
   needs: string[];
   variant: ProspectVariant;
   trialDays: number | null;
@@ -68,6 +69,10 @@ export function pickVariant(allowed: ProspectVariant[], counts: Partial<Record<P
   return [...allowed].sort((a, b) => (counts[a] ?? 0) - (counts[b] ?? 0) || a.localeCompare(b))[0] ?? "A";
 }
 
+/** Opening when no verified fact is available: only states the registry activity. */
+export const genericHook = (sector: ProspectSector) =>
+  `Je vous écris car votre cabinet exerce dans le ${SECTOR_LABEL[sector]}, un métier où les recommandations d'apporteurs d'affaires comptent souvent beaucoup.`;
+
 export function copyUserMessage(input: CopyInput) {
   const facts = [...PRODUCT_FACTS];
   if (input.variant === "C" && input.pricing) facts.push(PRICE_FACT);
@@ -79,7 +84,13 @@ export function copyUserMessage(input: CopyInput) {
     JSON.stringify({
       entreprise: input.companyName,
       activite: SECTOR_LABEL[input.sector],
-      accroche: input.hook,
+      ...(input.hook
+        ? { accroche: input.hook }
+        : {
+            accroche_generique: genericHook(input.sector),
+            consigne_accroche:
+              "Aucun fait vérifié sur l'entreprise : ouvre avec cette accroche générique, sans « J'ai vu que », sans prétendre connaître l'entreprise ni avoir consulté son site.",
+          }),
       faits_reffo: facts,
       consigne_variante: VARIANT_BRIEF[input.variant],
     }),

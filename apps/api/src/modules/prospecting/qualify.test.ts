@@ -150,8 +150,11 @@ describe("decide (deterministic rules)", () => {
   it("sends uncertain cases to manual review", () => {
     const a = ai({ uncertain: true, uncertaintyReason: "site en construction" });
     expect(decide(input(), a, scoreProspect(input(), a), 80).decision).toBe("manual_review");
+  });
+
+  it("qualifies without a verifiable hook: the e-mail uses a generic opening", () => {
     const noHook = ai({ personalizationHook: { text: "Un fait sans preuve valable ici.", evidence: "E9" } });
-    expect(decide(input(), noHook, scoreProspect(input(), noHook), 80).decision).toBe("manual_review");
+    expect(decide(input(), noHook, scoreProspect(input(), noHook), 80).decision).toBe("qualified");
   });
 
   it("never qualifies without a valid AI analysis", () => {

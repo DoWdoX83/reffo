@@ -576,10 +576,9 @@ async function draftFor(ctx: Ctx, campaign: CampaignRow, company: CompanyRow) {
   const variant = pickVariant(variants, counts);
 
   const personalization = (company.personalization ?? {}) as { hook?: string; needs?: string[] };
-  if (!personalization.hook) return exclude("aucune accroche vérifiable");
   const trialDays = settings.trialEnabled ? settings.trialDays : null;
   const prompt = await activePrompt("copywriting");
-  const input = { companyName: company.name, sector, hook: personalization.hook, needs: personalization.needs ?? [], variant, trialDays, pricing: settings.pricingInEmail };
+  const input = { companyName: company.name, sector, hook: personalization.hook ?? null, needs: personalization.needs ?? [], variant, trialDays, pricing: settings.pricingInEmail };
   const validation = { trialDays, pricing: settings.pricingInEmail, requirePlaceholder: true, companyName: company.name };
 
   let output: { subject: string; body: string; argument: string } | null = null;
@@ -726,6 +725,7 @@ async function qualify(ctx: Ctx, company: CompanyRow) {
   const score = scoreProspect(input, ai);
   const { decision, reasons } = decide(input, ai, score, minScore);
   const hookEvidence = ai?.personalizationHook?.evidence;
+  const hook = hookEvidence && input.evidence.some((e) => e.id === hookEvidence) ? ai?.personalizationHook : null;
 
   check(
     await db().from("prospecting_qualifications").insert({
@@ -751,8 +751,8 @@ async function qualify(ctx: Ctx, company: CompanyRow) {
         score_breakdown: score.breakdown as never,
         score_justification: score.justification.join("\n") || null,
         signals: { ...((company.signals as object) ?? {}), proofs: score.proofs, unproven: score.unproven, activity: ai?.activitySummary ?? null } as never,
-        personalization: ai?.personalizationHook
-          ? ({ hook: ai.personalizationHook.text, evidenceUrl: hookEvidence ? evidenceUrls.get(hookEvidence) ?? null : null, needs: ai.needs } as never)
+        personalization: hook
+          ? ({ hook: hook.text, evidenceUrl: evidenceUrls.get(hookEvidence!) ?? null, needs: ai?.needs ?? [] } as never)
           : null,
         qualified_at: now,
         last_action: `qualification_${decision}`,

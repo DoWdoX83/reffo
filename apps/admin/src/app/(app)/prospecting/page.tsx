@@ -1,6 +1,6 @@
 import { Alert, Button, Card, CardHeader, CardTitle, StatCard } from "@reffo/ui";
 import type { ProspectingOverview } from "@reffo/types";
-import { Building2, Mail, MousePointerClick, TrendingUp } from "lucide-react";
+import { Building2, Mail, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/page";
 import { getProspectingOverview } from "@/lib/api";
 import { date, dateTime, money } from "@/lib/format";
 import { CampaignBadge, RunBadge } from "./badges";
+import { FunnelCards } from "./funnel-cards";
 import { RunNowButton } from "./run-now-button";
 
 export const metadata: Metadata = { title: "Prospection IA" };
@@ -85,9 +86,7 @@ export default async function ProspectingPage() {
       <section className="flex flex-col gap-3">
         <h2 className="text-fg-muted text-sm font-medium">{t("funnel")}</h2>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-          <StatCard label={t("visits")} value={o.funnel.visits} icon={MousePointerClick} />
-          <StatCard label={t("signups")} value={o.funnel.signups} />
-          <StatCard label={t("trials")} value={o.funnel.trials} />
+          <FunnelCards funnel={o.funnel} details={o.funnelDetails} />
           <StatCard label={t("subscriptions")} value={o.funnel.subscriptions} />
           <StatCard label={t("mrr")} value={money(o.funnel.mrrMinor)} icon={TrendingUp} />
         </div>

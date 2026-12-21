@@ -5,6 +5,8 @@ import {
   composeHtml,
   composeMessage,
   copyOutputSchema,
+  copyUserMessage,
+  genericHook,
   normalizeCompanyName,
   pickVariant,
   titleCaseName,
@@ -103,6 +105,22 @@ describe("variants", () => {
     const counts = { A: 0, B: 0, C: 0 };
     for (let i = 0; i < 30; i += 1) counts[pickVariant(["A", "B", "C"], counts)] += 1;
     expect(counts).toEqual({ A: 10, B: 10, C: 10 });
+  });
+});
+
+describe("copy input", () => {
+  const base = { companyName: "ALTAES", sector: "credit" as const, needs: [], variant: "A" as const, trialDays: null, pricing: false };
+
+  it("passes the verified hook when there is one", () => {
+    const message = copyUserMessage({ ...base, hook: "Le cabinet accompagne les primo-accédants." });
+    expect(message).toContain("Le cabinet accompagne les primo-accédants.");
+    expect(message).not.toContain("accroche_generique");
+  });
+
+  it("falls back to a generic opening based on the activity only", () => {
+    const message = copyUserMessage({ ...base, hook: null });
+    expect(message).toContain(genericHook("credit"));
+    expect(genericHook("credit")).toContain("courtage en crédit");
   });
 });
 

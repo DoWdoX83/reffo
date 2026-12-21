@@ -239,9 +239,6 @@ export function decide(input: QualificationInput, ai: QualificationOutput | null
   }
   if (score.score >= minScore) {
     if (ai.uncertain) return { decision: "manual_review", reasons: [`incertitude : ${ai.uncertaintyReason ?? "non précisée"}`] };
-    if (!ai.personalizationHook || !input.evidence.some((e) => e.id === ai.personalizationHook?.evidence)) {
-      return { decision: "manual_review", reasons: ["aucun fait vérifiable pour personnaliser l'e-mail"] };
-    }
     return { decision: "qualified", reasons: [`score ${score.score}/100`] };
   }
   if (score.score >= minScore - MANUAL_REVIEW_BAND) {
