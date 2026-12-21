@@ -1,3 +1,4 @@
+import type { ProspectVariant } from "@reffo/types";
 import { describe, expect, it } from "vitest";
 import { CTA_PLACEHOLDER } from "./config";
 import {
@@ -121,9 +122,12 @@ describe("variants", () => {
     expect(pickVariant(["A", "B", "C"], {})).toBe("A");
     expect(pickVariant(["A", "B", "C"], { A: 1 })).toBe("B");
     expect(pickVariant(["A", "B", "C"], { A: 2, B: 2, C: 1 })).toBe("C");
-    const counts = { A: 0, B: 0, C: 0 };
-    for (let i = 0; i < 30; i += 1) counts[pickVariant(["A", "B", "C"], counts)] += 1;
-    expect(counts).toEqual({ A: 10, B: 10, C: 10 });
+    const counts: Partial<Record<ProspectVariant, number>> = { C: 0, D: 0, E: 0 };
+    for (let i = 0; i < 30; i += 1) {
+      const v = pickVariant(["C", "D", "E"], counts);
+      counts[v] = (counts[v] ?? 0) + 1;
+    }
+    expect(counts).toEqual({ C: 10, D: 10, E: 10 });
   });
 });
 
